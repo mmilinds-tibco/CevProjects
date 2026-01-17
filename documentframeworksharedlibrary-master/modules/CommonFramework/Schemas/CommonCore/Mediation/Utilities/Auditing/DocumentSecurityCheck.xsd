@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:ceva:eai:bwce:cfw:doc:documentsecuritycheck" xmlns:tns="urn:ceva:eai:bwce:cfw:doc:documentsecuritycheck" elementFormDefault="unqualified">
+	<element name="Input">
+		<complexType>
+			<sequence>
+				<element name="DocumentID" type="string" />
+			</sequence>
+		</complexType>
+	</element>
+</schema>

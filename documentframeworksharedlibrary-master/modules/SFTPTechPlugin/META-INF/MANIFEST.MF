@@ -1,0 +1,52 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: SFTPTechPlugin Module
+Bundle-SymbolicName: SFTPTechPlugin
+Bundle-Version: 1.0.0.qualifier
+Bundle-ClassPath: .,
+ .annoxfiles/
+Bundle-Vendor: TIBCO Software Inc.
+Export-Package: com.ceva.eai.bwce.sftptechplugin.cmdline,
+ com.ceva.eai.bwce.sftptechplugin.method,
+ com.ceva.eai.bwce.sftptechplugin.sshftp,
+ com.ceva.eai.bwce.sftptechplugin.sshftp.proxy,
+ com.ceva.eai.bwce.sftptechplugin.sshftp.utils
+Require-Bundle: CommonFramework;bundle-version="1.3.1"
+Provide-Capability: com.tibco.bw.module; name="SFTPTechPlugin"; version:Version="1.0.0",
+ com.tibco.bw.schemas; ns="urn:ceva:eai:bwce:sftp:plugin",
+ com.tibco.bw.schemas; ns="urn:ceva:eai:bwce:sftp:plugin:EvaluateExpressions",
+ com.tibco.bw.schemas; ns="urn:ceva:eai:bwce:sftp:plugin:EvaluateExpressionsOutbound",
+ com.tibco.bw.schemas; ns="urn:ceva:eai:bwce:sftp:plugin:GenericSFTPProcess",
+ com.tibco.bw.schemas; ns="urn:ceva:eai:bwce:sftp:plugin:GetAliasInbound",
+ com.tibco.bw.schemas; ns="urn:ceva:eai:bwce:sftp:plugin:GetAliasOutbound",
+ com.tibco.bw.schemas; ns="urn:ceva:eai:bwce:sftp:plugin:GetSingleMessage",
+ com.tibco.bw.schemas; ns="urn:ceva:eai:bwce:sftp:plugin:GetSingleMessageType",
+ com.tibco.bw.schemas; ns="urn:ceva:eai:bwce:sftp:plugin:PollSFTPConfigChange",
+ com.tibco.bw.schemas; ns="urn:ceva:eai:bwce:sftp:plugin:ProcessNextDestination",
+ com.tibco.bw.schemas; ns="urn:ceva:eai:bwce:sftp:plugin:ProcessRouteToSFTP",
+ com.tibco.bw.schemas; ns="urn:ceva:eai:bwce:sftp:plugin:RetrieveMatchingRoutes",
+ com.tibco.bw.schemas; ns="urn:ceva:eai:bwce:sftp:plugin:RetrieveMessagesForRoute",
+ com.tibco.bw.processes; name="SFTPTechPlugin.Mediation.Config",
+ com.tibco.bw.processes; name="SFTPTechPlugin.Mediation.Utilities",
+ com.tibco.bw.processes; name="SFTPTechPlugin.Mediation.Outbound",
+ com.tibco.bw.processes; name="SFTPTechPlugin.Mediation.Inbound",
+ com.tibco.bw.resources; name="SFTPTechPlugin.GlobalInstance"
+Import-Package: com.fasterxml.jackson.annotation,
+ com.fasterxml.jackson.core,
+ com.fasterxml.jackson.databind,
+ com.tibco.bw.palette.shared.java,
+ com.tibco.bw.runtime,
+ org.apache.commons.codec,
+ org.apache.commons.codec.binary,
+ org.apache.commons.io,
+ org.apache.commons.io.input,
+ org.apache.commons.lang,
+ org.slf4j
+TIBCO-BW-JobSharedVariables: META-INF/module.jsv
+TIBCO-BW-ConfigProfile: META-INF/default.substvar
+TIBCO-BW-ModuleSharedVariables: META-INF/module.msv
+TIBCO-BW-Edition: bwcf
+Automatic-Module-Name: SFTPTechPlugin
+Require-Capability: com.tibco.bw.model; filter:="(name=bwext)",com.tibco.bw.module; filter:="(&(name=CommonFramework)(version=1.3.1))",com.tibco.bw.palette; filter:="(name=bw.generalactivities)",com.tibco.bw.palette; filter:="(name=bw.java)",com.tibco.bw.palette; filter:="(name=bw.xml)",com.tibco.bw.palette; filter:="(name=bw.http)",com.tibco.bw.sharedresource.model; filter:="(name=bw.java)"
+TIBCO-BW-Version: 2.9.1 V52 2024-02-14
+TIBCO-BW-SharedModule: META-INF/module.bwm

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="ASCII"?>
+<annox:class xmlns:annox="http://annox.dev.java.net" xmlns:jaxb="http://annox.dev.java.net/javax.xml.bind.annotation" name="ExtractExpression">
+  <jaxb:XmlAccessorType value="NONE"/>
+  <jaxb:XmlType name="ExtractExpressionType" propOrder="defaultResult expression name option "/>
+  <jaxb:XmlRootElement name="ExtractExpression" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.utils.xmlio.ExtractExpressions"/>
+  <annox:field name="defaultResult">
+    <jaxb:XmlElement name="DefaultResult" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.utils.xmlio.ExtractExpressions"/>
+  </annox:field>
+  <annox:field name="expression">
+    <jaxb:XmlElement name="Expression" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.utils.xmlio.ExtractExpressions"/>
+  </annox:field>
+  <annox:field name="name">
+    <jaxb:XmlElement name="Name" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.utils.xmlio.ExtractExpressions"/>
+  </annox:field>
+  <annox:field name="option">
+    <jaxb:XmlElement name="Option" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.utils.xmlio.ExtractExpressions"/>
+  </annox:field>
+</annox:class>

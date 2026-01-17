@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="ASCII"?>
+<annox:class xmlns:annox="http://annox.dev.java.net" xmlns:jaxb="http://annox.dev.java.net/javax.xml.bind.annotation" name="PGPEncryptConfiguration">
+  <jaxb:XmlAccessorType value="NONE"/>
+  <jaxb:XmlType name="PGPEncryptConfigurationType" propOrder="keyStoreBasePath "/>
+  <jaxb:XmlRootElement name="PGPEncryptConfiguration" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.pgp.PGPEncryptConfiguration"/>
+  <annox:field name="keyStoreBasePath">
+    <jaxb:XmlElement name="KeyStoreBasePath" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.pgp.PGPEncryptConfiguration"/>
+  </annox:field>
+</annox:class>

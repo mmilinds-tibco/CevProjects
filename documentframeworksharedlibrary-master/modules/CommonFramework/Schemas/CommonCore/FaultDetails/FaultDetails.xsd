@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema xmlns="urn:ceva:eai:bwce:cfw:doc:faultdetails" xmlns:xsd="http://www.w3.org/2001/XMLSchema" attributeFormDefault="unqualified" elementFormDefault="unqualified" targetNamespace="urn:ceva:eai:bwce:cfw:doc:faultdetails">
+	<xsd:complexType name="ErrorReportType">
+		<xsd:sequence>
+			<xsd:element form="unqualified" name="StackTrace" type="xsd:string" />
+			<xsd:element form="unqualified" name="Msg" type="xsd:string" />
+			<xsd:element form="unqualified" name="FullClass" type="xsd:string" />
+			<xsd:element form="unqualified" name="Class" type="xsd:string" />
+			<xsd:element form="unqualified" name="ProcessStack" type="xsd:string" />
+			<xsd:element form="unqualified" minOccurs="0" name="MsgCode" type="xsd:string" />
+			<xsd:element form="unqualified" minOccurs="0" name="Data" type="anydata" />
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="anydata">
+		<xsd:sequence>
+			<xsd:any maxOccurs="unbounded" minOccurs="0" namespace="##any" processContents="skip" />
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="FaultPropertiesType">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="SyncResponse" type="SyncResponseType" />
+			<xsd:element minOccurs="0" name="IsRecoverable" type="RecoverableErrorType" />
+			<xsd:element minOccurs="0" name="ErrorCode" type="xsd:string" />
+			<xsd:element minOccurs="0" name="ErrorLevel" type="xsd:string" />
+			<xsd:element minOccurs="0" name="ErrorType" type="xsd:string" />
+			<xsd:element minOccurs="0" name="ErrorCategory" type="xsd:string" />
+			<xsd:element form="unqualified" minOccurs="0" name="Data" type="anydata" />
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="SyncResponseType">
+		<xsd:simpleContent>
+			<xsd:extension base="xsd:string">
+				<xsd:attribute name="code" type="xsd:int" use="required" />
+			</xsd:extension>
+		</xsd:simpleContent>
+	</xsd:complexType>
+	<xsd:complexType name="RecoverableErrorType">
+		<xsd:simpleContent>
+			<xsd:extension base="xsd:boolean">
+				<xsd:attribute name="minDelayMS" type="xsd:long" />
+				<xsd:attribute name="backoffCoefficient" type="xsd:double" />
+				<xsd:attribute name="maxDelayMS" type="xsd:long" />
+				<xsd:attribute name="maxAttempts" type="xsd:int" />
+				<xsd:attribute name="resetOnMax" type="xsd:boolean" />
+				<xsd:attribute name="addJitter" type="xsd:boolean" />
+			</xsd:extension>
+		</xsd:simpleContent>
+	</xsd:complexType>
+	<xsd:complexType name="FaultDetailsType">
+		<xsd:sequence>
+			<xsd:element name="ErrorReport" type="ErrorReportType" />
+			<xsd:element minOccurs="0" name="FaultProperties" type="FaultPropertiesType" />
+		</xsd:sequence>
+		<xsd:attribute name="severity" type="xsd:string" />
+	</xsd:complexType>
+	<xsd:element name="ErrorReport" type="ErrorReportType" />
+	<xsd:element name="FaultDetails" type="FaultDetailsType" />
+	<!-- <xsd:element name="ProcessContext" type="ProcessContextType"/> -->
+	<xsd:element name="FaultProperties" type="FaultPropertiesType" />
+	<xsd:element name="DocumentFault">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element minOccurs="0" name="DocumentId" type="xsd:string" />
+				<xsd:element ref="FaultDetails" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:complexType name="exceptiondata">
+		<xsd:sequence>
+			<xsd:any namespace="##any" processContents="lax" />
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:element name="exceptiondata" type="exceptiondata" />
+</xsd:schema>

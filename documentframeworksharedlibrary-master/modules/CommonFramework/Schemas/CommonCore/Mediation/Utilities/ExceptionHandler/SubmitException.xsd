@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema xmlns:doc="urn:ceva:eai:bwce:cfw:doc:event"  xmlns:fault="urn:ceva:eai:bwce:cfw:doc:faultdetails" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions" xmlns:xsd="http://www.w3.org/2001/XMLSchema" attributeFormDefault="unqualified" elementFormDefault="unqualified" targetNamespace="urn:ceva:eai:bwce:cfw:doc:submitexception" xmlns:sme="urn:ceva:eai:bwce:cfw:doc:submitexception">
+	<xsd:import namespace="urn:ceva:eai:bwce:cfw:doc:event" schemaLocation="../../../../CommonCore/Context/DocumentEvent.xsd" />
+	<xsd:import namespace="urn:ceva:eai:bwce:cfw:doc:faultdetails" schemaLocation="../../../../CommonCore/FaultDetails/FaultDetails.xsd" />
+	<xsd:element name="Input">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:group ref="doc:DocIDPropsOverrideGroup" />
+				<xsd:element ref="fault:FaultDetails" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="Output">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:group ref="doc:DocIDPropsOverrideGroup" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+</xsd:schema>

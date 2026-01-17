@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="urn:ceva:eai:bwce:cfw:doc:converter" targetNamespace="urn:ceva:eai:bwce:cfw:doc:converter" elementFormDefault="unqualified" attributeFormDefault="unqualified">
+	<xsd:element name="Message">
+		<xsd:complexType>
+			<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				<xsd:element name="SegmentGroup" type="SegmentGroupType"/>
+				<xsd:element name="Segment" type="SegmentType"/>
+			</xsd:choice>
+			<xsd:attribute name="standard" type="xsd:string" use="required"/>
+			<xsd:attribute name="version" type="xsd:string" use="required"/>
+			<xsd:attribute name="release" type="xsd:string" use="required"/>
+			<xsd:attribute name="name" type="xsd:string" use="required"/>
+			<xsd:attribute name="minRepeat" type="xsd:decimal" use="required"/>
+			<xsd:attribute name="maxRepeat" type="xsd:decimal" use="required"/>
+			<xsd:attribute name="description" type="xsd:string"/>
+			<xsd:attribute name="hideElement" type="xsd:boolean"/>
+			<xsd:attribute name="enableMissValue" type="xsd:boolean"/>
+			<xsd:attribute name="escape" type="xsd:string"/>
+			<xsd:attribute name="decimal" type="xsd:string"/>
+			<xsd:attribute name="ensureDelimiters" type="xsd:boolean"/>
+			<xsd:attribute name="disableDefaultingDelimiters" type="xsd:boolean"/>
+			<xsd:attribute name="defaultOutputNS" type="xsd:string"/>
+			<xsd:attribute name="maxIdentifierLength" type="xsd:decimal"/>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:complexType name="SegmentGroupType">
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+			<xsd:element name="SegmentGroup" type="SegmentGroupType"/>
+			<xsd:element name="Segment" type="SegmentType"/>
+		</xsd:choice>
+		<xsd:attribute name="name" type="xsd:string" use="required"/>
+		<xsd:attribute name="minRepeat" type="xsd:decimal" use="required"/>
+		<xsd:attribute name="maxRepeat" type="xsd:decimal" use="required"/>
+		<xsd:attribute name="id" type="xsd:string"/>
+		<xsd:attribute name="description" type="xsd:string"/>
+		<xsd:attribute name="hideElement" type="xsd:boolean"/>
+	</xsd:complexType>
+	<xsd:complexType name="SegmentType">
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+			<xsd:element name="DataElementGroup" type="DataElementGroupType"/>
+			<xsd:element name="DataElement" type="DataElementType"/>
+		</xsd:choice>
+		<xsd:attribute name="name" type="xsd:string" use="required"/>
+		<xsd:attribute name="minRepeat" type="xsd:decimal" use="required"/>
+		<xsd:attribute name="maxRepeat" type="xsd:decimal" use="required"/>
+		<xsd:attribute name="id" type="xsd:string"/>
+		<xsd:attribute name="description" type="xsd:string"/>
+		<xsd:attribute name="delimiter" type="xsd:string"/>
+		<xsd:attribute name="hideElement" type="xsd:boolean"/>
+	</xsd:complexType>
+	<xsd:complexType name="DataElementGroupType">
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+			<xsd:element name="DataElement" type="DataElementType"/>
+		</xsd:choice>
+		<xsd:attribute name="name" type="xsd:string" use="required"/>
+		<xsd:attribute name="minRepeat" type="xsd:decimal" use="required"/>
+		<xsd:attribute name="maxRepeat" type="xsd:decimal" use="required"/>
+		<xsd:attribute name="description" type="xsd:string"/>
+		<xsd:attribute name="delimiter" type="xsd:string"/>
+		<xsd:attribute name="hideElement" type="xsd:boolean"/>
+	</xsd:complexType>
+	<xsd:complexType name="DataElementType">
+		<xsd:attribute name="name" type="xsd:string" use="required"/>
+		<xsd:attribute name="minRepeat" type="xsd:decimal" use="required"/>
+		<xsd:attribute name="maxRepeat" type="xsd:decimal" use="required"/>
+		<xsd:attribute name="minLength" type="xsd:decimal" use="required"/>
+		<xsd:attribute name="maxLength" type="xsd:decimal" use="required"/>
+		<xsd:attribute name="ediType" type="xsd:string" use="required"/>
+		<xsd:attribute name="ediOptions" type="xsd:string" use="required"/>
+		<xsd:attribute name="xmlType" type="xsd:string" use="required"/>
+		<xsd:attribute name="xmlOptions" type="xsd:string" use="required"/>
+		<xsd:attribute name="startDelimiter" type="xsd:string"/>
+		<xsd:attribute name="delimiter" type="xsd:string"/>
+		<xsd:attribute name="hideElement" type="xsd:boolean"/>
+		<xsd:attribute name="limitToMax" type="xsd:boolean"/>
+		<xsd:attribute name="fillToMax" type="xsd:boolean"/>
+		<xsd:attribute name="noEscape" type="xsd:boolean"/>
+		<xsd:attribute name="default" type="xsd:string"/>
+		<xsd:attribute name="description" type="xsd:string"/>
+	</xsd:complexType>
+</xsd:schema>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<msv:DocumentRoot xmlns:msv="http://tns.tibco.com/bw/model/core/moduleSV">
+  <moduleSharedVariables>
+    <moduleSharedVariable name="Config" type="{urn:ceva:eai:bwce:sftp:plugin}SFtpRouting" initialValueMode="none"/>
+  </moduleSharedVariables>
+  <import importType="http://www.w3.org/2001/XMLSchema" namespace="urn:ceva:eai:bwce:sftp:plugin" location="../Schemas/SFTPTechPlugin.xsd"/>
+</msv:DocumentRoot>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema xmlns:doc="urn:ceva:eai:bwce:cfw:doc:event" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions" xmlns:tns="urn:ceva:eai:bwce:cfw:converter:anyc" xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="unqualified"
+	attributeFormDefault="unqualified" targetNamespace="urn:ceva:eai:bwce:cfw:converter:anyc">
+	<xsd:import namespace="urn:ceva:eai:bwce:cfw:doc:event" schemaLocation="../../../Context/DocumentEvent.xsd" />
+	<xsd:element name="Input">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element ref="tns:ConverterConfig" maxOccurs="1" minOccurs="0" />
+				<xsd:element ref="tns:ConverterInput" maxOccurs="1" minOccurs="0" />
+				<xsd:element ref="tns:ConverterOutput" maxOccurs="1" minOccurs="0" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="ConverterConfig">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="InputFormatDescription" type="xsd:string" minOccurs="0" />
+				<xsd:element name="TransformationXSLT" type="xsd:string" minOccurs="0" />
+				<xsd:element name="TransformationParam" type="tns:ParamType" maxOccurs="unbounded" minOccurs="0" />
+				<xsd:element name="OutputFormatDescription" type="xsd:string" minOccurs="0" />
+				<xsd:element name="EnableDebug" type="xsd:boolean" minOccurs="0" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="ConverterInput">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:choice>
+					<xsd:element name="DocumentID" type="xsd:string" />
+					<xsd:element name="DataText" type="xsd:string" />
+					<xsd:element name="DataBin" type="xsd:base64Binary" />
+				</xsd:choice>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>	
+	<xsd:element name="ConverterOutput">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="OutputTarget" type="tns:OutputTargetType" />
+				<xsd:element ref="tns:OutputDocument" maxOccurs="1" minOccurs="0" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>		
+	<xsd:element name="OutputDocument">
+		<xsd:complexType>
+			<xsd:sequence>
+					<xsd:group ref="doc:DocBaseInputGroup" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:complexType name="ParamType">
+		<xsd:simpleContent>
+			<xsd:extension base="xsd:string">
+				<xsd:attribute name="name" type="xsd:string" use="required" />
+			</xsd:extension>
+		</xsd:simpleContent>
+	</xsd:complexType>
+	<xsd:simpleType name="OutputTargetType">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="document" />
+			<xsd:enumeration value="text" />
+			<xsd:enumeration value="binary" />
+		</xsd:restriction>
+	</xsd:simpleType>
+	<xsd:complexType name="DocumentOutputType">
+		<xsd:sequence>
+			<xsd:element name="DocumentID" type="xsd:string" />
+			<xsd:element ref="doc:DocumentAttributes" />
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:element name="Output">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="OutputTarget" type="tns:OutputTargetType" />
+				<xsd:choice>
+					<xsd:element name="OutputDocument" type="tns:DocumentOutputType" />
+					<xsd:element name="OutputDataText" type="xsd:string" />
+					<xsd:element name="OutputDataBin" type="xsd:base64Binary" />					
+				</xsd:choice>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="ConverterFault">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="ErrorCode" type="xsd:string"/>
+				<xsd:element name="ErrorMsg" type="xsd:string"/>
+				<xsd:element name="ErrorStack" type="xsd:string" minOccurs="0"/>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>	
+</xsd:schema>

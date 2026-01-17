@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sca:composite xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:BW="http://xsd.tns.tibco.com/amf/models/sca/implementationtype/BW" xmlns:XMLSchema="http://www.w3.org/2001/XMLSchema" xmlns:amazoncs="http://ns.tibco.com/bw/sharedresource/amazoncs" xmlns:compositeext="http://schemas.tibco.com/amx/3.0/compositeext" xmlns:property="http://ns.tibco.com/bw/property" xmlns:sca="http://www.osoa.org/xmlns/sca/1.0" xmlns:scaext="http://xsd.tns.tibco.com/amf/models/sca/extensions" xmi:id="_Fe2loKdGEe-eQ-vffJ1kqQ" targetNamespace="http://tns.tibco.com/bw/composite/AMZS3TechPlugin" name="AMZS3TechPlugin" compositeext:version="1.0.0" compositeext:formatVersion="2">
+  <sca:property xmi:id="_FrbCAKdGEe-eQ-vffJ1kqQ" name="BW.APPNODE.NAME" type="XMLSchema:string" scalable="true"/>
+  <sca:property xmi:id="_Frt88KdGEe-eQ-vffJ1kqQ" name="BW.DEPLOYMENTUNIT.NAME" type="XMLSchema:string" scalable="true"/>
+  <sca:property xmi:id="_Frt88adGEe-eQ-vffJ1kqQ" name="BW.HOST.NAME" type="XMLSchema:string" scalable="true"/>
+  <sca:property xmi:id="_Frt88qdGEe-eQ-vffJ1kqQ" name="BW.DEPLOYMENTUNIT.VERSION" type="XMLSchema:string" scalable="true"/>
+  <sca:property xmi:id="_Frt886dGEe-eQ-vffJ1kqQ" name="BW.MODULE.VERSION" type="XMLSchema:string" scalable="true"/>
+  <sca:property xmi:id="_Fr3t8KdGEe-eQ-vffJ1kqQ" name="BW.CLOUD.PORT" type="XMLSchema:int" scalable="true"/>
+  <sca:property xmi:id="_Fr3t8adGEe-eQ-vffJ1kqQ" name="BW.MODULE.NAME" type="XMLSchema:string" scalable="true"/>
+  <sca:property xmi:id="_9dsqkM0AEe-u8qu232T0VA" name="/AMZS3TechPlugin/advanced/ClientExecTimeoutSec" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_5V_1YM0AEe-u8qu232T0VA" name="/AMZS3TechPlugin/advanced/ConnectionTimeoutMS" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_9fnWIM0AEe-u8qu232T0VA" name="/AMZS3TechPlugin/advanced/MaxErrorRetry" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_9hYQsM0AEe-u8qu232T0VA" name="/AMZS3TechPlugin/advanced/RequestTimeoutMS" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_C_thoM0BEe-u8qu232T0VA" name="/AMZS3TechPlugin/advanced/UseGZIP" type="XMLSchema:boolean" scaext:simpleValue="false" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_C8ICIM0BEe-u8qu232T0VA" name="/AMZS3TechPlugin/advanced/UseProxy" type="XMLSchema:boolean" scaext:simpleValue="false" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_Rm_g8KvMEe-7yceDkyQzrA" name="/AMZS3TechPlugin/config/AWSAccessKey" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_sG3sMM0BEe-u8qu232T0VA" name="/AMZS3TechPlugin/config/AWSCrossAccountEnabled" type="XMLSchema:boolean" scaext:simpleValue="false" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_ASKcINgLEe-RVcKLr-O13g" name="/AMZS3TechPlugin/config/AWSCustomEndpoint" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_TlzmoM0AEe-u8qu232T0VA" name="/AMZS3TechPlugin/config/AWSExternalID" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_MUDnsKvMEe-7yceDkyQzrA" name="/AMZS3TechPlugin/config/AWSRegionName" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_Ta5XIM0AEe-u8qu232T0VA" name="/AMZS3TechPlugin/config/AWSRoleARN" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_TiJ1sM0AEe-u8qu232T0VA" name="/AMZS3TechPlugin/config/AWSRoleSessionName" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_RoyQsKvMEe-7yceDkyQzrA" name="/AMZS3TechPlugin/config/AWSSecretKey" type="property:password" scaext:simpleValue="#!C7xAW4xqVyR6bNn/4zI8uA==" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_1me8kNgKEe-RVcKLr-O13g" name="/AMZS3TechPlugin/config/AWSSessionToken" type="property:password" scaext:simpleValue="#!^ztPo+1Nb1MDYOuEbCEHumQ==" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_OYfIULDUEe-E-rHoz7MfUQ" name="/AMZS3TechPlugin/config/deploymentMode" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_aXxpsM0AEe-u8qu232T0VA" name="/AMZS3TechPlugin/config/ExpirationDurationMin" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_1-U2YLFeEe-E-rHoz7MfUQ" name="/AMZS3TechPlugin/config/receiveContextPath" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_vWPggO9WEe-KkIFblGm-fQ" name="/AMZS3TechPlugin/config/receiveContextPathSpec" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:component xmi:id="_ssobMKffEe-eQ-vffJ1kqQ" name="ComponentScheduledAMZS3toJMS" compositeext:version="1.0.0.qualifier">
+    <scaext:implementation xsi:type="BW:BWComponentImplementation" xmi:id="_ssxlIKffEe-eQ-vffJ1kqQ" processName="AMZS3TechPlugin.Mediation.Inbound.ScheduledAMZS3toJMS"/>
+  </sca:component>
+  <sca:component xmi:id="_81FvUrFdEe-E-rHoz7MfUQ" name="ComponentReceiver" compositeext:version="1.0.0.qualifier">
+    <scaext:implementation xsi:type="BW:BWComponentImplementation" xmi:id="_81FvU7FdEe-E-rHoz7MfUQ" processName="AMZS3TechPlugin.Mediation.Outbound.ESBDocReceiver"/>
+  </sca:component>
+</sca:composite>

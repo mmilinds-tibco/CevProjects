@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jndi:namedResource xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:jndi="http://xsd.tns.tibco.com/amf/models/sharedresource/jndi" xmlns:mqcon="http://ns.tibco.com/bw/palette/mqconfiguration" xmi:id="_tP4iIWOXEe-CDP1KkXLqOw" name="MQtechPlugin.Connections.MQConnection" type="mqcon:MqConnectionConfiguration">
+  <jndi:configuration xsi:type="mqcon:MqConnection" xmi:id="_tQBsEGOXEe-CDP1KkXLqOw">
+    <substitutionBindings xmi:id="_7tNLoHpyEe-YVp_KDTGubg" template="Host" propName="/MQTechPlugin/FromMQ/Connection/mqHostName"/>
+    <substitutionBindings xmi:id="_9xohgHpyEe-YVp_KDTGubg" template="Port" propName="/MQTechPlugin/FromMQ/Connection/mqPort"/>
+    <substitutionBindings xmi:id="__T6MkHpyEe-YVp_KDTGubg" template="Userid" propName="/MQTechPlugin/FromMQ/Connection/mqUser"/>
+    <substitutionBindings xmi:id="_KLYFYHpzEe-YVp_KDTGubg" template="Password" propName="/MQTechPlugin/FromMQ/Connection/mqPassword"/>
+    <substitutionBindings xmi:id="_ZosH8HpzEe-YVp_KDTGubg" template="ServerChannel" propName="/MQTechPlugin/FromMQ/Connection/mqServerChannelName"/>
+  </jndi:configuration>
+</jndi:namedResource>

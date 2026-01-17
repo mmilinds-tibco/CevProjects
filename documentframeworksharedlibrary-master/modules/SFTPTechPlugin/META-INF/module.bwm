@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sca:composite xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:BW="http://xsd.tns.tibco.com/amf/models/sca/implementationtype/BW" xmlns:XMLSchema="http://www.w3.org/2001/XMLSchema" xmlns:compositeext="http://schemas.tibco.com/amx/3.0/compositeext" xmlns:sca="http://www.osoa.org/xmlns/sca/1.0" xmlns:scaext="http://xsd.tns.tibco.com/amf/models/sca/extensions" xmi:id="_F3-EkFD0Ee-IMYOHHwCqHg" targetNamespace="http://tns.tibco.com/bw/composite/SFTPTechPlugin" name="SFTPTechPlugin" compositeext:version="1.0.0" compositeext:formatVersion="2">
+  <sca:property xmi:id="_F_zx8FD0Ee-IMYOHHwCqHg" name="BW.APPNODE.NAME" type="XMLSchema:string" scalable="true"/>
+  <sca:property xmi:id="_F_874FD0Ee-IMYOHHwCqHg" name="BW.DEPLOYMENTUNIT.NAME" type="XMLSchema:string" scalable="true"/>
+  <sca:property xmi:id="_F_874VD0Ee-IMYOHHwCqHg" name="BW.HOST.NAME" type="XMLSchema:string" scalable="true"/>
+  <sca:property xmi:id="_F_874lD0Ee-IMYOHHwCqHg" name="BW.DEPLOYMENTUNIT.VERSION" type="XMLSchema:string" scalable="true"/>
+  <sca:property xmi:id="_GAGs4FD0Ee-IMYOHHwCqHg" name="BW.MODULE.VERSION" type="XMLSchema:string" scalable="true"/>
+  <sca:property xmi:id="_GAGs4VD0Ee-IMYOHHwCqHg" name="BW.CLOUD.PORT" type="XMLSchema:int" scalable="true"/>
+  <sca:property xmi:id="_GAGs4lD0Ee-IMYOHHwCqHg" name="BW.MODULE.NAME" type="XMLSchema:string" scalable="true"/>
+  <sca:property xmi:id="_9DIuoF3oEe-Zv7r-fxw_lg" name="/SFTPTechPlugin/Config/deploymentMode" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_qve3EGxMEe-OidojwnKsUg" name="/SFTPTechPlugin/Config/receiveContextPath" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="__spDoO8IEe-0A42Pz6IZZA" name="/SFTPTechPlugin/Config/receivePathSpec" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:component xmi:id="_fDqlEFEBEe-IMYOHHwCqHg" name="ComponentScheduleEvent" compositeext:version="1.0.0.qualifier">
+    <scaext:implementation xsi:type="BW:BWComponentImplementation" xmi:id="_fDqlEVEBEe-IMYOHHwCqHg" processName="SFTPTechPlugin.Mediation.Inbound.ScheduleEvent"/>
+  </sca:component>
+  <sca:component xmi:id="_q_BYAFQbEe-TBbCUXKRVSQ" name="ComponentReceiver" compositeext:version="1.0.0.qualifier">
+    <scaext:implementation xsi:type="BW:BWComponentImplementation" xmi:id="_q_BYAVQbEe-TBbCUXKRVSQ" processName="SFTPTechPlugin.Mediation.Outbound.Receiver"/>
+  </sca:component>
+</sca:composite>

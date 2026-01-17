@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema xmlns="urn:ceva:eai:bwce:amzs3:plugin:GetSingleMessageType" xmlns:pref="urn:ceva:eai:bwce:amzs3:plugin" xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="urn:ceva:eai:bwce:amzs3:plugin:GetSingleMessageType">
+	<xsd:import namespace="urn:ceva:eai:bwce:amzs3:plugin" schemaLocation="../../Shared/AMZS3Routing.xsd" />
+	<xsd:element name="Input">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element minOccurs="0" name="alias" type="xsd:string" />
+				<xsd:element minOccurs="0" name="PollJob" type="xsd:string" />
+				<xsd:element minOccurs="0" ref="pref:RouteKey" />
+				<xsd:element name="AWSClientAccessor" type="xsd:string" minOccurs="0"/>
+				<xsd:element minOccurs="0" ref="pref:InboundDocRouting" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+</xsd:schema>

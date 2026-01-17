@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<xs:schema elementFormDefault="qualified" version="1.0" targetNamespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.pgp.PGPEncryptConfiguration" xmlns:tns="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.pgp.PGPEncryptConfiguration" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:element name="PGPEncryptConfiguration" type="tns:PGPEncryptConfigurationType"/>
+
+  <xs:complexType name="PGPEncryptConfigurationType">
+    <xs:sequence>
+      <xs:element name="KeyStoreBasePath" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>
+

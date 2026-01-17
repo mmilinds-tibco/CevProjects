@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="ASCII"?>
+<annox:class xmlns:annox="http://annox.dev.java.net" xmlns:jaxb="http://annox.dev.java.net/javax.xml.bind.annotation" name="ContentProvider">
+  <jaxb:XmlAccessorType value="NONE"/>
+  <jaxb:XmlType name="ContentProviderType" propOrder="contentBinary contentDocumentId contentFile contentLayout contentName contentText contentType "/>
+  <jaxb:XmlRootElement name="ContentProvider" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  <annox:field name="contentBinary">
+    <jaxb:XmlElement name="ContentBinary" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest" required="false"/>
+  </annox:field>
+  <annox:field name="contentDocumentId">
+    <jaxb:XmlElement name="ContentDocumentId" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  </annox:field>
+  <annox:field name="contentFile">
+    <jaxb:XmlElement name="ContentFile" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  </annox:field>
+  <annox:field name="contentLayout">
+    <jaxb:XmlElement name="ContentLayout" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  </annox:field>
+  <annox:field name="contentName">
+    <jaxb:XmlElement name="ContentName" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  </annox:field>
+  <annox:field name="contentText">
+    <jaxb:XmlElement name="ContentText" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  </annox:field>
+  <annox:field name="contentType">
+    <jaxb:XmlElement name="ContentType" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  </annox:field>
+</annox:class>

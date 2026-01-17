@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="ASCII"?>
+<annox:class xmlns:annox="http://annox.dev.java.net" xmlns:jaxb="http://annox.dev.java.net/javax.xml.bind.annotation" name="ExtractExpressions">
+  <jaxb:XmlAccessorType value="NONE"/>
+  <jaxb:XmlType name="ExtractExpressionsType" propOrder="expression "/>
+  <jaxb:XmlRootElement name="ExtractExpressions" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.utils.xmlio.ExtractExpressions"/>
+  <annox:field name="expression">
+    <jaxb:XmlElement name="Expression" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.utils.xmlio.ExtractExpressions"/>
+  </annox:field>
+</annox:class>

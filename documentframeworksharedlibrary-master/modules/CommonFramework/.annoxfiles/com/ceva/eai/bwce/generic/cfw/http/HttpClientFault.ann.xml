@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="ASCII"?>
+<annox:class xmlns:annox="http://annox.dev.java.net" xmlns:jaxb="http://annox.dev.java.net/javax.xml.bind.annotation" name="HttpClientFault">
+  <jaxb:XmlAccessorType value="NONE"/>
+  <jaxb:XmlType name="HttpClientFaultType" propOrder="content exceptionCauses exceptionClassName exceptionMessage exceptionStackTrace fatal msg msgCode statusCode statusText "/>
+  <jaxb:XmlRootElement name="HttpClientFault" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientFault"/>
+  <annox:field name="content">
+    <jaxb:XmlElement name="Content" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientFault"/>
+  </annox:field>
+  <annox:field name="exceptionCauses">
+    <jaxb:XmlElement name="ExceptionCauses" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientFault"/>
+  </annox:field>
+  <annox:field name="exceptionClassName">
+    <jaxb:XmlElement name="ExceptionClassName" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientFault"/>
+  </annox:field>
+  <annox:field name="exceptionMessage">
+    <jaxb:XmlElement name="ExceptionMessage" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientFault"/>
+  </annox:field>
+  <annox:field name="exceptionStackTrace">
+    <jaxb:XmlElement name="ExceptionStackTrace" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientFault"/>
+  </annox:field>
+  <annox:field name="fatal">
+    <jaxb:XmlElement name="Fatal" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientFault" required="false" type="java.lang.Boolean"/>
+  </annox:field>
+  <annox:field name="msg">
+    <jaxb:XmlElement name="Msg" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientFault"/>
+  </annox:field>
+  <annox:field name="msgCode">
+    <jaxb:XmlElement name="MsgCode" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientFault"/>
+  </annox:field>
+  <annox:field name="statusCode">
+    <jaxb:XmlElement name="StatusCode" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientFault"/>
+  </annox:field>
+  <annox:field name="statusText">
+    <jaxb:XmlElement name="StatusText" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientFault"/>
+  </annox:field>
+</annox:class>

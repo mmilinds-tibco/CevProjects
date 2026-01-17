@@ -1,0 +1,32 @@
+<TranscoderConfig systemAlias="DXC" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="urn:ceva:eai:bwce:cfw:doc:transcode:rules" xsi:schemaLocation="urn:ceva:eai:bwce:cfw:doc:transcode:rules /home/local/ceva-git-repo-v3/eai/frameworkcomponents-ce/plugins/documentframeworksharedlibrary/modules/CommonFramework/Schemas/CommonCore/Transcode/DocumentPropertiesTranscodeRules.xsd">
+	<defaultInternalCategory>Doc</defaultInternalCategory>
+	<defaultExternalCategory>DXC</defaultExternalCategory>
+	<rules>
+		<rule internal="DocumentApplicationID" external="CEVA_ApplicationID">
+			<forward required="false">
+				<defaultValue>UNKNOWN</defaultValue>
+			</forward>
+			<reverse required="true">
+				<validation engine="mregexp" errorMessage="ApplicationID must be have a value">^[a-zA-Z0-9]+$</validation>
+			</reverse>
+		</rule>
+		<rule internal="DocumentBusinessLine" external="CEVA_BusinessLine">
+			<forward required="false">
+				<defaultValue>UNKNOWN</defaultValue>
+			</forward>
+			<reverse required="true">
+				<transformation engine="jxpath">fnc:uppercase($value)</transformation>
+				<validation engine="mregexp" errorMessage="BusinessLine must be have a value">^GR|AO|CS|FV|CL$</validation>
+			</reverse>
+		</rule>
+		<rule internal="DocumentRegion" external="CEVA_Region">
+			<forward required="false">
+				<defaultValue>GLOBAL</defaultValue>
+			</forward>
+			<reverse required="true">
+				<transformation engine="jxpath">fnc:uppercase($value)</transformation>
+				<validation engine="mregexp" errorMessage="Region must be have a value">^APAC|EMEA|IMEA|NOTAM|LATAM|GLOBAL$</validation>
+			</reverse>
+		</rule>
+	</rules>
+</TranscoderConfig>

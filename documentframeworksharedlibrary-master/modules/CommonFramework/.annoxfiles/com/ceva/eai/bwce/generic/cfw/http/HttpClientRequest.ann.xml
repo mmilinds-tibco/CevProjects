@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="ASCII"?>
+<annox:class xmlns:annox="http://annox.dev.java.net" xmlns:jaxb="http://annox.dev.java.net/javax.xml.bind.annotation" name="HttpClientRequest">
+  <jaxb:XmlAccessorType value="NONE"/>
+  <jaxb:XmlType name="HttpClientRequestType" propOrder="baseURL basicAuthentication content contentMultiPartFormField contentUrlEncFormField httpMethod httpProxy queryParamField queryString requestHeaders requestSettings responseSettings transportSecurity "/>
+  <jaxb:XmlRootElement name="HttpClientRequest" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  <annox:field name="baseURL">
+    <jaxb:XmlElement name="BaseURL" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  </annox:field>
+  <annox:field name="basicAuthentication">
+    <jaxb:XmlElement name="BasicAuthentication" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  </annox:field>
+  <annox:field name="content">
+    <jaxb:XmlElement name="Content" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  </annox:field>
+  <annox:field name="contentMultiPartFormField">
+    <jaxb:XmlElement name="ContentMultiPartFormField" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  </annox:field>
+  <annox:field name="contentUrlEncFormField">
+    <jaxb:XmlElement name="ContentUrlEncFormField" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  </annox:field>
+  <annox:field name="httpMethod">
+    <jaxb:XmlElement name="HttpMethod" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  </annox:field>
+  <annox:field name="httpProxy">
+    <jaxb:XmlElement name="HttpProxy" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  </annox:field>
+  <annox:field name="queryParamField">
+    <jaxb:XmlElement name="QueryParamField" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  </annox:field>
+  <annox:field name="queryString">
+    <jaxb:XmlElement name="QueryString" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  </annox:field>
+  <annox:field name="requestHeaders">
+    <jaxb:XmlElement name="RequestHeaders" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  </annox:field>
+  <annox:field name="requestSettings">
+    <jaxb:XmlElement name="RequestSettings" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  </annox:field>
+  <annox:field name="responseSettings">
+    <jaxb:XmlElement name="ResponseSettings" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  </annox:field>
+  <annox:field name="transportSecurity">
+    <jaxb:XmlElement name="TransportSecurity" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  </annox:field>
+</annox:class>

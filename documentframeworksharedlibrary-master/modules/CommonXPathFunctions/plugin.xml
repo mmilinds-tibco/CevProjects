@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+    <extension id="CommonXPathFunctions_File" name="CommonXPathFunctions_File" point="com.tibco.xml.cxf.common.customXPathFunction">
+        <customXPathFunctionGroup id="com.ceva.eai.bwce.generic.cfw.xpathfnc.fileutil.FileTypeUtilsImpl" class="com.ceva.eai.bwce.generic.cfw.xpathfnc.fileutil.FileTypeUtilsImpl"></customXPathFunctionGroup>
+    </extension>
+    <extension id="CommonXPathFunctions_String" name="CommonXPathFunctions_String" point="com.tibco.xml.cxf.common.customXPathFunction">
+        <customXPathFunctionGroup class="com.ceva.eai.bwce.generic.cfw.xpathfnc.stringutil.StringTypeUtilsImpl" id="com.ceva.eai.bwce.generic.cfw.xpathfnc.stringutil.StringTypeUtilsImpl"> </customXPathFunctionGroup>
+    </extension>
+    <extension id="CommonXPathFunctions_Date" name="CommonXPathFunctions_Date" point="com.tibco.xml.cxf.common.customXPathFunction">
+        <customXPathFunctionGroup class="com.ceva.eai.bwce.generic.cfw.xpathfnc.dateutil.DateUtilsImpl" id="com.ceva.eai.bwce.generic.cfw.xpathfnc.dateutil.DateUtilsImpl"> </customXPathFunctionGroup>
+    </extension>
+    <extension id="CommonXPathFunctions_Secure" name="CommonXPathFunctions_Secure" point="com.tibco.xml.cxf.common.customXPathFunction">
+        <customXPathFunctionGroup class="com.ceva.eai.bwce.generic.cfw.xpathfnc.secureutil.SecurityUtilsImpl" id="com.ceva.eai.bwce.generic.cfw.xpathfnc.secureutil.SecurityUtilsImpl"> </customXPathFunctionGroup>
+    </extension>
+    <extension id="CommonXPathFunctions_Rules" name="CommonXPathFunctions_Rules" point="com.tibco.xml.cxf.common.customXPathFunction">
+        <customXPathFunctionGroup class="com.ceva.eai.bwce.generic.cfw.xpathfnc.rulesutil.BusinessRulesImpl" id="com.ceva.eai.bwce.generic.cfw.xpathfnc.rulesutil.BusinessRulesImpl"></customXPathFunctionGroup>
+    </extension>
+</plugin>

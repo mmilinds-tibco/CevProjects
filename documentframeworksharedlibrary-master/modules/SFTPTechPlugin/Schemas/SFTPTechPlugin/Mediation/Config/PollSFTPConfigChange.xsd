@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema targetNamespace="urn:ceva:eai:bwce:sftp:plugin:PollSFTPConfigChange" elementFormDefault="qualified" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:sftp="urn:ceva:eai:bwce:sftp:plugin" xmlns="urn:ceva:eai:bwce:sftp:plugin:PollSFTPConfigChange">
+	<xsd:import namespace="urn:ceva:eai:bwce:sftp:plugin"></xsd:import>
+	<xsd:element name="group">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element maxOccurs="unbounded" minOccurs="0" name="resourceURI" type="xsd:string" />
+				<xsd:element ref="sftp:SFtpRouting" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="checkEnabled">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="hasInboundEnabled" type="xsd:boolean"/>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+    
+</xsd:schema>

@@ -1,0 +1,37 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: EMSTechPlugin Module
+Bundle-SymbolicName: EMSTechPlugin
+Bundle-Version: 1.0.0.qualifier
+Bundle-ClassPath: .
+Bundle-Vendor: TIBCO Software Inc.
+Require-Bundle: CommonFramework;bundle-version="1.3.1",
+ CommonRouter;bundle-version="1.3.1"
+Provide-Capability: com.tibco.bw.module; name="EMSTechPlugin"; version:Version="1.0.0",
+ com.tibco.bw.schemas; ns="urn:ceva:eai:bwce:emstp:config:propnamelookup",
+ com.tibco.bw.schemas; ns="urn:ceva:eai:bwce:emstp:utils:replay:delay",
+ com.tibco.bw.processes; name="EMSTechPlugin.Mediation.FromEMS.Service",
+ com.tibco.bw.processes; name="EMSTechPlugin.Mediation.Utilities.Send",
+ com.tibco.bw.resources; name="EMSTechPlugin.Connections",
+ com.tibco.bw.resources; name="EMSTechPlugin.GlobalInstance",
+ com.tibco.bw.processes; name="EMSTechPlugin.Mediation.ToEMS.Service",
+ com.tibco.bw.processes; name="EMSTechPlugin.Mediation.Utilities.Replay"
+TIBCO-BW-Version: 2.9.1 V52 2024-02-14
+Import-Package: com.tibco.bw.runtime;version="6.3.3001",
+ org.apache.commons.codec;version="1.7.100",
+ org.apache.commons.codec.binary;version="1.7.100"
+TIBCO-BW-SharedModule: META-INF/module.bwm
+TIBCO-BW-JobSharedVariables: META-INF/module.jsv
+Bundle-RequiredExecutionEnvironment: JavaSE-11
+TIBCO-BW-ConfigProfile: META-INF/default.substvar
+TIBCO-BW-ModuleSharedVariables: META-INF/module.msv
+TIBCO-BW-Edition: bwcf
+Require-Capability: com.tibco.bw.model; filter:="(name=bwext)",
+ com.tibco.bw.module; filter:="(&(name=CommonFramework)(version=1.3.1))",
+ com.tibco.bw.module; filter:="(&(name=CommonRouter)(version=1.3.1))",
+ com.tibco.bw.palette; filter:="(name=bw.generalactivities)",
+ com.tibco.bw.palette; filter:="(name=bw.java)",
+ com.tibco.bw.palette; filter:="(name=bw.jms)",
+ com.tibco.bw.palette; filter:="(name=bw.http)",
+ com.tibco.bw.sharedresource.model; filter:="(name=bw.java)",
+ com.tibco.bw.sharedresource.model; filter:="(name=bw.jmsconnection)"

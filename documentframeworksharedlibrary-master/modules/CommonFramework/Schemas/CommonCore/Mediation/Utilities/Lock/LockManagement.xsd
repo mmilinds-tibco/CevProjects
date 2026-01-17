@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema xmlns:tibex="http://www.tibco.com/bpel/2007/extensions" xmlns:tns="urn:ceva:eai:bwce:cfw:lock:LockManagement" xmlns:xsd="http://www.w3.org/2001/XMLSchema" attributeFormDefault="unqualified" elementFormDefault="qualified"
+	targetNamespace="urn:ceva:eai:bwce:cfw:lock:LockManagement">
+	<xsd:element name="Input">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="LockName" type="xsd:string" />
+				<xsd:element name="LockAction" type="xsd:string" />
+				<xsd:element name="LockAtMostFor" type="xsd:duration" minOccurs="0" />
+				<xsd:element name="lockAtLeastFor" type="xsd:duration"  minOccurs="0"/>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="Output">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="LockName" type="xsd:string" />
+				<xsd:element name="LockStatus" type="xsd:string" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+</xsd:schema>

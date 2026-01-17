@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<xs:schema elementFormDefault="unqualified" version="1.0" targetNamespace="urn:com.ceva.eai.bwce.generic.cfw.oauth.OAuthToken" xmlns:tns="urn:com.ceva.eai.bwce.generic.cfw.oauth.OAuthToken" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:element name="OAuthToken" type="tns:OAuthTokenType"/>
+
+  <xs:complexType name="OAuthTokenType">
+    <xs:sequence>
+      <xs:element name="id_token" type="xs:string" minOccurs="0"/>
+      <xs:element name="token_type" type="xs:string" minOccurs="0"/>
+      <xs:element name="access_token" type="xs:string" minOccurs="0"/>
+      <xs:element name="refresh_token" type="xs:string" minOccurs="0"/>
+      <xs:element name="scope" type="xs:string" minOccurs="0"/>
+      <xs:element name="expires_in" type="xs:long" minOccurs="0"/>
+      <xs:element name="expires_ts" type="xs:long" minOccurs="0"/>
+      <xs:element name="error" type="xs:string" minOccurs="0"/>
+      <xs:element name="error_description" type="xs:string" minOccurs="0"/>
+      <xs:element name="meta_data" type="tns:MetaDataType" minOccurs="0" maxOccurs="unbounded"/>      
+    </xs:sequence>
+  </xs:complexType>
+  
+  <xs:complexType name="MetaDataType">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="name" type="xs:string" use="required"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+    
+</xs:schema>
+

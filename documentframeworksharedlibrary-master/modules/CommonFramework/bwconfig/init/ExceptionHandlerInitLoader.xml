@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config xmlns="urn:ceva:eai:bwce:cfw:doc:config:loader">
+	<alias>ExceptionHandlingConfig</alias>
+	<startProcess>CommonFramework/CommonCore.Mediation.Utilities.ExceptionHandler.LoadExceptionHandlerConfiguration</startProcess>
+	<name path="/exceptionhandler/">*.xml</name>		
+</Config>

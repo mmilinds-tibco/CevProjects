@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="ASCII"?>
+<annox:class xmlns:annox="http://annox.dev.java.net" xmlns:jaxb="http://annox.dev.java.net/javax.xml.bind.annotation" name="Document">
+  <jaxb:XmlAccessorType value="NONE"/>
+  <jaxb:XmlType name="DocumentType" propOrder="base64 binary compressed compressionType documentCategory documentCorrelationID documentEncoding documentID documentMimeType documentName documentNameGenerated documentPriority documentSizeBytes documentSourceID documentStoreID documentStoreReference documentType documentTypeGroup properties reference referenceIsUrl registered "/>
+  <jaxb:XmlRootElement name="Document" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.model.Document"/>
+  <annox:field name="base64">
+    <jaxb:XmlElement name="Base64" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.model.Document" required="false" type="java.lang.Boolean"/>
+  </annox:field>
+  <annox:field name="binary">
+    <jaxb:XmlElement name="Binary" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.model.Document" required="false" type="java.lang.Boolean"/>
+  </annox:field>
+  <annox:field name="compressed">
+    <jaxb:XmlElement name="Compressed" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.model.Document" required="false" type="java.lang.Boolean"/>
+  </annox:field>
+  <annox:field name="compressionType">
+    <jaxb:XmlElement name="CompressionType" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.model.Document"/>
+  </annox:field>
+  <annox:field name="documentCategory">
+    <jaxb:XmlElement name="DocumentCategory" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.model.Document"/>
+  </annox:field>
+  <annox:field name="documentCorrelationID">
+    <jaxb:XmlElement name="DocumentCorrelationID" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.model.Document"/>
+  </annox:field>
+  <annox:field name="documentEncoding">
+    <jaxb:XmlElement name="DocumentEncoding" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.model.Document"/>
+  </annox:field>
+  <annox:field name="documentID">
+    <jaxb:XmlElement name="DocumentID" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.model.Document"/>
+  </annox:field>
+  <annox:field name="documentMimeType">
+    <jaxb:XmlElement name="DocumentMimeType" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.model.Document"/>
+  </annox:field>
+  <annox:field name="documentName">
+    <jaxb:XmlElement name="DocumentName" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.model.Document"/>
+  </annox:field>
+  <annox:field name="documentNameGenerated">
+    <jaxb:XmlElement name="DocumentNameGenerated" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.model.Document" required="false" type="java.lang.Boolean"/>
+  </annox:field>
+  <annox:field name="documentPriority">
+    <jaxb:XmlElement name="DocumentPriority" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.model.Document" required="false" type="java.lang.Integer"/>
+  </annox:field>
+  <annox:field name="documentSizeBytes">
+    <jaxb:XmlElement name="DocumentSizeBytes" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.model.Document" required="false" type="java.lang.Long"/>
+  </annox:field>
+  <annox:field name="documentSourceID">
+    <jaxb:XmlElement name="DocumentSourceID" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.model.Document"/>
+  </annox:field>
+  <annox:field name="documentStoreID">
+    <jaxb:XmlElement name="DocumentStoreID" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.model.Document"/>
+  </annox:field>
+  <annox:field name="documentStoreReference">
+    <jaxb:XmlElement name="DocumentStoreReference" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.model.Document"/>
+  </annox:field>
+  <annox:field name="documentType">
+    <jaxb:XmlElement name="DocumentType" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.model.Document"/>
+  </annox:field>
+  <annox:field name="documentTypeGroup">
+    <jaxb:XmlElement name="DocumentTypeGroup" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.model.Document"/>
+  </annox:field>
+  <annox:field name="properties">
+    <jaxb:XmlElement name="Properties" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.model.Document"/>
+  </annox:field>
+  <annox:field name="reference">
+    <jaxb:XmlElement name="Reference" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.model.Document" required="false" type="java.lang.Boolean"/>
+  </annox:field>
+  <annox:field name="referenceIsUrl">
+    <jaxb:XmlElement name="ReferenceIsUrl" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.model.Document" required="false" type="java.lang.Boolean"/>
+  </annox:field>
+  <annox:field name="registered">
+    <jaxb:XmlElement name="Registered" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.model.Document" required="false" type="java.lang.Boolean"/>
+  </annox:field>
+</annox:class>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="ASCII"?>
+<annox:class xmlns:annox="http://annox.dev.java.net" xmlns:jaxb="http://annox.dev.java.net/javax.xml.bind.annotation" name="PGPEncryptionConfigConsumerOptions">
+  <jaxb:XmlAccessorType value="NONE"/>
+  <jaxb:XmlType name="PGPEncryptionConfigConsumerOptionsType" propOrder="decrypt decryptionKey decryptionPassphrase verificationCert verify "/>
+  <jaxb:XmlRootElement name="PGPEncryptionConfigConsumerOptions" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.pgp.PGPEncryptionConfigConsumerOptions"/>
+  <annox:field name="decrypt">
+    <jaxb:XmlElement name="Decrypt" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.pgp.PGPEncryptionConfigConsumerOptions" required="false" type="java.lang.Boolean"/>
+  </annox:field>
+  <annox:field name="decryptionKey">
+    <jaxb:XmlElement name="DecryptionKey" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.pgp.PGPEncryptionConfigConsumerOptions"/>
+  </annox:field>
+  <annox:field name="decryptionPassphrase">
+    <jaxb:XmlElement name="DecryptionPassphrase" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.pgp.PGPEncryptionConfigConsumerOptions"/>
+  </annox:field>
+  <annox:field name="verificationCert">
+    <jaxb:XmlElement name="VerificationCert" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.pgp.PGPEncryptionConfigConsumerOptions"/>
+  </annox:field>
+  <annox:field name="verify">
+    <jaxb:XmlElement name="Verify" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.pgp.PGPEncryptionConfigConsumerOptions" required="false" type="java.lang.Boolean"/>
+  </annox:field>
+</annox:class>

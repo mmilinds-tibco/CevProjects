@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="ASCII"?>
+<annox:class xmlns:annox="http://annox.dev.java.net" xmlns:jaxb="http://annox.dev.java.net/javax.xml.bind.annotation" name="ResponseHandling">
+  <jaxb:XmlAccessorType value="NONE"/>
+  <jaxb:XmlType name="ResponseHandlingType" propOrder="exceptionCauseFatalRegexp faultOnNonSuccessCode statusCodeFatalRegexp statusCodeSuccessRegexp "/>
+  <jaxb:XmlRootElement name="ResponseHandling" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  <annox:field name="exceptionCauseFatalRegexp">
+    <jaxb:XmlElement name="ExceptionCauseFatalRegexp" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  </annox:field>
+  <annox:field name="faultOnNonSuccessCode">
+    <jaxb:XmlElement name="FaultOnNonSuccessCode" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest" required="false" type="java.lang.Boolean"/>
+  </annox:field>
+  <annox:field name="statusCodeFatalRegexp">
+    <jaxb:XmlElement name="StatusCodeFatalRegexp" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  </annox:field>
+  <annox:field name="statusCodeSuccessRegexp">
+    <jaxb:XmlElement name="StatusCodeSuccessRegexp" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  </annox:field>
+</annox:class>

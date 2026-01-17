@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<xs:schema elementFormDefault="qualified" version="1.0" targetNamespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.scheduler.PollScheduleJobInfo" xmlns:tns="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.scheduler.PollScheduleJobInfo" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:element name="PollScheduleJobInfo" type="tns:PollScheduleJobInfoType"/>
+
+  <xs:complexType name="PollScheduleJobInfoType">
+    <xs:sequence>
+      <xs:element name="ConfigurationAlias" type="xs:string" minOccurs="0"/>
+      <xs:element name="ConfigurationReference" type="xs:string" minOccurs="0"/>
+      <xs:element name="GlobalInstanceID" type="xs:string" minOccurs="0"/>
+      <xs:element name="JobID" type="xs:string" minOccurs="0"/>
+      <xs:element name="ProcessStarterID" type="xs:string" minOccurs="0"/>
+      <xs:element name="SchedulerEngineID" type="xs:string" minOccurs="0"/>
+      <xs:element name="XmlConfig" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>
+

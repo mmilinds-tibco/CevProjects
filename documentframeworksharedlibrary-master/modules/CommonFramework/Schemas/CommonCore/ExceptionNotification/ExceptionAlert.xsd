@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="urn:ceva:eai:bwce:cfw:doc:exception-alert" targetNamespace="urn:ceva:eai:bwce:cfw:doc:exception-alert" elementFormDefault="unqualified" attributeFormDefault="unqualified"
+	xmlns:fault="urn:ceva:eai:bwce:cfw:doc:faultdetails">
+	<xs:import namespace="urn:ceva:eai:bwce:cfw:doc:faultdetails"></xs:import>
+	<xs:element name="ExceptionAlert">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="Header" />
+				<xs:element ref="Context" />
+				<xs:element ref="Document" minOccurs="0" />
+				<xs:element ref="fault:FaultDetails" />
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Header">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="ExceptionID" type="xs:string" />
+				<xs:element name="TimestampUTC" type="xs:dateTime" minOccurs="0" />
+				<xs:element name="TimestampEPOC" type="xs:unsignedLong" minOccurs="0" />
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:group name="ContextGroupLegacy">
+		<xs:sequence>
+			<xs:element name="Domain" type="xs:string" />
+			<xs:element name="Deployment" type="xs:string" />
+			<xs:element name="ProjectName" type="xs:string" />
+			<xs:element name="EngineName" type="xs:string" />
+		</xs:sequence>
+	</xs:group>
+	<xs:group name="ContextGroup">
+		<xs:sequence>
+			<xs:group ref="BusinessContextGroup" />
+			<xs:group ref="EAIContextGroup" />
+		</xs:sequence>
+	</xs:group>
+	<xs:group name="EAIContextGroup">
+		<xs:sequence>
+			<xs:element name="EAINamespace" type="xs:string" minOccurs="0" />
+			<xs:element name="EAIPodName" type="xs:string" minOccurs="0" />
+			<xs:element name="EAINodeName" type="xs:string" minOccurs="0" />
+			<xs:element name="EAIApplicationName" type="xs:string" minOccurs="0" />
+			<xs:element name="EAIEngineName" type="xs:string" minOccurs="0" />
+			<xs:element name="EAIModuleName" type="xs:string" minOccurs="0" />
+		</xs:sequence>
+	</xs:group>
+	<xs:group name="BusinessContextGroup">
+		<xs:sequence>
+			<xs:element name="BusinessLine" type="xs:string" minOccurs="0" />
+			<xs:element name="ApplicationID" type="xs:string" minOccurs="0" />
+			<xs:element name="AccountID" type="xs:string" minOccurs="0" />
+			<xs:element name="PartnerID" type="xs:string" minOccurs="0" />
+			<xs:element name="PartnerType" type="xs:string" minOccurs="0" />
+			<xs:element name="Region" type="xs:string" minOccurs="0" />
+			<xs:element name="Environment" type="xs:string" minOccurs="0" />
+			<xs:element name="Direction" type="xs:string" minOccurs="0" />
+			<xs:element name="DocumentTypeGroup" type="xs:string" minOccurs="0" />
+			<xs:element name="DocumentType" type="xs:string" minOccurs="0" />
+		</xs:sequence>
+	</xs:group>
+	<xs:element name="Context">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:choice>
+					<xs:group ref="ContextGroupLegacy" />
+					<xs:group ref="ContextGroup" />
+				</xs:choice>
+				<xs:element name="NotificationAlias" type="xs:string" />
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="DocumentType">
+		<xs:sequence>
+			<xs:element name="DocumentID" type="xs:string" form="unqualified" />
+			<xs:element name="DocumentName" type="xs:string" form="unqualified" minOccurs="0" />
+			<xs:element name="DocumentCategory" type="xs:string" form="unqualified" minOccurs="0" />
+			<xs:element name="DocumentProperties" type="DocumentPropertiesType" form="unqualified" minOccurs="0" />
+			<xs:element name="Data" type="anydata" form="unqualified" minOccurs="0" />
+		</xs:sequence>
+	</xs:complexType>
+	<xs:element name="Document" type="DocumentType" />
+	<xs:complexType name="DocumentPropertiesType">
+		<xs:sequence>
+			<xs:element name="DocumentProperty" type="QualifiedPropertyType" minOccurs="0" maxOccurs="unbounded" />
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="QualifiedPropertyType">
+		<xs:simpleContent>
+			<xs:extension base="xs:string">
+				<xs:attribute name="category" type="xs:string" />
+				<xs:attribute name="type" type="xs:string" />
+				<xs:attribute name="name" type="xs:string" use="required" />
+			</xs:extension>
+		</xs:simpleContent>
+	</xs:complexType>
+	<xs:complexType name="anydata">
+		<xs:sequence>
+			<xs:any namespace="##any" processContents="skip" minOccurs="0" maxOccurs="unbounded" />
+		</xs:sequence>
+	</xs:complexType>
+</xs:schema>

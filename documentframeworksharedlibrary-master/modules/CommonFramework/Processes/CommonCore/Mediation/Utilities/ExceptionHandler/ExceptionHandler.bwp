@@ -1,0 +1,1538 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpws:process exitOnStandardFault="no"
+    name="CommonCore.Mediation.Utilities.ExceptionHandler.ExceptionHandler"
+    suppressJoinFailure="yes"
+    targetNamespace="http://xmlns.example.com/20220615151023"
+    xmlns:bpws="http://docs.oasis-open.org/wsbpel/2.0/process/executable"
+    xmlns:info="http://www.tibco.com/bw/process/info"
+    xmlns:ns="http://www.tibco.com/pe/EngineTypes"
+    xmlns:ns0="urn:ceva:eai:bwce:cfw:doc:exceptionhandler"
+    xmlns:ns1="urn:ceva:eai:bwce:cfw:doc:faultdetails"
+    xmlns:ns2="urn:ceva:eai:bwce:cfw:doc:exceptionhandlerconfig"
+    xmlns:ns3="urn:ceva:eai:bwce:cfw:doc:senddoctoreplay"
+    xmlns:ns4="urn:ceva:eai:bwce:cfw:doc:publishalert"
+    xmlns:ns5="urn:ceva:eai:bwce:cfw:doc:submitexception"
+    xmlns:ns6="urn:ceva:eai:bwce:cfw:doc:exceptionconfigurationsmatcher"
+    xmlns:ns7="urn:ceva:eai:bwce:cfw:doc:replay-operations"
+    xmlns:sca="http://docs.oasis-open.org/ns/opencsa/sca/200912"
+    xmlns:sca-bpel="http://docs.oasis-open.org/ns/opencsa/sca-bpel/200801"
+    xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions"
+    xmlns:tibex="http://www.tibco.com/bpel/2007/extensions"
+    xmlns:tibprop="http://ns.tibco.com/bw/property" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <tibex:VariableDescriptor type="MemorySaving">
+        <task name="flow">
+            <endingVariables>
+                <variable>Replay-Operations</variable>
+                <variable>Start</variable>
+            </endingVariables>
+        </task>
+        <task name="Map-Causes">
+            <endingVariables>
+                <variable>Map-Causes-input</variable>
+            </endingVariables>
+        </task>
+        <task name="Set-Fault">
+            <endingVariables>
+                <variable>Set-Fault-input</variable>
+                <variable>Set-Fault</variable>
+            </endingVariables>
+        </task>
+        <task name="Matcher">
+            <endingVariables>
+                <variable>Matcher-input</variable>
+                <variable>Get-Config</variable>
+            </endingVariables>
+        </task>
+        <task name="setMatch">
+            <endingVariables>
+                <variable>Matcher</variable>
+            </endingVariables>
+        </task>
+        <task name="Submit-Exception">
+            <endingVariables>
+                <variable>Submit-Exception-input</variable>
+            </endingVariables>
+        </task>
+        <task name="Replay-Operations">
+            <endingVariables>
+                <variable>Replay-Operations-input</variable>
+            </endingVariables>
+        </task>
+        <task name="Publish-Alert">
+            <endingVariables>
+                <variable>Publish-Alert-input</variable>
+                <variable>Publish-Alert</variable>
+                <variable>Submit-Exception</variable>
+                <variable>alertOnlyFirstAttempt</variable>
+            </endingVariables>
+        </task>
+        <task name="Throw">
+            <endingVariables>
+                <variable>Throw-input</variable>
+                <variable>Map-Causes</variable>
+            </endingVariables>
+        </task>
+    </tibex:VariableDescriptor>
+    <tibex:Types>
+        <xs:schema attributeFormDefault="unqualified"
+            elementFormDefault="qualified"
+            targetNamespace="http://www.tibco.com/pe/EngineTypes"
+            xmlns:tns="http://www.tibco.com/pe/EngineTypes" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+            <xs:complexType block="extension restriction"
+                final="extension restriction" name="ErrorReport">
+                <xs:sequence>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="StackTrace" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="Msg" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="FullClass" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="Class" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="ProcessStack" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0" name="MsgCode" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0" name="Data" type="tns:anydata"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType block="extension restriction"
+                final="extension restriction" name="OptionalErrorReport">
+                <xs:sequence>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0"
+                        name="StackTrace" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0" name="Msg" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0"
+                        name="FullClass" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0" name="Class" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0"
+                        name="ProcessStack" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0" name="MsgCode" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0" name="Data" type="tns:anydata"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType block="extension restriction"
+                final="extension restriction" name="FaultDetail">
+                <xs:sequence>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="ActivityName" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0" name="Data" type="tns:anydata"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="Msg" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="MsgCode" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="ProcessStack" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="StackTrace" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="FullClass" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="Class" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType block="extension restriction"
+                final="extension restriction" name="ProcessContext">
+                <xs:sequence>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="JobId" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="ApplicationName" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="EngineName" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="ProcessInstanceId" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0"
+                        name="CustomJobId" type="xs:string"/>
+                    <!--xs:element name="RestartedFromCheckpoint" form="unqualified" block="extension restriction substitution" type="xs:boolean"/-->
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" maxOccurs="unbounded"
+                        minOccurs="0" name="TrackingInfo" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType block="extension restriction"
+                final="extension restriction" name="anydata">
+                <xs:sequence>
+                    <xs:any namespace="##any" processContents="lax"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:element block="extension restriction substitution"
+                final="extension restriction" name="OptionalErrorReport" type="tns:OptionalErrorReport"/>
+            <xs:element block="extension restriction substitution"
+                final="extension restriction" name="ErrorReport" type="tns:ErrorReport"/>
+            <xs:element block="extension restriction substitution"
+                final="extension restriction" name="FaultDetail" type="tns:FaultDetail"/>
+            <xs:element block="extension restriction substitution"
+                final="extension restriction" name="ProcessContext" type="tns:ProcessContext"/>
+            <xs:element block="extension restriction substitution"
+                final="extension restriction" name="CorrelationValue" type="xs:string"/>
+        </xs:schema>
+        <schema attributeFormDefault="unqualified"
+            elementFormDefault="unqualified"
+            targetNamespace="http://schemas.tibco.com/bw/pe/plugin/5.0/exceptions"
+            version="" xmlns="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://schemas.tibco.com/bw/pe/plugin/5.0/exceptions">
+            <complexType name="ActivityExceptionType">
+                <sequence>
+                    <element name="msg" type="string"/>
+                    <element minOccurs="0" name="msgCode" type="string"/>
+                </sequence>
+            </complexType>
+            <element name="ActivityException" type="tns:ActivityExceptionType"/>
+            <complexType name="ActivityTimedOutExceptionType">
+                <complexContent>
+                    <extension base="tns:ActivityExceptionType"/>
+                </complexContent>
+            </complexType>
+            <element name="ActivityTimedOutException" type="tns:ActivityTimedOutExceptionType"/>
+            <complexType name="DuplicateKeyExceptionType">
+                <complexContent>
+                    <extension base="tns:ActivityExceptionType">
+                        <sequence>
+                            <element name="duplicateKey" type="string"/>
+                            <element minOccurs="0" name="previousJobID" type="string"/>
+                        </sequence>
+                    </extension>
+                </complexContent>
+            </complexType>
+            <element name="DuplicateKeyException" type="tns:DuplicateKeyExceptionType"/>
+        </schema>
+    </tibex:Types>
+    <tibex:ProcessInfo callable="true" createdBy="nlou"
+        createdOn="Wed Jun 15 15:10:23 CEST 2022" description=""
+        extraErrorVars="true" modifiers="public"
+        productVersion="2.7.2 V21 2022-05-12" scalable="false"
+        singleton="true" stateless="true" type="IT"/>
+    <tibex:ProcessInterface context=""
+        input="{urn:ceva:eai:bwce:cfw:doc:exceptionhandler}Input" output="{urn:ceva:eai:bwce:cfw:doc:exceptionhandler}Output">
+        <tibex:errorList>
+            <tibex:error
+                error="{urn:ceva:eai:bwce:cfw:doc:faultdetails}DocumentFault" name="DocumentFault"/>
+        </tibex:errorList>
+    </tibex:ProcessInterface>
+    <tibex:ProcessTemplateConfigurations/>
+    <notation:Diagram measurementUnit="Pixel" type="BWProcess"
+        xmlns:bwnotation="http://tns.tibco.com/bw/runtime/BWNotation"
+        xmlns:notation="http://www.eclipse.org/gmf/runtime/1.0.2/notation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <children type="2001">
+            <children type="5001"/>
+            <children type="3002">
+                <styles xsi:type="notation:SortingStyle"/>
+                <styles xsi:type="notation:FilteringStyle"/>
+            </children>
+            <children type="3003">
+                <styles xsi:type="notation:SortingStyle"/>
+                <styles xsi:type="notation:FilteringStyle"/>
+            </children>
+            <children type="3004">
+                <children type="4018">
+                    <children type="3018">
+                        <children type="4020">
+                            <children type="3020">
+                                <children type="4005">
+                                    <children type="3007">
+                                    <children type="4002">
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Noto Sans"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Noto Sans"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Noto Sans"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Noto Sans"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles fontName="Noto Sans"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.0"/>
+                                    <layoutConstraint x="-33"
+                                    xsi:type="notation:Bounds" y="65"/>
+                                    </children>
+                                    <children type="4002">
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Noto Sans"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Noto Sans"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Noto Sans"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Noto Sans"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles fontName="Noto Sans"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.1"/>
+                                    <layoutConstraint x="1376"
+                                    xsi:type="notation:Bounds" y="65"/>
+                                    </children>
+                                    <children type="4002">
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.2"/>
+                                    <layoutConstraint x="118"
+                                    xsi:type="notation:Bounds" y="65"/>
+                                    </children>
+                                    <children type="4002">
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.3"/>
+                                    <layoutConstraint x="250"
+                                    xsi:type="notation:Bounds" y="65"/>
+                                    </children>
+                                    <children type="4002">
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.4"/>
+                                    <layoutConstraint x="381"
+                                    xsi:type="notation:Bounds" y="65"/>
+                                    </children>
+                                    <children type="4002">
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.5"/>
+                                    <layoutConstraint x="381"
+                                    xsi:type="notation:Bounds" y="213"/>
+                                    </children>
+                                    <children type="4002">
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.6"/>
+                                    <layoutConstraint x="485"
+                                    xsi:type="notation:Bounds" y="213"/>
+                                    </children>
+                                    <children type="4002">
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.7"/>
+                                    <layoutConstraint x="598"
+                                    xsi:type="notation:Bounds" y="213"/>
+                                    </children>
+                                    <children type="4002">
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.8"/>
+                                    <layoutConstraint x="712"
+                                    xsi:type="notation:Bounds" y="213"/>
+                                    </children>
+                                    <children type="4002">
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.9"/>
+                                    <layoutConstraint
+                                    height="90" width="128"
+                                    x="760"
+                                    xsi:type="notation:Bounds" y="58"/>
+                                    </children>
+                                    <children type="4002">
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.10"/>
+                                    <layoutConstraint x="902"
+                                    xsi:type="notation:Bounds" y="65"/>
+                                    </children>
+                                    <children type="4002">
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.11"/>
+                                    <layoutConstraint
+                                    height="90" width="136"
+                                    x="1047"
+                                    xsi:type="notation:Bounds" y="58"/>
+                                    </children>
+                                    <children type="4002">
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.12"/>
+                                    <layoutConstraint
+                                    height="90" width="131"
+                                    x="1215"
+                                    xsi:type="notation:Bounds" y="58"/>
+                                    </children>
+                                    <children type="4002">
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.13"/>
+                                    <layoutConstraint
+                                    height="96" width="136"
+                                    x="896"
+                                    xsi:type="notation:Bounds" y="213"/>
+                                    </children>
+                                    <children type="4002">
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.14"/>
+                                    <layoutConstraint x="1137"
+                                    xsi:type="notation:Bounds" y="207"/>
+                                    </children>
+                                    <children type="4002">
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.15"/>
+                                    <layoutConstraint x="1348"
+                                    xsi:type="notation:Bounds" y="159"/>
+                                    </children>
+                                    <styles xsi:type="notation:DrawerStyle"/>
+                                    <styles xsi:type="notation:SortingStyle"/>
+                                    <styles xsi:type="notation:FilteringStyle"/>
+                                    <element href="//0/@process/@activity/@activity"/>
+                                    </children>
+                                    <styles fontName="Noto Sans"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <styles xsi:type="bwnotation:ResizingStyle"/>
+                                    <element href="//0/@process/@activity/@activity"/>
+                                    <layoutConstraint height="442"
+                                    width="1509" xsi:type="notation:Bounds"/>
+                                </children>
+                                <styles xsi:type="notation:SortingStyle"/>
+                                <styles xsi:type="notation:FilteringStyle"/>
+                            </children>
+                            <styles fontName="Noto Sans" lineColor="0" xsi:type="notation:ShapeStyle"/>
+                            <styles xsi:type="bwnotation:BackgroundStyle"/>
+                            <styles xsi:type="bwnotation:ResizingStyle"/>
+                            <element href="//0/@process/@activity"/>
+                            <layoutConstraint height="442" width="1512" xsi:type="notation:Bounds"/>
+                        </children>
+                        <styles xsi:type="notation:SortingStyle"/>
+                        <styles xsi:type="notation:FilteringStyle"/>
+                        <element href="//0/@process/@activity"/>
+                    </children>
+                    <styles fontName="Noto Sans" lineColor="0" xsi:type="notation:ShapeStyle"/>
+                    <styles xsi:type="bwnotation:BackgroundStyle"/>
+                    <styles xsi:type="bwnotation:ResizingStyle"/>
+                    <element href="//0/@process/@activity"/>
+                    <layoutConstraint height="466" width="1512" x="1"
+                        xsi:type="notation:Bounds" y="1"/>
+                </children>
+                <styles xsi:type="notation:SortingStyle"/>
+                <styles xsi:type="notation:FilteringStyle"/>
+                <element href="//0/@process"/>
+            </children>
+            <styles fontName="Noto Sans" lineColor="0" xsi:type="notation:ShapeStyle"/>
+            <element href="//0/@process"/>
+            <layoutConstraint height="438" width="1854" xsi:type="notation:Bounds"/>
+        </children>
+        <styles xsi:type="notation:DiagramStyle"/>
+        <element href="//0"/>
+        <edges
+            source="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2"
+            target="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.3" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles fontName="Segoe UI" xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@links/@children.0"/>
+            <bendpoints points="[25, 0, -107, 0]$[108, 0, -24, 0]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.3"
+            target="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.4" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles fontName="Segoe UI" xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@links/@children.1"/>
+            <bendpoints points="[25, 0, -106, 0]$[107, 0, -24, 0]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.4"
+            target="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.5" type="4006">
+            <children type="6002">
+                <layoutConstraint x="-1" xsi:type="notation:Location" y="15"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles fontName="Segoe UI" xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@links/@children.2"/>
+            <bendpoints points="[6, 25, 0, -88]$[0, 89, -6, -24]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.5"
+            target="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.6" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles fontName="Segoe UI" xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@links/@children.3"/>
+            <bendpoints points="[25, -13, -92, 49]$[93, -49, -24, 13]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.6"
+            target="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.7" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles fontName="Segoe UI" xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@links/@children.4"/>
+            <bendpoints points="[25, 20, -73, -59]$[74, 59, -24, -20]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.7"
+            target="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.8" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles fontName="Segoe UI" xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@links/@children.5"/>
+            <bendpoints points="[0, -24, 0, 76]$[0, -75, 0, 25]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.4"
+            target="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.9" type="4006">
+            <children type="6002">
+                <layoutConstraint x="-30" xsi:type="notation:Location" y="-10"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles fontName="Segoe UI" xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@links/@children.6"/>
+            <bendpoints points="[25, 0, -357, -8]$[355, 0, -27, -8]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.9"
+            target="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.10" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles fontName="Segoe UI" xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@links/@children.7"/>
+            <bendpoints points="[25, 0, -100, 0]$[101, 0, -24, 0]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.10"
+            target="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.11" type="4006">
+            <children type="6002">
+                <layoutConstraint x="-4" xsi:type="notation:Location" y="-6"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles fontName="Segoe UI" xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@links/@children.8"/>
+            <bendpoints points="[25, 0, -77, 0]$[78, 0, -24, 0]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.11"
+            target="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.12" type="4006">
+            <children type="6002">
+                <layoutConstraint x="-5" xsi:type="notation:Location" y="-11"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles fontName="Segoe UI" xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@links/@children.9"/>
+            <bendpoints points="[25, 0, -80, 0]$[81, 0, -24, 0]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.10"
+            target="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.13" type="4006">
+            <children type="6002">
+                <layoutConstraint x="-2" xsi:type="notation:Location" y="15"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles fontName="Segoe UI" xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@links/@children.10"/>
+            <bendpoints points="[0, 25, 0, -123]$[0, 124, 0, -24]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.13"
+            target="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.11" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles fontName="Segoe UI" xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@links/@children.11"/>
+            <bendpoints
+                points="[25, 0, -77, 148]$[68, 0, -34, 148]$[68, -148, -34, 0]$[78, -148, -24, 0]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.11"
+            target="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.14" type="4006">
+            <children type="6002">
+                <layoutConstraint x="-12" xsi:type="notation:Location" y="-16"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles fontName="Segoe UI" xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@links/@children.12"/>
+            <bendpoints
+                points="[0, 25, -65, -114]$[0, 148, -65, 9]$[41, 148, -24, 9]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.14"
+            target="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.12" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles fontName="Segoe UI" xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@links/@children.13"/>
+            <bendpoints
+                points="[25, -7, -57, 134]$[82, -7, 0, 134]$[82, -109, 0, 32]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.12"
+            target="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.1" type="4006">
+            <children type="6002">
+                <layoutConstraint x="36" xsi:type="notation:Location" y="-20"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles fontName="Segoe UI" xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@links/@children.14"/>
+            <bendpoints points="[25, 0, -131, 0]$[132, 0, -24, 0]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.8"
+            target="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.9" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles fontName="Segoe UI" xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@links/@children.15"/>
+            <bendpoints
+                points="[25, -2, -26, 145]$[50, -2, -1, 145]$[50, -115, -1, 32]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0"
+            target="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles fontName="Segoe UI" xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@links/@children.16"/>
+            <bendpoints points="[0, 0, 0, 0]$[0, 0, 0, 0]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.12"
+            target="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.15" type="4006">
+            <children type="6002">
+                <layoutConstraint x="4" xsi:type="notation:Location" y="-25"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles fontName="Ubuntu" xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@links/@children.17"/>
+            <bendpoints points="[29, 20, -100, -73]$[105, 75, -24, -18]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+    </notation:Diagram>
+    <tibex:NamespaceRegistry enabled="true">
+        <tibex:namespaceItem
+            namespace="http://www.w3.org/2001/XMLSchema" prefix="xsd"/>
+        <tibex:namespaceItem
+            namespace="urn:ceva:eai:bwce:cfw:doc:faultdetails" prefix="tns"/>
+        <tibex:namespaceItem
+            namespace="http://www.tibco.com/bw/xslt/custom-functions" prefix="tib"/>
+        <tibex:namespaceItem
+            namespace="urn:ceva:eai:bwce:cfw:doc:xpathfnc:strutils" prefix="strutils"/>
+        <tibex:namespaceItem
+            namespace="http://xmlns.example.com/1493981295686/ErrorMatch" prefix="ansbw6"/>
+        <tibex:namespaceItem
+            namespace="http://www.cevalogistics/common/exceptionhandler/config/v1" prefix="ns"/>
+        <tibex:namespaceItem
+            namespace="urn:ceva:eai:bwce:cfw:doc:exceptionhandlerconfig" prefix="ns1"/>
+        <tibex:namespaceItem
+            namespace="http://www.tibco.com/bw/xpath/bw-custom-functions" prefix="bw"/>
+        <tibex:namespaceItem
+            namespace="urn:ceva:eai:bwce:cfw:doc:exceptionhandler" prefix="tns1"/>
+        <tibex:namespaceItem
+            namespace="/CommonFramework1/CommonException/Mediation/Internal/Matcher/ExceptionConfigurationMatcher-Start-Input.xsd" prefix="ansbw7"/>
+        <tibex:namespaceItem
+            namespace="urn:ceva:eai:bwce:cfw:doc:exceptionconfigurationsmatcher" prefix="ns2"/>
+        <tibex:namespaceItem
+            namespace="urn:ceva:eai:bwce:cfw:doc:submitexception" prefix="ns0"/>
+        <tibex:namespaceItem
+            namespace="urn:ceva:eai:bwce:cfw:doc:publishalert" prefix="sme1"/>
+        <tibex:namespaceItem
+            namespace="urn:ceva:eai:bwce:cfw:doc:replay-operations" prefix="ns3"/>
+    </tibex:NamespaceRegistry>
+    <bpws:import importType="http://www.w3.org/2001/XMLSchema" namespace="urn:ceva:eai:bwce:cfw:doc:exceptionhandler"/>
+    <bpws:import importType="http://www.w3.org/2001/XMLSchema" namespace="urn:ceva:eai:bwce:cfw:doc:faultdetails"/>
+    <bpws:import importType="http://www.w3.org/2001/XMLSchema" namespace="urn:ceva:eai:bwce:cfw:doc:exceptionhandlerconfig"/>
+    <bpws:import importType="http://www.w3.org/2001/XMLSchema" namespace="urn:ceva:eai:bwce:cfw:doc:submitexception"/>
+    <bpws:import importType="http://www.w3.org/2001/XMLSchema" namespace="urn:ceva:eai:bwce:cfw:doc:exceptionconfigurationsmatcher"/>
+    <bpws:import importType="http://www.w3.org/2001/XMLSchema" namespace="urn:ceva:eai:bwce:cfw:doc:publishalert"/>
+    <bpws:import importType="http://www.w3.org/2001/XMLSchema" namespace="urn:ceva:eai:bwce:cfw:doc:replay-operations"/>
+    <bpws:variables>
+        <bpws:variable element="ns:ProcessContext"
+            name="_processContext" sca-bpel:internal="true"/>
+        <bpws:variable element="ns0:Input" name="Start"
+            sca-bpel:internal="true" tibex:parameter="in"/>
+        <bpws:variable element="ns0:Output" name="End-input"
+            sca-bpel:internal="true" tibex:parameter="out"/>
+        <bpws:variable element="ns1:FaultDetails"
+            name="Map-Causes-input" sca-bpel:internal="true"/>
+        <bpws:variable element="ns1:FaultDetails" name="Map-Causes" sca-bpel:internal="true"/>
+        <bpws:variable element="ns0:Matcher" name="ErrorMatch"/>
+        <bpws:variable element="ns1:FaultDetails" name="Set-Fault-input" sca-bpel:internal="true"/>
+        <bpws:variable element="ns1:FaultDetails" name="Set-Fault" sca-bpel:internal="true"/>
+        <bpws:variable element="ns2:ExceptionHandlerConfiguration"
+            name="Get-Config" sca-bpel:internal="true"/>
+        <bpws:variable element="ns1:DocumentFault" name="Throw-input" sca-bpel:internal="true"/>
+        <bpws:variable element="ns6:input-multiple" name="Matcher-input" sca-bpel:internal="true"/>
+        <bpws:variable element="ns6:output" name="Matcher" sca-bpel:internal="true"/>
+        <bpws:variable element="ns5:Input" name="Submit-Exception-input" sca-bpel:internal="true"/>
+        <bpws:variable element="ns5:Output" name="Submit-Exception" sca-bpel:internal="true"/>
+        <bpws:variable element="ns7:Input"
+            name="Replay-Operations-input" sca-bpel:internal="true"/>
+        <bpws:variable element="ns7:Output" name="Replay-Operations" sca-bpel:internal="true"/>
+        <bpws:variable element="ns4:Input" name="Publish-Alert-input" sca-bpel:internal="true"/>
+        <bpws:variable element="ns4:Output" name="Publish-Alert" sca-bpel:internal="true"/>
+        <bpws:variable name="alertOnlyFirstAttempt"
+            sca-bpel:hotUpdate="false" sca-bpel:privateProperty="true"
+            sca-bpel:property="yes"
+            tibex:propertySource="/CommonCore/Replay/alertOnlyFirstAttempt" type="xsd:boolean"/>
+    </bpws:variables>
+    <bpws:extensions>
+        <bpws:extension mustUnderstand="no" namespace="http://www.eclipse.org/gmf/runtime/1.0.2/notation"/>
+        <bpws:extension mustUnderstand="no" namespace="http://www.tibco.com/bw/process/info"/>
+        <bpws:extension mustUnderstand="no" namespace="http://docs.oasis-open.org/ns/opencsa/sca-bpel/200801"/>
+        <bpws:extension mustUnderstand="no" namespace="http://docs.oasis-open.org/ns/opencsa/sca/200912"/>
+        <bpws:extension mustUnderstand="no" namespace="http://ns.tibco.com/bw/property"/>
+        <bpws:extension mustUnderstand="no" namespace="http://www.tibco.com/bpel/2007/extensions"/>
+    </bpws:extensions>
+    <bpws:scope name="scope">
+        <bpws:flow name="flow">
+            <bpws:links>
+                <bpws:link name="MapCausesToAssign" tibex:linkType="SUCCESS"/>
+                <bpws:link name="initMatchToEmpty" tibex:linkType="SUCCESS"/>
+                <bpws:link name="NeedMatchToSetSharedVariable_yes"
+                    tibex:label="yes" tibex:linkType="SUCCESSWITHNOCONDITION"/>
+                <bpws:link name="SetFaultToGetSharedVariable" tibex:linkType="SUCCESS"/>
+                <bpws:link
+                    name="GetConfigToExceptionConfigurationsMatcher" tibex:linkType="SUCCESS"/>
+                <bpws:link name="ExceptionConfigurationsMatcherToAssign" tibex:linkType="SUCCESS"/>
+                <bpws:link name="NeedMatchToSubmitException_no"
+                    tibex:label="no" tibex:linkType="SUCCESSWITHCONDITION"/>
+                <bpws:link name="SubmitExceptionToEmpty" tibex:linkType="SUCCESS"/>
+                <bpws:link name="ReplayDocToEmpty_no" tibex:label="no" tibex:linkType="SUCCESSWITHNOCONDITION"/>
+                <bpws:link name="publishAlertYNToEmpty_no"
+                    tibex:label="no" tibex:linkType="SUCCESSWITHNOCONDITION"/>
+                <bpws:link name="ReplayDocToSendDocToReplay_yes"
+                    tibex:label="yes" tibex:linkType="SUCCESSWITHCONDITION"/>
+                <bpws:link name="SendDocToReplayTopublishAlertYN" tibex:linkType="SUCCESS"/>
+                <bpws:link name="publishAlertYNToPublishAlert_yes"
+                    tibex:label="yes" tibex:linkType="SUCCESSWITHCONDITION"/>
+                <bpws:link name="PublishAlertTothrowFatalYN" tibex:linkType="SUCCESS"/>
+                <bpws:link name="throwFatalYNToEnd_no" tibex:label="no" tibex:linkType="SUCCESSWITHNOCONDITION"/>
+                <bpws:link name="setMatchToSubmitException" tibex:linkType="SUCCESS"/>
+                <bpws:link name="StartToMapCauses" tibex:linkType="SUCCESS"/>
+                <bpws:link name="throw-Fatal-YNToThrow_yes"
+                    tibex:label="yes" tibex:linkType="SUCCESSWITHCONDITION"/>
+            </bpws:links>
+            <bpws:extensionActivity>
+                <tibex:receiveEvent createInstance="yes"
+                    eventTimeout="0" name="Start"
+                    tibex:xpdlId="885333d1-5ea5-448b-beef-d1a7e3862f87"
+                    variable="Start" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                    <bpws:sources>
+                        <bpws:source linkName="StartToMapCauses"/>
+                    </bpws:sources>
+                    <tibex:eventSource>
+                        <tibex:StartEvent xmlns:tibex="http://www.tibco.com/bpel/2007/extensions"/>
+                    </tibex:eventSource>
+                </tibex:receiveEvent>
+            </bpws:extensionActivity>
+            <bpws:extensionActivity>
+                <tibex:activityExtension inputVariable="End-input"
+                    name="End"
+                    tibex:xpdlId="6a506888-fc63-4228-a08b-9d0c9a7ddd8d" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                    <bpws:targets>
+                        <bpws:target linkName="throwFatalYNToEnd_no"/>
+                    </bpws:targets>
+                    <tibex:inputBindings>
+                        <tibex:inputBinding
+                            expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns1=&quot;urn:ceva:eai:bwce:cfw:doc:exceptionhandler&quot; xmlns:ns1=&quot;urn:ceva:eai:bwce:cfw:doc:exceptionhandlerconfig&quot; version=&quot;2.0&quot;>&#xa;    &lt;xsl:param name=&quot;ErrorMatch&quot;/>&#xa;    &lt;xsl:param name=&quot;Start&quot;/>&#xa;    &lt;xsl:param name=&quot;Replay-Operations&quot;/>&#xa;    &lt;xsl:template name=&quot;End-input&quot; match=&quot;/&quot;>&#xa;        &lt;tns1:Output>&#xa;            &lt;xsl:if test=&quot;$Start/silent&quot;>&#xa;                &lt;silent>&#xa;                    &lt;xsl:value-of select=&quot;$Start/silent&quot;/>&#xa;                &lt;/silent>&#xa;            &lt;/xsl:if>&#xa;            &lt;xsl:copy-of select=&quot;$ErrorMatch/ns1:properties&quot;/>&#xa;            &lt;xsl:if test=&quot;$Start/DocumentID&quot;>&#xa;                &lt;DocumentID>&#xa;                    &lt;xsl:value-of select=&quot;$Start/DocumentID&quot;/>&#xa;                &lt;/DocumentID>&#xa;            &lt;/xsl:if>&#xa;            &lt;xsl:if test=&quot;exists($Replay-Operations/resend) = true()&quot;>&#xa;                &lt;tns1:ResendProperties>&#xa;                    &lt;xsl:copy-of select=&quot;$Replay-Operations/ancestor-or-self::*/namespace::node()&quot;/>&#xa;                    &lt;xsl:copy-of select=&quot;$Replay-Operations/@*&quot;/>&#xa;                    &lt;xsl:copy-of select=&quot;$Replay-Operations/node()&quot;/>&#xa;                &lt;/tns1:ResendProperties>&#xa;            &lt;/xsl:if>&#xa;        &lt;/tns1:Output>&#xa;    &lt;/xsl:template>&#xa;&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                    </tibex:inputBindings>
+                    <tibex:config>
+                        <bwext:BWActivity
+                            activityTypeID="bw.internal.end"
+                            xmlns:activityconfig="http://tns.tibco.com/bw/model/activityconfig"
+                            xmlns:bwext="http://tns.tibco.com/bw/model/core/bwext"
+                            xmlns:internalactivities="http://ns.tibco.com/bw/core/internalactivity" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                            <activityConfig>
+                                <properties name="config" xsi:type="activityconfig:EMFProperty">
+                                    <type href="http://ns.tibco.com/bw/core/internalactivity#//End"/>
+                                    <value xsi:type="internalactivities:End"/>
+                                </properties>
+                            </activityConfig>
+                        </bwext:BWActivity>
+                    </tibex:config>
+                </tibex:activityExtension>
+            </bpws:extensionActivity>
+            <bpws:extensionActivity>
+                <tibex:activityExtension
+                    inputVariable="Map-Causes-input" name="Map-Causes"
+                    outputVariable="Map-Causes"
+                    tibex:xpdlId="d327f16d-1703-468f-9899-6ff3f15db6ee" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                    <bpws:targets>
+                        <bpws:target linkName="StartToMapCauses"/>
+                    </bpws:targets>
+                    <bpws:sources>
+                        <bpws:source linkName="MapCausesToAssign"/>
+                    </bpws:sources>
+                    <tibex:inputBindings>
+                        <tibex:inputBinding
+                            expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:xsd=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:tns=&quot;urn:ceva:eai:bwce:cfw:doc:faultdetails&quot; xmlns:strutils=&quot;urn:ceva:eai:bwce:cfw:doc:xpathfnc:strutils&quot; version=&quot;1.0&quot;>&lt;xsl:param name=&quot;Start&quot;/>&lt;xsl:template name=&quot;Map-Causes-input&quot; match=&quot;/&quot;>&lt;xsl:for-each select=&quot;$Start/tns:FaultDetails&quot;>&lt;xsl:variable name=&quot;varCauses&quot; select=&quot;string-join(for $t in (.//StackTrace) return strutils:getCauses($t, ','),',')&quot;/>&lt;tns:FaultDetails>&lt;xsl:if test=&quot;@severity&quot;>&lt;xsl:attribute name=&quot;severity&quot;>&lt;xsl:value-of select=&quot;@severity&quot;/>&lt;/xsl:attribute>&lt;/xsl:if>&lt;xsl:for-each select=&quot;$Start/tns:FaultDetails/ErrorReport&quot;>&lt;ErrorReport>&lt;StackTrace>&lt;xsl:value-of select=&quot;StackTrace&quot;/>&lt;/StackTrace>&lt;Msg>&lt;xsl:value-of select=&quot;concat(Msg, if (string-length($varCauses) > 0) then concat(&amp;quot; &amp;quot;, $varCauses) else &amp;quot;&amp;quot;)&quot;/>&lt;/Msg>&lt;FullClass>&lt;xsl:value-of select=&quot;concat(FullClass, if (string-length($varCauses) > 0) then concat(&amp;quot; &amp;quot;, $varCauses) else &amp;quot;&amp;quot;)&quot;/>&lt;/FullClass>&lt;Class>&lt;xsl:value-of select=&quot;Class&quot;/>&lt;/Class>&lt;ProcessStack>&lt;xsl:value-of select=&quot;ProcessStack&quot;/>&lt;/ProcessStack>&lt;xsl:if test=&quot;MsgCode&quot;>&lt;MsgCode>&lt;xsl:value-of select=&quot;MsgCode&quot;/>&lt;/MsgCode>&lt;/xsl:if>&lt;xsl:copy-of select=&quot;Data&quot;/>&lt;/ErrorReport>&lt;/xsl:for-each>&lt;xsl:copy-of select=&quot;$Start/tns:FaultDetails/FaultProperties&quot;/>&lt;/tns:FaultDetails>&lt;/xsl:for-each>&lt;/xsl:template>&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                    </tibex:inputBindings>
+                    <tibex:config>
+                        <bwext:BWActivity
+                            activityTypeID="bw.generalactivities.mapper"
+                            version="6.0.0.001"
+                            xmlns:activityconfig="http://tns.tibco.com/bw/model/activityconfig"
+                            xmlns:bwext="http://tns.tibco.com/bw/model/core/bwext"
+                            xmlns:faultdetails="urn:ceva:eai:bwce:cfw:doc:faultdetails"
+                            xmlns:generalactivities="http://ns.tibco.com/bw/palette/generalactivities" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                            <activityConfig>
+                                <properties name="config" xsi:type="activityconfig:EMFProperty">
+                                    <type href="http://ns.tibco.com/bw/palette/generalactivities#//Mapper"/>
+                                    <value
+                                    inputQName="faultdetails:FaultDetails" xsi:type="generalactivities:Mapper"/>
+                                </properties>
+                            </activityConfig>
+                        </bwext:BWActivity>
+                    </tibex:config>
+                </tibex:activityExtension>
+            </bpws:extensionActivity>
+            <bpws:extensionActivity>
+                <tibex:activityExtension inputVariable="ErrorMatch"
+                    name="init-Match" outputVariable="ErrorMatch"
+                    tibex:xpdlId="72d8b2b8-31b8-437c-911b-0fc0fc391dc0" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                    <bpws:targets>
+                        <bpws:target linkName="MapCausesToAssign"/>
+                    </bpws:targets>
+                    <bpws:sources>
+                        <bpws:source linkName="initMatchToEmpty"/>
+                    </bpws:sources>
+                    <tibex:inputBindings>
+                        <tibex:inputBinding
+                            expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:xsd=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:ns1=&quot;urn:ceva:eai:bwce:cfw:doc:exceptionhandlerconfig&quot; xmlns:tns1=&quot;urn:ceva:eai:bwce:cfw:doc:exceptionhandler&quot; xmlns:bw=&quot;http://www.tibco.com/bw/xpath/bw-custom-functions&quot; version=&quot;2.0&quot;>&lt;xsl:param name=&quot;Map-Causes&quot;/>&lt;xsl:template name=&quot;ErrorMatch&quot; match=&quot;/&quot;>&lt;tns1:Matcher>&lt;xsl:for-each select=&quot;$Map-Causes/FaultProperties&quot;>&lt;ns1:properties>&lt;isRecoverable>&lt;xsl:if test=&quot;IsRecoverable/@minDelayMS&quot;>&lt;xsl:attribute name=&quot;minDelayMS&quot;>&lt;xsl:value-of select=&quot;IsRecoverable/@minDelayMS&quot;/>&lt;/xsl:attribute>&lt;/xsl:if>&lt;xsl:if test=&quot;IsRecoverable/@backoffCoefficient&quot;>&lt;xsl:attribute name=&quot;backoffCoefficient&quot;>&lt;xsl:value-of select=&quot;IsRecoverable/@backoffCoefficient&quot;/>&lt;/xsl:attribute>&lt;/xsl:if>&lt;xsl:if test=&quot;IsRecoverable/@maxDelayMS&quot;>&lt;xsl:attribute name=&quot;maxDelayMS&quot;>&lt;xsl:value-of select=&quot;IsRecoverable/@maxDelayMS&quot;/>&lt;/xsl:attribute>&lt;/xsl:if>&lt;xsl:if test=&quot;IsRecoverable/@maxAttempts&quot;>&lt;xsl:attribute name=&quot;maxAttempts&quot;>&lt;xsl:value-of select=&quot;IsRecoverable/@maxAttempts&quot;/>&lt;/xsl:attribute>&lt;/xsl:if>&lt;xsl:if test=&quot;IsRecoverable/@resetOnMax&quot;>&lt;xsl:attribute name=&quot;resetOnMax&quot;>&lt;xsl:value-of select=&quot;IsRecoverable/@resetOnMax&quot;/>&lt;/xsl:attribute>&lt;/xsl:if>&lt;xsl:if test=&quot;IsRecoverable/@addJitter&quot;>&lt;xsl:attribute name=&quot;addJitter&quot;>&lt;xsl:value-of select=&quot;IsRecoverable/@addJitter&quot;/>&lt;/xsl:attribute>&lt;/xsl:if>&lt;xsl:value-of select=&quot;IsRecoverable=true()&quot;/>&lt;/isRecoverable>&lt;xsl:choose>&lt;xsl:when test=&quot;string-length(ErrorCode)>0&quot;>&lt;xsl:if test=&quot;ErrorCode&quot;>&lt;ErrorCode>&lt;xsl:value-of select=&quot;ErrorCode&quot;/>&lt;/ErrorCode>&lt;/xsl:if>&lt;/xsl:when>&lt;xsl:otherwise>&lt;ErrorCode>&lt;xsl:value-of select=&quot;bw:getModuleProperty(&amp;quot;/CommonCore/Properties/LogCode/Exception&amp;quot;)&quot;/>&lt;/ErrorCode>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;xsl:choose>&lt;xsl:when test=&quot;string-length(ErrorLevel) > 0&quot;>&lt;xsl:if test=&quot;ErrorLevel&quot;>&lt;ErrorLevel>&lt;xsl:value-of select=&quot;ErrorLevel&quot;/>&lt;/ErrorLevel>&lt;/xsl:if>&lt;/xsl:when>&lt;xsl:otherwise>&lt;ErrorLevel>&lt;xsl:value-of select=&quot;bw:getModuleProperty(&amp;quot;/CommonCore/Properties/LogLevel/Fatal&amp;quot;)&quot;/>&lt;/ErrorLevel>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;xsl:choose>&lt;xsl:when test=&quot;string-length(ErrorType) > 0&quot;>&lt;xsl:if test=&quot;ErrorType&quot;>&lt;ErrorType>&lt;xsl:value-of select=&quot;ErrorType&quot;/>&lt;/ErrorType>&lt;/xsl:if>&lt;/xsl:when>&lt;xsl:otherwise>&lt;ErrorType>&lt;xsl:value-of select=&quot;bw:getModuleProperty(&amp;quot;/CommonCore/Properties/LogType/Internal&amp;quot;)&quot;/>&lt;/ErrorType>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;xsl:choose>&lt;xsl:when test=&quot;string-length(ErrorCategory) > 0&quot;>&lt;xsl:if test=&quot;ErrorCategory&quot;>&lt;ErrorCategory>&lt;xsl:value-of select=&quot;ErrorCategory&quot;/>&lt;/ErrorCategory>&lt;/xsl:if>&lt;/xsl:when>&lt;xsl:otherwise>&lt;ErrorCategory>&lt;xsl:value-of select=&quot;bw:getModuleProperty(&amp;quot;/CommonCore/Properties/LogCategory/Technical&amp;quot;)&quot;/>&lt;/ErrorCategory>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;/ns1:properties>&lt;/xsl:for-each>&lt;/tns1:Matcher>&lt;/xsl:template>&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                    </tibex:inputBindings>
+                    <tibex:config>
+                        <bwext:BWActivity
+                            activityTypeID="bw.generalactivities.bwassign"
+                            xmlns:activityconfig="http://tns.tibco.com/bw/model/activityconfig"
+                            xmlns:bwext="http://tns.tibco.com/bw/model/core/bwext"
+                            xmlns:generalactivities="http://ns.tibco.com/bw/palette/generalactivities" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                            <activityConfig>
+                                <properties name="config" xsi:type="activityconfig:EMFProperty">
+                                    <type href="http://ns.tibco.com/bw/palette/generalactivities#//BWAssign"/>
+                                    <value processVariable="ErrorMatch" xsi:type="generalactivities:BWAssign"/>
+                                </properties>
+                            </activityConfig>
+                        </bwext:BWActivity>
+                    </tibex:config>
+                </tibex:activityExtension>
+            </bpws:extensionActivity>
+            <bpws:empty name="Need-Match" tibex:xpdlId="5019bd34-1f50-4838-a5a0-f4fdda7059a9">
+                <bpws:targets>
+                    <bpws:target linkName="initMatchToEmpty"/>
+                </bpws:targets>
+                <bpws:sources>
+                    <bpws:source linkName="NeedMatchToSetSharedVariable_yes">
+                        <tibex:DesignExpression>
+                            <tibex:expression expression="##otherwise##" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xpath2.0"/>
+                        </tibex:DesignExpression>
+                        <bpws:transitionCondition expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xpath2.0"><![CDATA[##otherwise##]]></bpws:transitionCondition>
+                    </bpws:source>
+                    <bpws:source linkName="NeedMatchToSubmitException_no">
+                        <tibex:DesignExpression>
+                            <tibex:expression
+                                expression="exists($ErrorMatch/ns2:properties)" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xpath1.0"/>
+                        </tibex:DesignExpression>
+                        <bpws:transitionCondition expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xpath1.0"><![CDATA[exists($ErrorMatch/ns2:properties)]]></bpws:transitionCondition>
+                    </bpws:source>
+                </bpws:sources>
+            </bpws:empty>
+            <bpws:extensionActivity>
+                <tibex:extActivity inputVariable="Set-Fault-input"
+                    name="Set-Fault" outputVariable="Set-Fault"
+                    tibex:copyOf="Map-Causes"
+                    tibex:xpdlId="5cb408bb-5801-4f93-8726-3f05ef432b61"
+                    type="bw.internal.setSharedVariable" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                    <bpws:targets>
+                        <bpws:target linkName="NeedMatchToSetSharedVariable_yes"/>
+                    </bpws:targets>
+                    <bpws:sources>
+                        <bpws:source linkName="SetFaultToGetSharedVariable"/>
+                    </bpws:sources>
+                    <tibex:inputBindings>
+                        <tibex:inputBinding coercion=""
+                            expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; version=&quot;2.0&quot;>&#xa;    &lt;xsl:param name=&quot;Map-Causes&quot;/>&#xa;    &lt;xsl:template name=&quot;SetFault-input&quot; match=&quot;/&quot;>&#xa;        &lt;xsl:copy-of select=&quot;$Map-Causes&quot;/>&#xa;    &lt;/xsl:template>&#xa;&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                    </tibex:inputBindings>
+                    <tibex:SetSharedVariable inline="true"
+                        variableName="FaultDetails" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions"/>
+                </tibex:extActivity>
+            </bpws:extensionActivity>
+            <bpws:extensionActivity>
+                <tibex:extActivity name="Get-Config"
+                    outputVariable="Get-Config"
+                    tibex:xpdlId="9fbff603-0c09-4c81-8186-00d8c604ddd9"
+                    type="bw.internal.getSharedVariable" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                    <bpws:targets>
+                        <bpws:target linkName="SetFaultToGetSharedVariable"/>
+                    </bpws:targets>
+                    <bpws:sources>
+                        <bpws:source linkName="GetConfigToExceptionConfigurationsMatcher"/>
+                    </bpws:sources>
+                    <tibex:GetSharedVariable
+                        variableName="ExceptionHandlerConfiguration" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions"/>
+                </tibex:extActivity>
+            </bpws:extensionActivity>
+            <bpws:extensionActivity>
+                <tibex:extActivity inputVariable="Matcher-input"
+                    name="Matcher" outputVariable="Matcher"
+                    tibex:xpdlId="640d9260-2928-4d64-87b4-230933c9e03e"
+                    type="bw.generalactivities.callprocess" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                    <bpws:targets>
+                        <bpws:target linkName="GetConfigToExceptionConfigurationsMatcher"/>
+                    </bpws:targets>
+                    <bpws:sources>
+                        <bpws:source linkName="ExceptionConfigurationsMatcherToAssign"/>
+                    </bpws:sources>
+                    <tibex:inputBindings>
+                        <tibex:inputBinding coercion=""
+                            expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:xsd=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:ns1=&quot;urn:ceva:eai:bwce:cfw:doc:exceptionhandlerconfig&quot; xmlns:ns2=&quot;urn:ceva:eai:bwce:cfw:doc:exceptionconfigurationsmatcher&quot; xmlns:strutils=&quot;urn:ceva:eai:bwce:cfw:doc:xpathfnc:strutils&quot; xmlns:tib=&quot;http://www.tibco.com/bw/xslt/custom-functions&quot; version=&quot;1.0&quot;>&#xa;    &lt;xsl:param name=&quot;Map-Causes&quot;/>&#xa;    &lt;xsl:param name=&quot;Get-Config&quot;/>&#xa;    &lt;xsl:template name=&quot;Matcher-input&quot; match=&quot;/&quot;>&#xa;        &lt;ns2:input-multiple>&#xa;            &lt;level>&#xa;                &lt;xsl:value-of select=&quot;0&quot;/>&#xa;            &lt;/level>&#xa;            &lt;xsl:variable name=&quot;varFullClass&quot; select=&quot;$Map-Causes/ErrorReport/FullClass&quot;/>&#xa;            &lt;xsl:variable name=&quot;varMsgCode&quot; select=&quot;$Map-Causes/ErrorReport/MsgCode&quot;/>&#xa;            &lt;xsl:variable name=&quot;varMsg&quot; select=&quot;$Map-Causes/ErrorReport/Msg&quot;/>&#xa;            &lt;xsl:for-each select=&quot;$Get-Config/ns1:configuration[strutils:validateRegExp(tib:if-absent(@errorClass, &amp;quot;.*&amp;quot;), $varFullClass) = &amp;quot;true&amp;quot; and strutils:validateRegExp(tib:if-absent(@errorCode, &amp;quot;.*&amp;quot;), $varMsgCode) = &amp;quot;true&amp;quot; and strutils:validateRegExp(tib:if-absent(@errorMsg, &amp;quot;.*&amp;quot;), $varMsg) = &amp;quot;true&amp;quot;]&quot;>&#xa;                &lt;xsl:copy-of select=&quot;.&quot;/>&#xa;            &lt;/xsl:for-each>&#xa;            &lt;xsl:for-each select=&quot;$Map-Causes/FaultProperties&quot;>&#xa;                &lt;ns1:properties>&#xa;                    &lt;xsl:attribute name=&quot;isFinal&quot;>&#xa;                        &lt;xsl:value-of select=&quot;false()=true()&quot;/>&#xa;                    &lt;/xsl:attribute>&#xa;                    &lt;xsl:attribute name=&quot;priority&quot;>&#xa;                        &lt;xsl:value-of select=&quot;0&quot;/>&#xa;                    &lt;/xsl:attribute>&#xa;                    &lt;xsl:attribute name=&quot;level&quot;>&#xa;                        &lt;xsl:value-of select=&quot;0&quot;/>&#xa;                    &lt;/xsl:attribute>&#xa;                    &lt;isRecoverable>&#xa;                        &lt;xsl:if test=&quot;IsRecoverable/@minDelayMS&quot;>&#xa;                            &lt;xsl:attribute name=&quot;minDelayMS&quot;>&#xa;                                &lt;xsl:value-of select=&quot;IsRecoverable/@minDelayMS&quot;/>&#xa;                            &lt;/xsl:attribute>&#xa;                        &lt;/xsl:if>&#xa;                        &lt;xsl:if test=&quot;IsRecoverable/@backoffCoefficient&quot;>&#xa;                            &lt;xsl:attribute name=&quot;backoffCoefficient&quot;>&#xa;                                &lt;xsl:value-of select=&quot;IsRecoverable/@backoffCoefficient&quot;/>&#xa;                            &lt;/xsl:attribute>&#xa;                        &lt;/xsl:if>&#xa;                        &lt;xsl:if test=&quot;IsRecoverable/@maxDelayMS&quot;>&#xa;                            &lt;xsl:attribute name=&quot;maxDelayMS&quot;>&#xa;                                &lt;xsl:value-of select=&quot;IsRecoverable/@maxDelayMS&quot;/>&#xa;                            &lt;/xsl:attribute>&#xa;                        &lt;/xsl:if>&#xa;                        &lt;xsl:if test=&quot;IsRecoverable/@maxAttempts&quot;>&#xa;                            &lt;xsl:attribute name=&quot;maxAttempts&quot;>&#xa;                                &lt;xsl:value-of select=&quot;IsRecoverable/@maxAttempts&quot;/>&#xa;                            &lt;/xsl:attribute>&#xa;                        &lt;/xsl:if>&#xa;                        &lt;xsl:if test=&quot;IsRecoverable/@resetOnMax&quot;>&#xa;                            &lt;xsl:attribute name=&quot;resetOnMax&quot;>&#xa;                                &lt;xsl:value-of select=&quot;IsRecoverable/@resetOnMax&quot;/>&#xa;                            &lt;/xsl:attribute>&#xa;                        &lt;/xsl:if>&#xa;                        &lt;xsl:if test=&quot;IsRecoverable/@addJitter&quot;>&#xa;                            &lt;xsl:attribute name=&quot;addJitter&quot;>&#xa;                                &lt;xsl:value-of select=&quot;IsRecoverable/@addJitter&quot;/>&#xa;                            &lt;/xsl:attribute>&#xa;                        &lt;/xsl:if>&#xa;                        &lt;xsl:value-of select=&quot;IsRecoverable=true()&quot;/>&#xa;                    &lt;/isRecoverable>&#xa;                    &lt;xsl:if test=&quot;ErrorCode&quot;>&#xa;                        &lt;ErrorCode>&#xa;                            &lt;xsl:value-of select=&quot;ErrorCode&quot;/>&#xa;                        &lt;/ErrorCode>&#xa;                    &lt;/xsl:if>&#xa;                    &lt;xsl:if test=&quot;ErrorLevel&quot;>&#xa;                        &lt;ErrorLevel>&#xa;                            &lt;xsl:value-of select=&quot;ErrorLevel&quot;/>&#xa;                        &lt;/ErrorLevel>&#xa;                    &lt;/xsl:if>&#xa;                    &lt;xsl:if test=&quot;ErrorType&quot;>&#xa;                        &lt;ErrorType>&#xa;                            &lt;xsl:value-of select=&quot;ErrorType&quot;/>&#xa;                        &lt;/ErrorType>&#xa;                    &lt;/xsl:if>&#xa;                    &lt;xsl:if test=&quot;ErrorCategory&quot;>&#xa;                        &lt;ErrorCategory>&#xa;                            &lt;xsl:value-of select=&quot;ErrorCategory&quot;/>&#xa;                        &lt;/ErrorCategory>&#xa;                    &lt;/xsl:if>&#xa;                &lt;/ns1:properties>&#xa;            &lt;/xsl:for-each>&#xa;        &lt;/ns2:input-multiple>&#xa;    &lt;/xsl:template>&#xa;&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                    </tibex:inputBindings>
+                    <tibex:CallProcess
+                        subProcessName="CommonCore.Mediation.Utilities.ExceptionHandler.ExceptionConfigurationsMatcher" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions"/>
+                </tibex:extActivity>
+            </bpws:extensionActivity>
+            <bpws:extensionActivity>
+                <tibex:activityExtension inputVariable="ErrorMatch"
+                    name="setMatch" outputVariable="ErrorMatch"
+                    tibex:xpdlId="2a7ddde6-213d-4d3a-a87d-92c817e53227" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                    <bpws:targets>
+                        <bpws:target linkName="ExceptionConfigurationsMatcherToAssign"/>
+                    </bpws:targets>
+                    <bpws:sources>
+                        <bpws:source linkName="setMatchToSubmitException"/>
+                    </bpws:sources>
+                    <tibex:inputBindings>
+                        <tibex:inputBinding
+                            expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns1=&quot;urn:ceva:eai:bwce:cfw:doc:exceptionhandler&quot; xmlns:ns1=&quot;urn:ceva:eai:bwce:cfw:doc:exceptionhandlerconfig&quot; xmlns:bw=&quot;http://www.tibco.com/bw/xpath/bw-custom-functions&quot; version=&quot;1.0&quot;>&#xa;    &lt;xsl:param name=&quot;ErrorMatch&quot;/>&#xa;    &lt;xsl:param name=&quot;Matcher&quot;/>&#xa;    &lt;xsl:template name=&quot;ErrorMatch&quot; match=&quot;/&quot;>&#xa;        &lt;tns1:Matcher>&#xa;            &lt;xsl:variable name=&quot;varMaxPriority&quot; select=&quot;max($Matcher/ns1:properties/@priority)&quot;/>&#xa;            &lt;xsl:variable name=&quot;varMaxPrioMatch&quot; select=&quot;$Matcher/ns1:properties[@priority = $varMaxPriority]&quot;/>&#xa;            &lt;xsl:variable name=&quot;varMaxLevel&quot; select=&quot;max($varMaxPrioMatch/@level)&quot;/>&#xa;            &lt;xsl:variable name=&quot;varMaxLevelMatch&quot; select=&quot;$varMaxPrioMatch[@level = $varMaxLevel][1]&quot;/>&#xa;            &lt;xsl:choose>&#xa;                &lt;xsl:when test=&quot;exists($varMaxLevelMatch)&quot;>&#xa;                    &lt;xsl:copy-of select=&quot;$varMaxLevelMatch&quot;/>&#xa;                &lt;/xsl:when>&#xa;                &lt;xsl:when test=&quot;exists($ErrorMatch/ns1:properties)&quot;>&#xa;                    &lt;xsl:copy-of select=&quot;$ErrorMatch/ns1:properties&quot;/>&#xa;                &lt;/xsl:when>&#xa;                &lt;xsl:otherwise>&#xa;                    &lt;ns1:properties>&#xa;                        &lt;isRecoverable>&#xa;                            &lt;xsl:value-of select=&quot;false()=true()&quot;/>&#xa;                        &lt;/isRecoverable>&#xa;                        &lt;ErrorCode>&#xa;                            &lt;xsl:value-of select=&quot;bw:getModuleProperty(&amp;quot;/CommonCore/Properties/LogCode/Exception&amp;quot;)&quot;/>&#xa;                        &lt;/ErrorCode>&#xa;                        &lt;ErrorLevel>&#xa;                            &lt;xsl:value-of select=&quot;bw:getModuleProperty(&amp;quot;/CommonCore/Properties/LogLevel/Fatal&amp;quot;)&quot;/>&#xa;                        &lt;/ErrorLevel>&#xa;                        &lt;ErrorType>&#xa;                            &lt;xsl:value-of select=&quot;bw:getModuleProperty(&amp;quot;/CommonCore/Properties/LogType/Internal&amp;quot;)&quot;/>&#xa;                        &lt;/ErrorType>&#xa;                        &lt;ErrorCategory>&#xa;                            &lt;xsl:value-of select=&quot;bw:getModuleProperty(&amp;quot;/CommonCore/Properties/LogCategory/Technical&amp;quot;)&quot;/>&#xa;                        &lt;/ErrorCategory>&#xa;                    &lt;/ns1:properties>&#xa;                &lt;/xsl:otherwise>&#xa;            &lt;/xsl:choose>&#xa;        &lt;/tns1:Matcher>&#xa;    &lt;/xsl:template>&#xa;&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                    </tibex:inputBindings>
+                    <tibex:config>
+                        <bwext:BWActivity
+                            activityTypeID="bw.generalactivities.bwassign"
+                            xmlns:activityconfig="http://tns.tibco.com/bw/model/activityconfig"
+                            xmlns:bwext="http://tns.tibco.com/bw/model/core/bwext"
+                            xmlns:generalactivities="http://ns.tibco.com/bw/palette/generalactivities" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                            <activityConfig>
+                                <properties name="config" xsi:type="activityconfig:EMFProperty">
+                                    <type href="http://ns.tibco.com/bw/palette/generalactivities#//BWAssign"/>
+                                    <value processVariable="ErrorMatch" xsi:type="generalactivities:BWAssign"/>
+                                </properties>
+                            </activityConfig>
+                        </bwext:BWActivity>
+                    </tibex:config>
+                </tibex:activityExtension>
+            </bpws:extensionActivity>
+            <bpws:extensionActivity>
+                <tibex:extActivity
+                    inputVariable="Submit-Exception-input"
+                    name="Submit-Exception"
+                    outputVariable="Submit-Exception"
+                    tibex:xpdlId="fd534704-b3a7-4aa5-966a-e3a40a2c2fa8"
+                    type="bw.generalactivities.callprocess" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                    <bpws:targets>
+                        <bpws:target linkName="NeedMatchToSubmitException_no"/>
+                        <bpws:target linkName="setMatchToSubmitException"/>
+                    </bpws:targets>
+                    <bpws:sources>
+                        <bpws:source linkName="SubmitExceptionToEmpty"/>
+                    </bpws:sources>
+                    <tibex:inputBindings>
+                        <tibex:inputBinding coercion=""
+                            expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns=&quot;urn:ceva:eai:bwce:cfw:doc:faultdetails&quot; xmlns:ns1=&quot;urn:ceva:eai:bwce:cfw:doc:exceptionhandlerconfig&quot; xmlns:ns0=&quot;urn:ceva:eai:bwce:cfw:doc:submitexception&quot; version=&quot;1.0&quot;>&lt;xsl:param name=&quot;ErrorMatch&quot;/>&lt;xsl:param name=&quot;Start&quot;/>&lt;xsl:param name=&quot;Map-Causes&quot;/>&lt;xsl:template name=&quot;Submit-Exception-input&quot; match=&quot;/&quot;>&lt;ns0:Input>&lt;xsl:if test=&quot;$Start/DocumentID&quot;>&lt;DocumentID>&lt;xsl:value-of select=&quot;$Start/DocumentID&quot;/>&lt;/DocumentID>&lt;/xsl:if>&lt;xsl:if test=&quot;$Start/DocumentCorrelationID&quot;>&lt;DocumentCorrelationID>&lt;xsl:value-of select=&quot;$Start/DocumentCorrelationID&quot;/>&lt;/DocumentCorrelationID>&lt;/xsl:if>&lt;xsl:if test=&quot;$Start/DocumentSourceID&quot;>&lt;DocumentSourceID>&lt;xsl:value-of select=&quot;$Start/DocumentSourceID&quot;/>&lt;/DocumentSourceID>&lt;/xsl:if>&lt;tns:FaultDetails>&lt;xsl:if test=&quot;$Map-Causes/@severity&quot;>&lt;xsl:attribute name=&quot;severity&quot;>&lt;xsl:value-of select=&quot;$Map-Causes/@severity&quot;/>&lt;/xsl:attribute>&lt;/xsl:if>&lt;xsl:copy-of select=&quot;$Map-Causes/ErrorReport&quot;/>&lt;xsl:for-each select=&quot;$ErrorMatch/ns1:properties&quot;>&lt;FaultProperties>&lt;xsl:if test=&quot;SyncResponse&quot;>&lt;SyncResponse>&lt;xsl:attribute name=&quot;code&quot;>&lt;xsl:value-of select=&quot;SyncResponse/@code&quot;/>&lt;/xsl:attribute>&lt;xsl:value-of select=&quot;SyncResponse&quot;/>&lt;/SyncResponse>&lt;/xsl:if>&lt;IsRecoverable>&lt;xsl:if test=&quot;isRecoverable/@addJitter&quot;>&lt;xsl:attribute name=&quot;addJitter&quot;>&lt;xsl:value-of select=&quot;isRecoverable/@addJitter&quot;/>&lt;/xsl:attribute>&lt;/xsl:if>&lt;xsl:if test=&quot;isRecoverable/@backoffCoefficient&quot;>&lt;xsl:attribute name=&quot;backoffCoefficient&quot;>&lt;xsl:value-of select=&quot;isRecoverable/@backoffCoefficient&quot;/>&lt;/xsl:attribute>&lt;/xsl:if>&lt;xsl:if test=&quot;isRecoverable/@maxAttempts&quot;>&lt;xsl:attribute name=&quot;maxAttempts&quot;>&lt;xsl:value-of select=&quot;isRecoverable/@maxAttempts&quot;/>&lt;/xsl:attribute>&lt;/xsl:if>&lt;xsl:if test=&quot;isRecoverable/@maxDelayMS&quot;>&lt;xsl:attribute name=&quot;maxDelayMS&quot;>&lt;xsl:value-of select=&quot;isRecoverable/@maxDelayMS&quot;/>&lt;/xsl:attribute>&lt;/xsl:if>&lt;xsl:if test=&quot;isRecoverable/@minDelayMS&quot;>&lt;xsl:attribute name=&quot;minDelayMS&quot;>&lt;xsl:value-of select=&quot;isRecoverable/@minDelayMS&quot;/>&lt;/xsl:attribute>&lt;/xsl:if>&lt;xsl:if test=&quot;isRecoverable/@resetOnMax&quot;>&lt;xsl:attribute name=&quot;resetOnMax&quot;>&lt;xsl:value-of select=&quot;isRecoverable/@resetOnMax&quot;/>&lt;/xsl:attribute>&lt;/xsl:if>&lt;xsl:value-of select=&quot;isRecoverable=true()&quot;/>&lt;/IsRecoverable>&lt;xsl:if test=&quot;ErrorCode&quot;>&lt;ErrorCode>&lt;xsl:value-of select=&quot;ErrorCode&quot;/>&lt;/ErrorCode>&lt;/xsl:if>&lt;xsl:if test=&quot;ErrorLevel&quot;>&lt;ErrorLevel>&lt;xsl:value-of select=&quot;ErrorLevel&quot;/>&lt;/ErrorLevel>&lt;/xsl:if>&lt;xsl:if test=&quot;ErrorType&quot;>&lt;ErrorType>&lt;xsl:value-of select=&quot;ErrorType&quot;/>&lt;/ErrorType>&lt;/xsl:if>&lt;xsl:if test=&quot;ErrorCategory&quot;>&lt;ErrorCategory>&lt;xsl:value-of select=&quot;ErrorCategory&quot;/>&lt;/ErrorCategory>&lt;/xsl:if>&lt;xsl:copy-of select=&quot;$Map-Causes/FaultProperties/Data&quot;/>&lt;/FaultProperties>&lt;/xsl:for-each>&lt;/tns:FaultDetails>&lt;/ns0:Input>&lt;/xsl:template>&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                    </tibex:inputBindings>
+                    <tibex:CallProcess
+                        subProcessName="CommonCore.Mediation.Utilities.ExceptionHandler.SubmitException" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions"/>
+                </tibex:extActivity>
+            </bpws:extensionActivity>
+            <bpws:empty name="Replay-Doc" tibex:xpdlId="c057dcf7-f56b-40f7-9b42-21289fd440f1">
+                <bpws:targets>
+                    <bpws:target linkName="SubmitExceptionToEmpty"/>
+                </bpws:targets>
+                <bpws:sources>
+                    <bpws:source linkName="ReplayDocToEmpty_no">
+                        <tibex:DesignExpression>
+                            <tibex:expression expression="##otherwise##" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xpath2.0"/>
+                        </tibex:DesignExpression>
+                        <bpws:transitionCondition expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xpath2.0"><![CDATA[##otherwise##]]></bpws:transitionCondition>
+                    </bpws:source>
+                    <bpws:source linkName="ReplayDocToSendDocToReplay_yes">
+                        <tibex:DesignExpression>
+                            <tibex:expression
+                                expression="$ErrorMatch/ns2:properties/isRecoverable=true()" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xpath1.0"/>
+                        </tibex:DesignExpression>
+                        <bpws:transitionCondition expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xpath1.0"><![CDATA[$ErrorMatch/ns2:properties/isRecoverable=true()]]></bpws:transitionCondition>
+                    </bpws:source>
+                </bpws:sources>
+            </bpws:empty>
+            <bpws:empty name="publish-Alert-YN" tibex:xpdlId="b250caaf-9975-4244-8fca-f1e1ad6283c0">
+                <bpws:targets>
+                    <bpws:target linkName="ReplayDocToEmpty_no"/>
+                    <bpws:target linkName="SendDocToReplayTopublishAlertYN"/>
+                </bpws:targets>
+                <bpws:sources>
+                    <bpws:source linkName="publishAlertYNToEmpty_no">
+                        <tibex:DesignExpression>
+                            <tibex:expression expression="##otherwise##" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xpath2.0"/>
+                        </tibex:DesignExpression>
+                        <bpws:transitionCondition expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xpath2.0"><![CDATA[##otherwise##]]></bpws:transitionCondition>
+                    </bpws:source>
+                    <bpws:source linkName="publishAlertYNToPublishAlert_yes">
+                        <tibex:DesignExpression>
+                            <tibex:expression
+                                expression="$Start/suppressAlert = false() and ($ErrorMatch/ns2:properties/isRecoverable = false() or $Replay-Operations/resendYN = false() or $Replay-Operations/resend/attempt = 1 or $alertOnlyFirstAttempt = false())" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xpath1.0"/>
+                        </tibex:DesignExpression>
+                        <bpws:transitionCondition expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xpath1.0"><![CDATA[$Start/suppressAlert = false() and ($ErrorMatch/ns2:properties/isRecoverable = false() or $Replay-Operations/resendYN = false() or $Replay-Operations/resend/attempt = 1 or $alertOnlyFirstAttempt = false())]]></bpws:transitionCondition>
+                    </bpws:source>
+                </bpws:sources>
+            </bpws:empty>
+            <bpws:empty name="throw-Fatal-YN" tibex:xpdlId="29b1676f-7ccb-4449-ba62-2ff81082f9a3">
+                <bpws:targets>
+                    <bpws:target linkName="publishAlertYNToEmpty_no"/>
+                    <bpws:target linkName="PublishAlertTothrowFatalYN"/>
+                </bpws:targets>
+                <bpws:sources>
+                    <bpws:source linkName="throwFatalYNToEnd_no">
+                        <tibex:DesignExpression>
+                            <tibex:expression expression="##otherwise##" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xpath2.0"/>
+                        </tibex:DesignExpression>
+                        <bpws:transitionCondition expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xpath2.0"><![CDATA[##otherwise##]]></bpws:transitionCondition>
+                    </bpws:source>
+                    <bpws:source linkName="throw-Fatal-YNToThrow_yes">
+                        <tibex:DesignExpression>
+                            <tibex:expression
+                                expression="tib:if-absent($Start/silent,'true')='false'&#xa;and&#xa;$ErrorMatch/ns2:properties/isRecoverable=false()" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xpath1.0"/>
+                        </tibex:DesignExpression>
+                        <bpws:transitionCondition expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xpath1.0"><![CDATA[tib:if-absent($Start/silent,'true')='false'
+and
+$ErrorMatch/ns2:properties/isRecoverable=false()]]></bpws:transitionCondition>
+                    </bpws:source>
+                </bpws:sources>
+            </bpws:empty>
+            <bpws:extensionActivity>
+                <tibex:extActivity
+                    inputVariable="Replay-Operations-input"
+                    name="Replay-Operations"
+                    outputVariable="Replay-Operations"
+                    tibex:xpdlId="250c754b-acd9-464c-9962-8671f234e0f6"
+                    type="bw.generalactivities.callprocess" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                    <bpws:targets>
+                        <bpws:target linkName="ReplayDocToSendDocToReplay_yes"/>
+                    </bpws:targets>
+                    <bpws:sources>
+                        <bpws:source linkName="SendDocToReplayTopublishAlertYN"/>
+                    </bpws:sources>
+                    <tibex:inputBindings>
+                        <tibex:inputBinding coercion=""
+                            expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:ns1=&quot;urn:ceva:eai:bwce:cfw:doc:exceptionhandlerconfig&quot; xmlns:ns3=&quot;urn:ceva:eai:bwce:cfw:doc:replay-operations&quot; version=&quot;2.0&quot;>&lt;xsl:param name=&quot;ErrorMatch&quot;/>&lt;xsl:param name=&quot;Start&quot;/>&lt;xsl:param name=&quot;Map-Causes&quot;/>&lt;xsl:template name=&quot;Replay-Operations-input&quot; match=&quot;/&quot;>&lt;ns3:Input>&lt;xsl:if test=&quot;$Start/DocumentID&quot;>&lt;DocumentID>&lt;xsl:value-of select=&quot;$Start/DocumentID&quot;/>&lt;/DocumentID>&lt;/xsl:if>&lt;xsl:if test=&quot;$Start/DocumentCorrelationID&quot;>&lt;DocumentCorrelationID>&lt;xsl:value-of select=&quot;$Start/DocumentCorrelationID&quot;/>&lt;/DocumentCorrelationID>&lt;/xsl:if>&lt;xsl:if test=&quot;$Start/DocumentSourceID&quot;>&lt;DocumentSourceID>&lt;xsl:value-of select=&quot;$Start/DocumentSourceID&quot;/>&lt;/DocumentSourceID>&lt;/xsl:if>&lt;xsl:if test=&quot;$Start/autoReplayDocCursorQualifier&quot;>&lt;docCursorQualifier>&lt;xsl:value-of select=&quot;$Start/autoReplayDocCursorQualifier&quot;/>&lt;/docCursorQualifier>&lt;/xsl:if>&lt;calculationOnly>&lt;xsl:value-of select=&quot;not($Start/autoReplay)&quot;/>&lt;/calculationOnly>&lt;xsl:for-each select=&quot;$ErrorMatch/ns1:properties&quot;>&lt;config>&lt;xsl:if test=&quot;@alias&quot;>&lt;alias>&lt;xsl:value-of select=&quot;@alias&quot;/>&lt;/alias>&lt;/xsl:if>&lt;xsl:if test=&quot;isRecoverable/@resetOnMax&quot;>&lt;resetOnMax>&lt;xsl:value-of select=&quot;isRecoverable/@resetOnMax&quot;/>&lt;/resetOnMax>&lt;/xsl:if>&lt;xsl:if test=&quot;isRecoverable/@addJitter&quot;>&lt;addJitter>&lt;xsl:value-of select=&quot;isRecoverable/@addJitter&quot;/>&lt;/addJitter>&lt;/xsl:if>&lt;xsl:if test=&quot;isRecoverable/@minDelayMS&quot;>&lt;minDelayMS>&lt;xsl:value-of select=&quot;isRecoverable/@minDelayMS&quot;/>&lt;/minDelayMS>&lt;/xsl:if>&lt;xsl:if test=&quot;isRecoverable/@backoffCoefficient&quot;>&lt;backoffCoefficient>&lt;xsl:value-of select=&quot;isRecoverable/@backoffCoefficient&quot;/>&lt;/backoffCoefficient>&lt;/xsl:if>&lt;xsl:if test=&quot;isRecoverable/@maxDelayMS&quot;>&lt;maxDelayMS>&lt;xsl:value-of select=&quot;isRecoverable/@maxDelayMS&quot;/>&lt;/maxDelayMS>&lt;/xsl:if>&lt;xsl:if test=&quot;isRecoverable/@maxAttempts&quot;>&lt;maxAttempts>&lt;xsl:value-of select=&quot;isRecoverable/@maxAttempts&quot;/>&lt;/maxAttempts>&lt;/xsl:if>&lt;/config>&lt;/xsl:for-each>&lt;cause>&lt;xsl:if test=&quot;$Map-Causes/ErrorReport/Data/*[local-name()='reasonPhrase'][1]&quot;>&lt;reasonPhrase>&lt;xsl:value-of select=&quot;$Map-Causes/ErrorReport/Data/*[local-name()='reasonPhrase'][1]&quot;/>&lt;/reasonPhrase>&lt;/xsl:if>&lt;xsl:if test=&quot;$Map-Causes/ErrorReport/Data/*[local-name()='statusCode'][1]&quot;>&lt;statusCode>&lt;xsl:value-of select=&quot;$Map-Causes/ErrorReport/Data/*[local-name()='statusCode'][1]&quot;/>&lt;/statusCode>&lt;/xsl:if>&lt;MsgCode>&lt;xsl:value-of select=&quot;$Map-Causes/ErrorReport/MsgCode&quot;/>&lt;/MsgCode>&lt;Msg>&lt;xsl:value-of select=&quot;$Map-Causes/ErrorReport/Msg&quot;/>&lt;/Msg>&lt;ErrorClass>&lt;xsl:value-of select=&quot;$Map-Causes/ErrorReport/FullClass&quot;/>&lt;/ErrorClass>&lt;/cause>&lt;/ns3:Input>&lt;/xsl:template>&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                    </tibex:inputBindings>
+                    <tibex:CallProcess
+                        subProcessName="CommonCore.Mediation.Utilities.ExceptionHandler.DocumentReplayOperations" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions"/>
+                </tibex:extActivity>
+            </bpws:extensionActivity>
+            <bpws:extensionActivity>
+                <tibex:extActivity inputVariable="Publish-Alert-input"
+                    name="Publish-Alert" outputVariable="Publish-Alert"
+                    tibex:xpdlId="4265e7c2-786a-4f92-88c6-015aebda7781"
+                    type="bw.generalactivities.callprocess" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                    <bpws:targets>
+                        <bpws:target linkName="publishAlertYNToPublishAlert_yes"/>
+                    </bpws:targets>
+                    <bpws:sources>
+                        <bpws:source linkName="PublishAlertTothrowFatalYN"/>
+                    </bpws:sources>
+                    <tibex:inputBindings>
+                        <tibex:inputBinding coercion=""
+                            expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:sme1=&quot;urn:ceva:eai:bwce:cfw:doc:publishalert&quot; xmlns:tns=&quot;urn:ceva:eai:bwce:cfw:doc:faultdetails&quot; xmlns:xsd=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:ns1=&quot;urn:ceva:eai:bwce:cfw:doc:exceptionhandlerconfig&quot; version=&quot;2.0&quot;>&lt;xsl:param name=&quot;ErrorMatch&quot;/>&lt;xsl:param name=&quot;Replay-Operations&quot;/>&lt;xsl:param name=&quot;Map-Causes&quot;/>&lt;xsl:param name=&quot;Submit-Exception&quot;/>&lt;xsl:template name=&quot;Publish-Alert-input&quot; match=&quot;/&quot;>&lt;sme1:Input>&lt;xsl:if test=&quot;$Submit-Exception/DocumentID&quot;>&lt;DocumentID>&lt;xsl:value-of select=&quot;$Submit-Exception/DocumentID&quot;/>&lt;/DocumentID>&lt;/xsl:if>&lt;xsl:if test=&quot;$Submit-Exception/DocumentCorrelationID&quot;>&lt;DocumentCorrelationID>&lt;xsl:value-of select=&quot;$Submit-Exception/DocumentCorrelationID&quot;/>&lt;/DocumentCorrelationID>&lt;/xsl:if>&lt;xsl:if test=&quot;$Submit-Exception/DocumentSourceID&quot;>&lt;DocumentSourceID>&lt;xsl:value-of select=&quot;$Submit-Exception/DocumentSourceID&quot;/>&lt;/DocumentSourceID>&lt;/xsl:if>&lt;tns:FaultDetails>&lt;xsl:if test=&quot;$Map-Causes/@severity&quot;>&lt;xsl:attribute name=&quot;severity&quot;>&lt;xsl:value-of select=&quot;$Map-Causes/@severity&quot;/>&lt;/xsl:attribute>&lt;/xsl:if>&lt;xsl:choose>&lt;xsl:when test=&quot;$Replay-Operations/resend/status !=&amp;quot;MAX_REACHED&amp;quot;&quot;>&lt;xsl:for-each select=&quot;$Map-Causes/ErrorReport&quot;>&lt;ErrorReport>&lt;StackTrace>&lt;xsl:value-of select=&quot;StackTrace&quot;/>&lt;/StackTrace>&lt;Msg>&lt;xsl:value-of select=&quot;concat(&amp;quot;Max retries of :&amp;quot;, xsd:string($Replay-Operations/resend/maxAttempts), &amp;quot; reached, no further automatic replay.&amp;quot;, Msg)&quot;/>&lt;/Msg>&lt;FullClass>&lt;xsl:value-of select=&quot;FullClass&quot;/>&lt;/FullClass>&lt;Class>&lt;xsl:value-of select=&quot;Class&quot;/>&lt;/Class>&lt;ProcessStack>&lt;xsl:value-of select=&quot;ProcessStack&quot;/>&lt;/ProcessStack>&lt;xsl:if test=&quot;MsgCode&quot;>&lt;MsgCode>&lt;xsl:value-of select=&quot;MsgCode&quot;/>&lt;/MsgCode>&lt;/xsl:if>&lt;xsl:copy-of select=&quot;Data&quot;/>&lt;/ErrorReport>&lt;/xsl:for-each>&lt;/xsl:when>&lt;xsl:otherwise>&lt;xsl:copy-of select=&quot;$Map-Causes/ErrorReport&quot;/>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;xsl:for-each select=&quot;$ErrorMatch/ns1:properties&quot;>&lt;FaultProperties>&lt;xsl:if test=&quot;SyncResponse&quot;>&lt;SyncResponse>&lt;xsl:attribute name=&quot;code&quot;>&lt;xsl:value-of select=&quot;SyncResponse/@code&quot;/>&lt;/xsl:attribute>&lt;xsl:value-of select=&quot;SyncResponse&quot;/>&lt;/SyncResponse>&lt;/xsl:if>&lt;xsl:if test=&quot;isRecoverable&quot;>&lt;IsRecoverable>&lt;xsl:if test=&quot;isRecoverable/@addJitter&quot;>&lt;xsl:attribute name=&quot;addJitter&quot;>&lt;xsl:value-of select=&quot;isRecoverable/@addJitter&quot;/>&lt;/xsl:attribute>&lt;/xsl:if>&lt;xsl:if test=&quot;isRecoverable/@backoffCoefficient&quot;>&lt;xsl:attribute name=&quot;backoffCoefficient&quot;>&lt;xsl:value-of select=&quot;isRecoverable/@backoffCoefficient&quot;/>&lt;/xsl:attribute>&lt;/xsl:if>&lt;xsl:if test=&quot;isRecoverable/@maxAttempts&quot;>&lt;xsl:attribute name=&quot;maxAttempts&quot;>&lt;xsl:value-of select=&quot;isRecoverable/@maxAttempts&quot;/>&lt;/xsl:attribute>&lt;/xsl:if>&lt;xsl:if test=&quot;isRecoverable/@maxDelayMS&quot;>&lt;xsl:attribute name=&quot;maxDelayMS&quot;>&lt;xsl:value-of select=&quot;isRecoverable/@maxDelayMS&quot;/>&lt;/xsl:attribute>&lt;/xsl:if>&lt;xsl:if test=&quot;isRecoverable/@minDelayMS&quot;>&lt;xsl:attribute name=&quot;minDelayMS&quot;>&lt;xsl:value-of select=&quot;isRecoverable/@minDelayMS&quot;/>&lt;/xsl:attribute>&lt;/xsl:if>&lt;xsl:if test=&quot;isRecoverable/@resetOnMax&quot;>&lt;xsl:attribute name=&quot;resetOnMax&quot;>&lt;xsl:value-of select=&quot;isRecoverable/@resetOnMax&quot;/>&lt;/xsl:attribute>&lt;/xsl:if>&lt;xsl:value-of select=&quot;isRecoverable&quot;/>&lt;/IsRecoverable>&lt;/xsl:if>&lt;xsl:if test=&quot;ErrorCode&quot;>&lt;ErrorCode>&lt;xsl:value-of select=&quot;ErrorCode&quot;/>&lt;/ErrorCode>&lt;/xsl:if>&lt;xsl:if test=&quot;ErrorLevel&quot;>&lt;ErrorLevel>&lt;xsl:value-of select=&quot;ErrorLevel&quot;/>&lt;/ErrorLevel>&lt;/xsl:if>&lt;xsl:if test=&quot;ErrorType&quot;>&lt;ErrorType>&lt;xsl:value-of select=&quot;ErrorType&quot;/>&lt;/ErrorType>&lt;/xsl:if>&lt;xsl:if test=&quot;ErrorCategory&quot;>&lt;ErrorCategory>&lt;xsl:value-of select=&quot;ErrorCategory&quot;/>&lt;/ErrorCategory>&lt;/xsl:if>&lt;Data>&lt;xsl:copy-of select=&quot;$Map-Causes/FaultProperties/Data/*&quot;/>&lt;xsl:copy-of select=&quot;$Replay-Operations/resend&quot;/>&lt;/Data>&lt;/FaultProperties>&lt;/xsl:for-each>&lt;/tns:FaultDetails>&lt;/sme1:Input>&lt;/xsl:template>&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                    </tibex:inputBindings>
+                    <tibex:CallProcess
+                        subProcessName="CommonCore.Mediation.Utilities.ExceptionHandler.PublishAlert" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions"/>
+                </tibex:extActivity>
+            </bpws:extensionActivity>
+            <bpws:throw faultName="ns1:DocumentFault"
+                faultVariable="Throw-input" name="Throw"
+                tibex:copyOf="Map-Causes" tibex:xpdlId="a039a507-237c-446b-bcd1-f7cd8648d35b">
+                <tibex:inputBindings>
+                    <tibex:partBinding
+                        expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns=&quot;urn:ceva:eai:bwce:cfw:doc:faultdetails&quot; xmlns:ns1=&quot;urn:ceva:eai:bwce:cfw:doc:exceptionhandlerconfig&quot; version=&quot;2.0&quot;>&lt;xsl:param name=&quot;ErrorMatch&quot;/>&lt;xsl:param name=&quot;Replay-Operations&quot;/>&lt;xsl:param name=&quot;Map-Causes&quot;/>&lt;xsl:param name=&quot;Start&quot;/>&lt;xsl:template name=&quot;Throw-input&quot; match=&quot;/&quot;>&lt;tns:DocumentFault>&lt;xsl:if test=&quot;$Start/DocumentID&quot;>&lt;DocumentId>&lt;xsl:value-of select=&quot;$Start/DocumentID&quot;/>&lt;/DocumentId>&lt;/xsl:if>&lt;tns:FaultDetails>&lt;xsl:if test=&quot;$Map-Causes/@severity&quot;>&lt;xsl:attribute name=&quot;severity&quot;>&lt;xsl:value-of select=&quot;$Map-Causes/@severity&quot;/>&lt;/xsl:attribute>&lt;/xsl:if>&lt;xsl:copy-of select=&quot;$Map-Causes/ErrorReport&quot;/>&lt;xsl:for-each select=&quot;$ErrorMatch/ns1:properties&quot;>&lt;FaultProperties>&lt;xsl:if test=&quot;SyncResponse&quot;>&lt;SyncResponse>&lt;xsl:attribute name=&quot;code&quot;>&lt;xsl:value-of select=&quot;SyncResponse/@code&quot;/>&lt;/xsl:attribute>&lt;xsl:value-of select=&quot;SyncResponse&quot;/>&lt;/SyncResponse>&lt;/xsl:if>&lt;xsl:if test=&quot;isRecoverable&quot;>&lt;IsRecoverable>&lt;xsl:if test=&quot;isRecoverable/@addJitter&quot;>&lt;xsl:attribute name=&quot;addJitter&quot;>&lt;xsl:value-of select=&quot;isRecoverable/@addJitter&quot;/>&lt;/xsl:attribute>&lt;/xsl:if>&lt;xsl:if test=&quot;isRecoverable/@backoffCoefficient&quot;>&lt;xsl:attribute name=&quot;backoffCoefficient&quot;>&lt;xsl:value-of select=&quot;isRecoverable/@backoffCoefficient&quot;/>&lt;/xsl:attribute>&lt;/xsl:if>&lt;xsl:if test=&quot;isRecoverable/@maxAttempts&quot;>&lt;xsl:attribute name=&quot;maxAttempts&quot;>&lt;xsl:value-of select=&quot;isRecoverable/@maxAttempts&quot;/>&lt;/xsl:attribute>&lt;/xsl:if>&lt;xsl:if test=&quot;isRecoverable/@maxDelayMS&quot;>&lt;xsl:attribute name=&quot;maxDelayMS&quot;>&lt;xsl:value-of select=&quot;isRecoverable/@maxDelayMS&quot;/>&lt;/xsl:attribute>&lt;/xsl:if>&lt;xsl:if test=&quot;isRecoverable/@minDelayMS&quot;>&lt;xsl:attribute name=&quot;minDelayMS&quot;>&lt;xsl:value-of select=&quot;isRecoverable/@minDelayMS&quot;/>&lt;/xsl:attribute>&lt;/xsl:if>&lt;xsl:if test=&quot;isRecoverable/@resetOnMax&quot;>&lt;xsl:attribute name=&quot;resetOnMax&quot;>&lt;xsl:value-of select=&quot;isRecoverable/@resetOnMax&quot;/>&lt;/xsl:attribute>&lt;/xsl:if>&lt;xsl:value-of select=&quot;isRecoverable&quot;/>&lt;/IsRecoverable>&lt;/xsl:if>&lt;xsl:if test=&quot;ErrorCode&quot;>&lt;ErrorCode>&lt;xsl:value-of select=&quot;ErrorCode&quot;/>&lt;/ErrorCode>&lt;/xsl:if>&lt;xsl:if test=&quot;ErrorLevel&quot;>&lt;ErrorLevel>&lt;xsl:value-of select=&quot;ErrorLevel&quot;/>&lt;/ErrorLevel>&lt;/xsl:if>&lt;xsl:if test=&quot;ErrorType&quot;>&lt;ErrorType>&lt;xsl:value-of select=&quot;ErrorType&quot;/>&lt;/ErrorType>&lt;/xsl:if>&lt;xsl:if test=&quot;ErrorCategory&quot;>&lt;ErrorCategory>&lt;xsl:value-of select=&quot;ErrorCategory&quot;/>&lt;/ErrorCategory>&lt;/xsl:if>&lt;Data>&lt;xsl:copy-of select=&quot;$Map-Causes/FaultProperties/Data/*&quot;/>&lt;xsl:copy-of select=&quot;$Replay-Operations/resend&quot;/>&lt;/Data>&lt;/FaultProperties>&lt;/xsl:for-each>&lt;/tns:FaultDetails>&lt;/tns:DocumentFault>&lt;/xsl:template>&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                </tibex:inputBindings>
+                <bpws:targets>
+                    <bpws:target linkName="throw-Fatal-YNToThrow_yes"/>
+                </bpws:targets>
+            </bpws:throw>
+        </bpws:flow>
+    </bpws:scope>
+</bpws:process>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="ASCII"?>
+<annox:package xmlns:annox="http://annox.dev.java.net" xmlns:jaxb="http://annox.dev.java.net/javax.xml.bind.annotation">
+  <annox:class name="PGPEncryptConfiguration">
+    <jaxb:XmlAccessorType value="NONE"/>
+    <jaxb:XmlType name="PGPEncryptConfigurationType" propOrder="diskOverflowLimitBytes diskOverflowPath keyStoreBasePath "/>
+    <jaxb:XmlRootElement name="PGPEncryptConfiguration" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.pgpencryption.PGPEncryptConfiguration"/>
+    <annox:field name="diskOverflowLimitBytes">
+      <jaxb:XmlElement name="DiskOverflowLimitBytes" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.pgpencryption.PGPEncryptConfiguration" required="false" type="java.lang.Integer"/>
+    </annox:field>
+    <annox:field name="diskOverflowPath">
+      <jaxb:XmlElement name="DiskOverflowPath" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.pgpencryption.PGPEncryptConfiguration"/>
+    </annox:field>
+    <annox:field name="keyStoreBasePath">
+      <jaxb:XmlElement name="KeyStoreBasePath" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.pgpencryption.PGPEncryptConfiguration"/>
+    </annox:field>
+  </annox:class>
+  <jaxb:XmlSchema elementFormDefault="QUALIFIED" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.pgpencryption.PGPEncryptConfiguration"/>
+</annox:package>

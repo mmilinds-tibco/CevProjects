@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+     xmlns="urn:ceva:eai:bwce:cfw:doc:commontypes" targetNamespace="urn:ceva:eai:bwce:cfw:doc:commontypes"
+	 elementFormDefault="unqualified"
+	 attributeFormDefault="unqualified">
+	<xs:complexType name="B2BRoutingKeyType">
+		<xs:sequence>
+			<xs:element name="Key_DocumentBusinessLine" type="KeyStringType"/>
+			<xs:element name="Key_DocumentApplicationID" type="KeyStringType"/>
+			<xs:element name="Key_DocumentAccountID" type="KeyStringType"/>
+			<xs:element name="Key_DocumentPartnerID" type="KeyStringType" minOccurs="0"/>
+			<xs:element name="Key_DocumentPartnerType" type="KeyStringType" minOccurs="0"/>
+			<xs:element name="Key_DocumentRegion" type="KeyStringType" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:group name="RoutingKeyGroup">
+		<xs:sequence>
+			<xs:element name="B2BRoutingKeys" type="B2BRoutingKeyType" minOccurs="0"/>
+		</xs:sequence>
+	</xs:group>
+	<xs:group name="DocRoutingKeyGroup">
+		<xs:sequence>
+			<xs:element name="Key_DocumentCategory" type="KeyStringType" minOccurs="0"/>
+			<xs:element name="Key_DocumentName" type="KeyStringType" minOccurs="0"/>
+			<xs:element name="Key_DocumentType" type="KeyStringType" minOccurs="0"/>
+			<xs:element name="Key_DocumentTypeGroup" type="KeyStringType" minOccurs="0"/>
+			<xs:element name="Key_DocumentDirection" type="KeyStringType" minOccurs="0"/>
+		</xs:sequence>
+	</xs:group>
+	<xs:complexType name="KeyStringType">
+		<xs:simpleContent>
+			<xs:extension base="xs:string">
+				<xs:attribute name="alias" type="xs:string"/>
+			</xs:extension>
+		</xs:simpleContent>
+	</xs:complexType>
+	<xs:complexType name="XPathEnabledStringType">
+		<xs:simpleContent>
+			<xs:extension base="xs:string">
+				<xs:attribute name="isXpath" type="xs:boolean"/>
+				<xs:attribute name="isTemplate" type="xs:boolean"/>
+			</xs:extension>
+		</xs:simpleContent>
+	</xs:complexType>
+	<xs:complexType name="XPathEnabledIntType">
+		<xs:simpleContent>
+			<xs:extension base="xs:int">
+				<xs:attribute name="isXpath" type="xs:boolean"/>				
+			</xs:extension>
+		</xs:simpleContent>
+	</xs:complexType>
+	<xs:complexType name="XPathEnabledNameStringType">
+		<xs:simpleContent>
+			<xs:extension base="XPathEnabledStringType">
+				<xs:attribute name="name" type="xs:string" use="required"/>
+				<xs:attribute name="type" type="xs:string"/>
+				<xs:attribute name="category" type="xs:string"/>
+			</xs:extension>
+		</xs:simpleContent>
+	</xs:complexType>
+	<xs:complexType name="XPathEnabledDestinationType">
+		<xs:simpleContent>
+			<xs:extension base="XPathEnabledStringType">
+				<xs:attribute name="destType" type="xs:string"/>
+				<xs:attribute name="layout" type="xs:string"/>
+				<xs:attribute name="priority" type="xs:int"/>
+			</xs:extension>
+		</xs:simpleContent>
+	</xs:complexType>
+</xs:schema>

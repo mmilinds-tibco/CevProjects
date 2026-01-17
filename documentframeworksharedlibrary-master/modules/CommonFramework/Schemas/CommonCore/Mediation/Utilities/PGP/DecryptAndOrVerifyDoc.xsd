@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="urn:ceva:eai:bwce:cfw:doc:pgp:DecryptAndOrVerifyDoc" xmlns:tns="urn:ceva:eai:bwce:cfw:doc:pgp:DecryptAndOrVerifyDoc" xmlns:doc="urn:ceva:eai:bwce:cfw:doc:event" xmlns:pref="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.pgp.PGPEncryptionConfigConsumerOptions">
+	<import schemaLocation="../../../Context/DocumentEvent.xsd" namespace="urn:ceva:eai:bwce:cfw:doc:event"></import>
+	<import schemaLocation="../../../../com.ceva.eai.bwce.generic.cfw.pgp.PGPEncryptionConfigConsumerOptions.xsd" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.pgp.PGPEncryptionConfigConsumerOptions"></import>
+	<element name="input">
+		<complexType>
+			<sequence>
+				<element name="DocumentID" type="string" />
+				<element name="submit" type="boolean" minOccurs="0" />
+				<group ref="doc:DocInputGroup" />
+				<element ref="pref:PGPEncryptionConfigConsumerOptions" />
+			</sequence>
+		</complexType>
+	</element>
+	<element name="output">
+		<complexType>
+			<sequence>
+				<element name="DocumentID" type="string" />
+				<element ref="doc:DocumentAttributes" />
+			</sequence>
+		</complexType>
+	</element>
+</schema>

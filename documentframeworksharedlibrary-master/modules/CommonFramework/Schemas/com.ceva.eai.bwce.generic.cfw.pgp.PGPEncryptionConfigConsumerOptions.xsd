@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<xs:schema elementFormDefault="qualified" version="1.0" targetNamespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.pgp.PGPEncryptionConfigConsumerOptions" xmlns:tns="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.pgp.PGPEncryptionConfigConsumerOptions" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:element name="PGPEncryptionConfigConsumerOptions" type="tns:PGPEncryptionConfigConsumerOptionsType"/>
+
+  <xs:complexType name="PGPEncryptionConfigConsumerOptionsType">
+    <xs:sequence>
+      <xs:element name="Decrypt" type="xs:boolean" minOccurs="0"/>
+      <xs:element name="DecryptionKey" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="DecryptionPassphrase" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="VerificationCert" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="Verify" type="xs:boolean" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>
+

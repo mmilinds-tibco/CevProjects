@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="ASCII"?>
+<annox:class xmlns:annox="http://annox.dev.java.net" xmlns:jaxb="http://annox.dev.java.net/javax.xml.bind.annotation" name="S3ConnectionConfig">
+  <jaxb:XmlAccessorType value="NONE"/>
+  <jaxb:XmlType name="S3ConnectionConfigType" propOrder="accessKey clientConnectionTimeout clientExecutionTimeout clientType maxErrorRetry nonProxyHosts preemptiveBasicAuth proxyDomain proxyHost proxyPassword proxyPort proxyUserName proxyWorkstation region requestTimeout secretKey token useGzip useProxy "/>
+  <jaxb:XmlRootElement name="S3ConnectionConfig" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.s3plugin.S3ConnectionConfig"/>
+  <annox:field name="accessKey">
+    <jaxb:XmlElement name="AccessKey" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.s3plugin.S3ConnectionConfig"/>
+  </annox:field>
+  <annox:field name="clientConnectionTimeout">
+    <jaxb:XmlElement name="ClientConnectionTimeout" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.s3plugin.S3ConnectionConfig" required="false" type="java.lang.Integer"/>
+  </annox:field>
+  <annox:field name="clientExecutionTimeout">
+    <jaxb:XmlElement name="ClientExecutionTimeout" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.s3plugin.S3ConnectionConfig" required="false" type="java.lang.Integer"/>
+  </annox:field>
+  <annox:field name="clientType">
+    <jaxb:XmlElement name="ClientType" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.s3plugin.S3ConnectionConfig"/>
+  </annox:field>
+  <annox:field name="maxErrorRetry">
+    <jaxb:XmlElement name="MaxErrorRetry" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.s3plugin.S3ConnectionConfig" required="false" type="java.lang.Integer"/>
+  </annox:field>
+  <annox:field name="nonProxyHosts">
+    <jaxb:XmlElement name="NonProxyHosts" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.s3plugin.S3ConnectionConfig"/>
+  </annox:field>
+  <annox:field name="preemptiveBasicAuth">
+    <jaxb:XmlElement name="PreemptiveBasicAuth" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.s3plugin.S3ConnectionConfig" required="false" type="java.lang.Boolean"/>
+  </annox:field>
+  <annox:field name="proxyDomain">
+    <jaxb:XmlElement name="ProxyDomain" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.s3plugin.S3ConnectionConfig"/>
+  </annox:field>
+  <annox:field name="proxyHost">
+    <jaxb:XmlElement name="ProxyHost" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.s3plugin.S3ConnectionConfig"/>
+  </annox:field>
+  <annox:field name="proxyPassword">
+    <jaxb:XmlElement name="ProxyPassword" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.s3plugin.S3ConnectionConfig"/>
+  </annox:field>
+  <annox:field name="proxyPort">
+    <jaxb:XmlElement name="ProxyPort" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.s3plugin.S3ConnectionConfig" required="false" type="java.lang.Integer"/>
+  </annox:field>
+  <annox:field name="proxyUserName">
+    <jaxb:XmlElement name="ProxyUserName" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.s3plugin.S3ConnectionConfig"/>
+  </annox:field>
+  <annox:field name="proxyWorkstation">
+    <jaxb:XmlElement name="ProxyWorkstation" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.s3plugin.S3ConnectionConfig"/>
+  </annox:field>
+  <annox:field name="region">
+    <jaxb:XmlElement name="Region" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.s3plugin.S3ConnectionConfig"/>
+  </annox:field>
+  <annox:field name="requestTimeout">
+    <jaxb:XmlElement name="RequestTimeout" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.s3plugin.S3ConnectionConfig" required="false" type="java.lang.Integer"/>
+  </annox:field>
+  <annox:field name="secretKey">
+    <jaxb:XmlElement name="SecretKey" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.s3plugin.S3ConnectionConfig"/>
+  </annox:field>
+  <annox:field name="token">
+    <jaxb:XmlElement name="Token" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.s3plugin.S3ConnectionConfig"/>
+  </annox:field>
+  <annox:field name="useGzip">
+    <jaxb:XmlElement name="UseGzip" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.s3plugin.S3ConnectionConfig" required="false" type="java.lang.Boolean"/>
+  </annox:field>
+  <annox:field name="useProxy">
+    <jaxb:XmlElement name="UseProxy" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.s3plugin.S3ConnectionConfig" required="false" type="java.lang.Boolean"/>
+  </annox:field>
+</annox:class>

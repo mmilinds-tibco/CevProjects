@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<msv:DocumentRoot xmlns:msv="http://tns.tibco.com/bw/model/core/moduleSV">
+  <moduleSharedVariables>
+    <moduleSharedVariable name="AMZS3Routing" type="{urn:ceva:eai:bwce:amzs3:plugin}AMZS3Routing" initialValueMode="none"/>
+  </moduleSharedVariables>
+  <import importType="http://www.w3.org/2001/XMLSchema" namespace="urn:ceva:eai:bwce:amzs3:plugin" location="../Schemas/AMZS3TechPlugin/AMZS3Routing.xsd"/>
+</msv:DocumentRoot>

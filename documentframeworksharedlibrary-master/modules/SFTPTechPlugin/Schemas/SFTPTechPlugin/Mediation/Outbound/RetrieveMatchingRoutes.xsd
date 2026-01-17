@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema xmlns="urn:ceva:eai:bwce:sftp:plugin:RetrieveMatchingRoutes" xmlns:doc="urn:ceva:eai:bwce:cfw:doc:commontypes" xmlns:pref="urn:ceva:eai:bwce:sftp:plugin"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="urn:ceva:eai:bwce:sftp:plugin:RetrieveMatchingRoutes">
+	<xsd:import namespace="urn:ceva:eai:bwce:sftp:plugin" schemaLocation="../../Shared/SFTPTechPlugin.xsd"/>
+	<xsd:import namespace="urn:ceva:eai:bwce:cfw:doc:commontypes" />
+	<xsd:element name="Input">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element ref="pref:RouteKey" minOccurs="0"/>
+				<xsd:group minOccurs="0" ref="doc:DocRoutingKeyGroup" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="MatchedRoutes">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element maxOccurs="unbounded" minOccurs="0" ref="pref:SFtpRoute" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="Output">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element minOccurs="0" name="RouteKeys">
+					<xsd:complexType>
+						<xsd:sequence>
+							<xsd:element maxOccurs="unbounded" minOccurs="0" name="RouteKey">
+								<xsd:complexType>
+									<xsd:sequence>
+										<xsd:element name="name" type="xsd:string" />
+										<xsd:element name="value" type="xsd:string" />
+									</xsd:sequence>
+								</xsd:complexType>
+							</xsd:element>
+						</xsd:sequence>
+					</xsd:complexType>
+				</xsd:element>
+				<xsd:element maxOccurs="unbounded" minOccurs="0" name="route">
+					<xsd:complexType>
+						<xsd:sequence>
+							<xsd:element name="alias" type="xsd:string" />
+							<xsd:element ref="pref:SFtpConnection" />
+							<xsd:element ref="pref:OutboundDocRouting" />
+						</xsd:sequence>
+					</xsd:complexType>
+				</xsd:element>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+</xsd:schema>

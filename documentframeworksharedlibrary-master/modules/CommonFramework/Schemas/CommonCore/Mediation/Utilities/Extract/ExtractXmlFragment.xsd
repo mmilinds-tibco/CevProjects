@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema xmlns:tibex="http://www.tibco.com/bpel/2007/extensions" xmlns:tns="urn:ceva:eai:bwce:cfw:doc:extractxmlfragment" xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="unqualified" attributeFormDefault="unqualified"
+	targetNamespace="urn:ceva:eai:bwce:cfw:doc:extractxmlfragment">
+	<xsd:element name="Input">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="DocumentID" type="xsd:string" />
+				<xsd:element name="NrOfChars" type="xsd:int" minOccurs="0" />
+				<xsd:element name="NamespaceAware" type="xsd:boolean" minOccurs="0" />
+                <xsd:element name="Silent" type="xsd:boolean" minOccurs="0" />				
+				<xsd:element name="Expression" minOccurs="0" maxOccurs="unbounded">
+					<xsd:complexType>
+						<xsd:sequence>
+							<xsd:element name="name" type="xsd:string" />
+							<xsd:element name="expression" type="xsd:string" />
+							<xsd:element name="default" type="xsd:string" minOccurs="0" />
+							<xsd:element name="option" type="xsd:string" minOccurs="0" maxOccurs="unbounded"/>							
+						</xsd:sequence>
+					</xsd:complexType>
+				</xsd:element>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="ExtractResults">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:any minOccurs="0" maxOccurs="unbounded" processContents="skip" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="Output">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="DocumentID" type="xsd:string" />
+				<xsd:element name="ExpressionResults">
+					<xsd:complexType>
+						<xsd:sequence>
+							<xsd:any minOccurs="0" maxOccurs="unbounded" processContents="skip" />
+						</xsd:sequence>
+					</xsd:complexType>
+				</xsd:element>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+</xsd:schema>
+
+

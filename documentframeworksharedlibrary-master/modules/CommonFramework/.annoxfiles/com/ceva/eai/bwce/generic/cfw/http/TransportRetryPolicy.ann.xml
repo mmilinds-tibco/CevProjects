@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="ASCII"?>
+<annox:class xmlns:annox="http://annox.dev.java.net" xmlns:jaxb="http://annox.dev.java.net/javax.xml.bind.annotation" name="TransportRetryPolicy">
+  <jaxb:XmlAccessorType value="NONE"/>
+  <jaxb:XmlType name="TransportRetryPolicyType" propOrder="retryPolicy retryPolicyArgument "/>
+  <jaxb:XmlRootElement name="TransportRetryPolicy" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  <annox:field name="retryPolicy">
+    <jaxb:XmlElement name="RetryPolicy" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  </annox:field>
+  <annox:field name="retryPolicyArgument">
+    <jaxb:XmlElement name="RetryPolicyArgument" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  </annox:field>
+</annox:class>

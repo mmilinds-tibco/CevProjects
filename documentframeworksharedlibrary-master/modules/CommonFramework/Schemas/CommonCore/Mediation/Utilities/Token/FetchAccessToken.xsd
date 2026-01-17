@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:ceva:eai:bwce:cfw:doc:FetchAccessToken" xmlns:tns="urn:ceva:eai:bwce:cfw:doc:FetchAccessToken" attributeFormDefault="unqualified" elementFormDefault="unqualified">
+	<xsd:element name="Input">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="TokenName" type="xsd:string" minOccurs="0"/>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+</xsd:schema>

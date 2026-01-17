@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<xs:schema elementFormDefault="qualified" version="1.0" targetNamespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.utils.xmlio.ExtractExpressions" xmlns:tns="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.utils.xmlio.ExtractExpressions" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:element name="ExtractExpression" type="tns:ExtractExpressionType"/>
+
+  <xs:element name="ExtractExpressions" type="tns:ExtractExpressionsType"/>
+
+  <xs:complexType name="ExtractExpressionsType">
+    <xs:sequence>
+      <xs:element name="Expression" type="tns:ExtractExpressionType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ExtractExpressionType">
+    <xs:sequence>
+      <xs:element name="DefaultResult" type="xs:string" minOccurs="0"/>
+      <xs:element name="Expression" type="xs:string" minOccurs="0"/>
+      <xs:element name="Name" type="xs:string" minOccurs="0"/>
+      <xs:element name="Option" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>
+

@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema targetNamespace="urn:ceva:eai:bwce:cfw:doc:validation:rules" xmlns:tns="urn:ceva:eai:bwce:cfw:doc:validation:rules" xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+	<xs:element name="ValidationConfig">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="tns:Rules" minOccurs="0" />
+				<xs:element ref="tns:Groups" minOccurs="0" />
+			</xs:sequence>
+			<xs:attribute name="alias" type="xs:string" use="required" />
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Rules">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="tns:Field" maxOccurs="unbounded" />
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Field">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="tns:Rule" maxOccurs="unbounded" />
+			</xs:sequence>
+			<xs:attribute name="category" type="xs:string" />
+			<xs:attribute name="name" type="xs:string" use="required" />
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Rule">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="arg" type="tns:argType" minOccurs="0" maxOccurs="unbounded" />
+			</xs:sequence>
+			<xs:attribute name="type" use="required">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="required" />
+						<xs:enumeration value="email" />
+						<xs:enumeration value="minLength" />
+						<xs:enumeration value="maxLength" />
+						<xs:enumeration value="range" />
+						<xs:enumeration value="regex" />
+						<xs:enumeration value="oneOf" />
+						<xs:enumeration value="numeric" />
+						<xs:enumeration value="alphanumeric"/>
+						<xs:enumeration value="alpha"/>
+						<xs:enumeration value="internetutcdatetime"/>						
+						<xs:enumeration value="internetdatetime"/>						
+						<xs:enumeration value="url" />
+						<xs:enumeration value="mimeType" />
+						<xs:enumeration value="charset" />
+						<xs:enumeration value="expression" />
+						<xs:enumeration value="bizzrule" />
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="message" type="xs:string" use="optional" />
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Groups">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="tns:Group" maxOccurs="unbounded" />
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Group">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="tns:Conditions" minOccurs="0" />
+				<xs:element ref="tns:Rules" minOccurs="0" />
+			</xs:sequence>
+			<xs:attribute name="name" type="xs:string" use="required" />
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Conditions">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="tns:Condition" minOccurs="0" maxOccurs="unbounded" />
+			</xs:sequence>
+			<xs:attribute name="operator" use="optional">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="AND" />
+						<xs:enumeration value="OR" />
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Condition">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="arg" type="tns:argType" minOccurs="0" maxOccurs="unbounded" />
+			</xs:sequence>
+			<xs:attribute name="type" use="required">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="fieldEquals" />
+						<xs:enumeration value="fieldPresent" />
+						<xs:enumeration value="fieldAbsent" />
+						<xs:enumeration value="fieldContains" />
+						<xs:enumeration value="fieldMatches" />
+						<xs:enumeration value="fieldIsOneOf" />
+						<xs:enumeration value="fieldInRange" />
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="category" type="xs:string" use="optional" />
+			<xs:attribute name="field" type="xs:string" use="optional" />
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="argType">
+		<xs:attribute name="category" type="xs:string"/>
+		<xs:attribute name="name" type="xs:string" use="required" />
+		<xs:attribute name="value" type="xs:string" use="required" />
+	</xs:complexType>
+	<xs:element name="ValidationResult">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="isValid" type="xs:boolean" />
+				<xs:element name="Errors" minOccurs="0">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Error" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:simpleContent>
+										<xs:extension base="xs:string">
+											<xs:attribute name="group" type="xs:string"/>
+											<xs:attribute name="category" type="xs:string"/>
+											<xs:attribute name="field" type="xs:string" use="required" />
+										</xs:extension>
+									</xs:simpleContent>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema xmlns:doc="urn:ceva:eai:bwce:cfw:doc:event" xmlns:ehc="urn:ceva:eai:bwce:cfw:doc:exceptionhandlerconfig" xmlns:fault="urn:ceva:eai:bwce:cfw:doc:faultdetails" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions" xmlns:tns="urn:ceva:eai:bwce:cfw:doc:exceptionhandler" xmlns:xsd="http://www.w3.org/2001/XMLSchema" attributeFormDefault="unqualified" elementFormDefault="unqualified" targetNamespace="urn:ceva:eai:bwce:cfw:doc:exceptionhandler">
+	<xsd:import namespace="urn:ceva:eai:bwce:cfw:doc:event" schemaLocation="../../../../CommonCore/Context/DocumentEvent.xsd" />
+	<xsd:import namespace="urn:ceva:eai:bwce:cfw:doc:faultdetails" schemaLocation="../../../../CommonCore/FaultDetails/FaultDetails.xsd" />
+	<xsd:import namespace="urn:ceva:eai:bwce:cfw:doc:exceptionhandlerconfig" schemaLocation="../../../../CommonCore/ExceptionHandlerConfig/ExceptionHandlerConfig.xsd" />
+	<xsd:element name="Input">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element minOccurs="0" name="silent" type="xsd:boolean" default="true"/>
+				<xsd:element minOccurs="0" name="autoReplay" type="xsd:boolean" default="false"/>
+				<xsd:element minOccurs="0" name="autoReplayDocCursorQualifier" type="xsd:string" />
+				<xsd:element minOccurs="0" name="suppressAlert" type="xsd:boolean" />
+				<xsd:group ref="doc:DocIDPropsOverrideGroup" />
+				<xsd:group ref="doc:LogMetaPropsBaseGroup" />
+				<xsd:element ref="fault:FaultDetails" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="Matcher">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element minOccurs="0" ref="ehc:properties" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="ResendProperties">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="resendYN" type="xsd:boolean" />
+				<xsd:element name="resend" minOccurs="0">
+					<xsd:complexType>
+						<xsd:sequence>
+							<xsd:element name="maxAttempts" type="xsd:int" />
+							<xsd:element name="nextResend" type="xsd:long" />
+							<xsd:element name="attempt" type="xsd:int" />
+							<xsd:element name="delayMSec" type="xsd:long" />
+							<xsd:element name="status" type="xsd:string" />
+							<xsd:element name="resendYN" type="xsd:boolean" />
+						</xsd:sequence>
+					</xsd:complexType>
+				</xsd:element>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="Output">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element minOccurs="0" name="silent" type="xsd:boolean" />
+				<xsd:element minOccurs="0" ref="ehc:properties" />
+				<xsd:element minOccurs="0" name="DocumentID" type="xsd:string" />
+				<xsd:element minOccurs="0" ref="tns:ResendProperties" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+</xsd:schema>

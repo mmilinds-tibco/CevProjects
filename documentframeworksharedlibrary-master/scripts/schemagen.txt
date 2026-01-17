@@ -1,0 +1,1 @@
+/local/java/jdk1.8.0_152/bin/schemagen -d temp -cp modules/CommonFramework/target/classes/ com.ceva.eai.bwce.generic.cfw.oauth.OAuthToken

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="ASCII"?>
+<annox:class xmlns:annox="http://annox.dev.java.net" xmlns:jaxb="http://annox.dev.java.net/javax.xml.bind.annotation" name="ResponseSettings">
+  <jaxb:XmlAccessorType value="NONE"/>
+  <jaxb:XmlType name="ResponseSettingsType" propOrder="contentLayout formFieldPattern responseHandling "/>
+  <jaxb:XmlRootElement name="ResponseSettings" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  <annox:field name="contentLayout">
+    <jaxb:XmlElement name="ContentLayout" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  </annox:field>
+  <annox:field name="formFieldPattern">
+    <jaxb:XmlElement name="FormFieldPattern" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  </annox:field>
+  <annox:field name="responseHandling">
+    <jaxb:XmlElement name="ResponseHandling" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  </annox:field>
+</annox:class>

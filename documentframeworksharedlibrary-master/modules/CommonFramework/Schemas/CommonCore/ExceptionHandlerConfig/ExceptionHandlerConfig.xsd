@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema xmlns="urn:ceva:eai:bwce:cfw:doc:exceptionhandlerconfig" xmlns:xsd="http://www.w3.org/2001/XMLSchema" attributeFormDefault="unqualified" elementFormDefault="unqualified" targetNamespace="urn:ceva:eai:bwce:cfw:doc:exceptionhandlerconfig">
+	<xsd:element name="ExceptionHandlerConfiguration">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element maxOccurs="unbounded" minOccurs="0" ref="configuration" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="configuration">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element minOccurs="0" name="matching" type="matchingType" />
+				<xsd:element minOccurs="0" ref="properties" />
+				<xsd:element maxOccurs="unbounded" minOccurs="0" ref="configuration" />
+			</xsd:sequence>
+			<xsd:attribute name="errorClass" type="xsd:string" />
+			<xsd:attribute name="errorMsg" type="xsd:string" />
+			<xsd:attribute name="errorCode" type="xsd:string" use="required" />
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="properties" type="ExceptionPropertiesType" />
+	<xsd:complexType name="ExceptionPropertiesType">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="SyncResponse" type="ResponseType"/>
+			<xsd:element minOccurs="0" name="isRecoverable" type="RecoverableErrorType" />
+			<xsd:element minOccurs="0" name="ErrorCode" type="XPathEnabledStringType" />
+			<xsd:element minOccurs="0" name="ErrorLevel" type="XPathEnabledStringType" />
+			<xsd:element minOccurs="0" name="ErrorType" type="XPathEnabledStringType" />
+			<xsd:element minOccurs="0" name="ErrorCategory" type="XPathEnabledStringType" />
+		</xsd:sequence>
+		<xsd:attribute default="true" name="isFinal" type="xsd:boolean" />
+		<xsd:attribute name="priority" type="xsd:int" />
+		<xsd:attribute name="level" type="xsd:int" />
+		<xsd:attribute name="alias" type="xsd:string" />
+	</xsd:complexType>
+	<xsd:complexType name="matchingType">
+		<xsd:sequence>
+			<xsd:element maxOccurs="unbounded" minOccurs="0" name="xpathCriteria" type="xsd:string" />
+			<xsd:element maxOccurs="unbounded" minOccurs="0" name="regexpCriteria">
+				<xsd:complexType>
+					<xsd:simpleContent>
+						<xsd:extension base="xsd:string">
+							<xsd:attribute name="xpath" type="xsd:string" use="required" />
+						</xsd:extension>
+					</xsd:simpleContent>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="RecoverableErrorType">
+		<xsd:simpleContent>
+			<xsd:extension base="XPathEnabledBooleanType">
+				<xsd:attribute name="minDelayMS" type="xsd:long" />
+				<xsd:attribute name="backoffCoefficient" type="xsd:double" />
+				<xsd:attribute name="maxDelayMS" type="xsd:long" />
+				<xsd:attribute name="maxAttempts" type="xsd:int" />
+				<xsd:attribute name="resetOnMax" type="xsd:boolean" />
+				<xsd:attribute name="addJitter" type="xsd:boolean" />
+			</xsd:extension>
+		</xsd:simpleContent>
+	</xsd:complexType>
+	<xsd:complexType name="ResponseType">
+		<xsd:simpleContent>
+			<xsd:extension base="XPathEnabledStringType">
+				<xsd:attribute name="code" type="xsd:int" use="required" />
+			</xsd:extension>
+		</xsd:simpleContent>
+	</xsd:complexType>
+	<xsd:complexType name="XPathEnabledStringType">
+		<xsd:simpleContent>
+			<xsd:extension base="xsd:string">
+				<xsd:attribute name="isXPath" type="xsd:boolean" />
+			</xsd:extension>
+		</xsd:simpleContent>
+	</xsd:complexType>
+	<xsd:complexType name="XPathEnabledBooleanType">
+		<xsd:simpleContent>
+			<xsd:extension base="xsd:boolean">
+				<xsd:attribute name="isXPath" type="xsd:boolean" />
+			</xsd:extension>
+		</xsd:simpleContent>
+	</xsd:complexType>
+</xsd:schema>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema xmlns="urn:ceva:eai:bwce:amzs3:plugin:GetSingleMessage" xmlns:pref="urn:ceva:eai:bwce:amzs3:plugin" xmlns:pref1="urn:ceva:eai:bwce:amzs3:plugin:GetSingleMessageType" xmlns:pref2="urn:ceva:eai:bwce:amzs3:plugin" xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="urn:ceva:eai:bwce:amzs3:plugin:GetSingleMessage">
+	<xsd:import namespace="urn:ceva:eai:bwce:amzs3:plugin:GetSingleMessageType" schemaLocation="GetSingleMessageType.xsd">
+	</xsd:import>
+	<xsd:import namespace="urn:ceva:eai:bwce:amzs3:plugin" schemaLocation="../../Shared/AMZS3Routing.xsd" />
+	<xsd:element name="Input">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="alias" type="xsd:string" minOccurs="0"/>
+				<xsd:element name="PollJob" type="xsd:string" minOccurs="0"/>
+				<xsd:element minOccurs="0" name="ObjectSummary" type="ObjectSummaryType" />
+				<xsd:element ref="pref:RouteKey" minOccurs="0"/>
+				<xsd:element name="AWSClientAccessor" type="xsd:string" minOccurs="0"/>
+				<xsd:element ref="pref:InboundDocRouting" minOccurs="0"/>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:complexType name="ObjectSummaryType">
+		<xsd:sequence>
+			<xsd:element minOccurs="0" name="bucketName" type="xsd:string" />
+			<xsd:element minOccurs="0" name="eTag" type="xsd:string" />
+			<xsd:element minOccurs="0" name="key" type="xsd:string" />
+			<xsd:element minOccurs="0" name="lastModified" type="xsd:dateTime" />
+			<xsd:element minOccurs="0" name="owner">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element minOccurs="0" name="id" type="xsd:string" />
+						<xsd:element minOccurs="0" name="displayName" type="xsd:string" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element minOccurs="0" name="storageClass" type="xsd:string" />
+			<xsd:element minOccurs="0" name="size" type="xsd:long" />
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:element name="ObjectSummary" type="ObjectSummaryType" />
+	<xsd:element name="Output">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element minOccurs="0" name="DocumentID" type="xsd:string"  />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+</xsd:schema>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema xmlns:msg="urn:ceva:eai:bwce:cxr:msgrouting" xmlns:pro="urn:ceva:eai:bwce:cxr:doc:processrouting" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions" xmlns:tns="urn:ceva:eai:bwce:cxr:ProcessSingleRouting"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema" attributeFormDefault="unqualified" elementFormDefault="unqualified" targetNamespace="urn:ceva:eai:bwce:cxr:ProcessSingleRouting">
+	<xsd:import namespace="urn:ceva:eai:bwce:cxr:msgrouting" schemaLocation="../../../MsgRouting/MsgRouting.xsd" />
+	<xsd:import namespace="urn:ceva:eai:bwce:cxr:doc:processrouting" schemaLocation="ProcessRouting.xsd" />
+	<xsd:element name="input">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="sequence" type="xsd:int" />
+				<xsd:element name="sequenceTotal" type="xsd:int" />
+				<xsd:element name="DocumentID" type="xsd:string" />
+				<xsd:element name="Route" type="msg:HeaderDocPropResults" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="sendProcessReference">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="DynamicProcessReference" type="xsd:string" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>	
+	<xsd:element name="msgDetails">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:any maxOccurs="unbounded" minOccurs="0" namespace="##any" processContents="skip" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="output">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="successYN" type="xsd:boolean" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+</xsd:schema>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="ASCII"?>
+<annox:class xmlns:annox="http://annox.dev.java.net" xmlns:jaxb="http://annox.dev.java.net/javax.xml.bind.annotation" name="HttpHeaders">
+  <jaxb:XmlAccessorType value="NONE"/>
+  <jaxb:XmlType name="HttpHeadersType" propOrder="contentDisposition contentEncoding contentTransferEncoding contentType transportHeader "/>
+  <jaxb:XmlRootElement name="HttpHeaders" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  <annox:field name="contentDisposition">
+    <jaxb:XmlElement name="ContentDisposition" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  </annox:field>
+  <annox:field name="contentEncoding">
+    <jaxb:XmlElement name="ContentEncoding" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  </annox:field>
+  <annox:field name="contentTransferEncoding">
+    <jaxb:XmlElement name="ContentTransferEncoding" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  </annox:field>
+  <annox:field name="contentType">
+    <jaxb:XmlElement name="ContentType" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  </annox:field>
+  <annox:field name="transportHeader">
+    <jaxb:XmlElement name="TransportHeader" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  </annox:field>
+</annox:class>

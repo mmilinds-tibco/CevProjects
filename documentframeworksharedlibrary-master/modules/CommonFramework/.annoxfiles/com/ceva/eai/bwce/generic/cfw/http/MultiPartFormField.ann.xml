@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="ASCII"?>
+<annox:class xmlns:annox="http://annox.dev.java.net" xmlns:jaxb="http://annox.dev.java.net/javax.xml.bind.annotation" name="MultiPartFormField">
+  <jaxb:XmlAccessorType value="NONE"/>
+  <jaxb:XmlType name="MultiPartFormFieldType" propOrder="fieldContent header "/>
+  <jaxb:XmlRootElement name="MultiPartFormField" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  <annox:field name="fieldContent">
+    <jaxb:XmlElement name="FieldContent" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  </annox:field>
+  <annox:field name="header">
+    <jaxb:XmlElement name="Header" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  </annox:field>
+</annox:class>

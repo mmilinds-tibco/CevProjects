@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<xs:schema elementFormDefault="qualified" version="1.0" targetNamespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.s3plugin.S3ConnectionConfig" xmlns:tns="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.s3plugin.S3ConnectionConfig" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:element name="S3ConnectionConfig" type="tns:S3ConnectionConfigType"/>
+
+  <xs:complexType name="S3ConnectionConfigType">
+    <xs:sequence>
+      <xs:element name="AccessKey" type="xs:string" minOccurs="0"/>
+      <xs:element name="ClientConnectionTimeout" type="xs:int" minOccurs="0"/>
+      <xs:element name="ClientExecutionTimeout" type="xs:int" minOccurs="0"/>
+      <xs:element name="ClientType" type="xs:string" minOccurs="0"/>
+      <xs:element name="MaxErrorRetry" type="xs:int" minOccurs="0"/>
+      <xs:element name="NonProxyHosts" type="xs:string" minOccurs="0"/>
+      <xs:element name="PreemptiveBasicAuth" type="xs:boolean" minOccurs="0"/>
+      <xs:element name="ProxyDomain" type="xs:string" minOccurs="0"/>
+      <xs:element name="ProxyHost" type="xs:string" minOccurs="0"/>
+      <xs:element name="ProxyPassword" type="xs:string" minOccurs="0"/>
+      <xs:element name="ProxyPort" type="xs:int" minOccurs="0"/>
+      <xs:element name="ProxyUserName" type="xs:string" minOccurs="0"/>
+      <xs:element name="ProxyWorkstation" type="xs:string" minOccurs="0"/>
+      <xs:element name="Region" type="xs:string" minOccurs="0"/>
+      <xs:element name="RequestTimeout" type="xs:int" minOccurs="0"/>
+      <xs:element name="SecretKey" type="xs:string" minOccurs="0"/>
+      <xs:element name="Token" type="xs:string" minOccurs="0"/>
+      <xs:element name="UseGzip" type="xs:boolean" minOccurs="0"/>
+      <xs:element name="UseProxy" type="xs:boolean" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>
+

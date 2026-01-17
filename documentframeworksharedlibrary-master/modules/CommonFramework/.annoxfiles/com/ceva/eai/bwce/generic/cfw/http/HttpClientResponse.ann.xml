@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="ASCII"?>
+<annox:class xmlns:annox="http://annox.dev.java.net" xmlns:jaxb="http://annox.dev.java.net/javax.xml.bind.annotation" name="HttpClientResponse">
+  <jaxb:XmlAccessorType value="NONE"/>
+  <jaxb:XmlType name="HttpClientResponseType" propOrder="content contentFormField contentMultiPartFormField fatal httpVersion responseHeaders statusCode statusText success "/>
+  <jaxb:XmlRootElement name="HttpClientResponse" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientResponse"/>
+  <annox:field name="content">
+    <jaxb:XmlElement name="Content" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientResponse"/>
+  </annox:field>
+  <annox:field name="contentFormField">
+    <jaxb:XmlElement name="ContentFormField" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientResponse"/>
+  </annox:field>
+  <annox:field name="contentMultiPartFormField">
+    <jaxb:XmlElement name="ContentMultiPartFormField" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientResponse"/>
+  </annox:field>
+  <annox:field name="fatal">
+    <jaxb:XmlElement name="Fatal" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientResponse" required="false" type="java.lang.Boolean"/>
+  </annox:field>
+  <annox:field name="httpVersion">
+    <jaxb:XmlElement name="HttpVersion" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientResponse"/>
+  </annox:field>
+  <annox:field name="responseHeaders">
+    <jaxb:XmlElement name="ResponseHeaders" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientResponse"/>
+  </annox:field>
+  <annox:field name="statusCode">
+    <jaxb:XmlElement name="StatusCode" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientResponse"/>
+  </annox:field>
+  <annox:field name="statusText">
+    <jaxb:XmlElement name="StatusText" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientResponse"/>
+  </annox:field>
+  <annox:field name="success">
+    <jaxb:XmlElement name="Success" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientResponse" required="false" type="java.lang.Boolean"/>
+  </annox:field>
+</annox:class>

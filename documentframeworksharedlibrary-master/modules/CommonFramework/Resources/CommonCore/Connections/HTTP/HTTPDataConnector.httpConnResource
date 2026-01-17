@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jndi:namedResource xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:httpconnector="http://xsd.tns.tibco.com/bw/models/sharedresource/httpconnector" xmlns:jndi="http://xsd.tns.tibco.com/amf/models/sharedresource/jndi" xmi:id="__XSSgAHkEe2zbNJpw1jfzg" name="CommonCore.Connections.HTTP.HTTPDataConnector" type="httpconnector:HttpConnectorConfiguration">
+  <jndi:configuration xsi:type="httpconnector:HttpConnectorConfiguration" xmi:id="__XTgoAHkEe2zbNJpw1jfzg" acceptQueueSize="-1" acceptors="0" newAccessLogs="true">
+    <substitutionBindings xmi:id="__XTgoQHkEe2zbNJpw1jfzg" template="host" propName="BW.HOST.NAME"/>
+    <substitutionBindings xmi:id="__XTgogHkEe2zbNJpw1jfzg" template="port" propName="BW.CLOUD.PORT"/>
+    <substitutionBindings xmi:id="_qz1bkFX8EfCA9J3_AAm2CQ" template="headerBufferSize" propName="/CommonCore/HTTP/HeaderBufferSizeBytes"/>
+    <substitutionBindings xmi:id="_b5vlYFX9EfCA9J3_AAm2CQ" template="minThreads" propName="/CommonCore/HTTP/MinQTPThreads"/>
+    <substitutionBindings xmi:id="_dnjLAFX9EfCA9J3_AAm2CQ" template="maxThreads" propName="/CommonCore/HTTP/MaxQTPThreads"/>
+    <substitutionBindings xmi:id="_uvD1cJU-EfCHmKaEV68sXA" template="requestBufferSize" propName="/CommonCore/HTTP/RequestBufferSizeBytes"/>
+    <substitutionBindings xmi:id="_1w4SYJU-EfCHmKaEV68sXA" template="responseBufferSize" propName="/CommonCore/HTTP/ResponseBufferSizeButes"/>
+    <substitutionBindings xmi:id="_4J_e0JU-EfCHmKaEV68sXA" template="maxPostSize" propName="/CommonCore/HTTP/MaxPostSizeBytes"/>
+    <substitutionBindings xmi:id="_6uNIAJU-EfCHmKaEV68sXA" template="maxSavePostSize" propName="/CommonCore/HTTP/MaxSavePostSizeBytes"/>
+  </jndi:configuration>
+</jndi:namedResource>

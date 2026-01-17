@@ -1,0 +1,2888 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpws:process exitOnStandardFault="no"
+    name="AMZS3TechPlugin.Mediation.Inbound.GetSingleMessageType"
+    suppressJoinFailure="yes"
+    targetNamespace="http://xmlns.example.com/20241121161147"
+    xmlns:bpws="http://docs.oasis-open.org/wsbpel/2.0/process/executable"
+    xmlns:info="http://www.tibco.com/bw/process/info"
+    xmlns:ns="http://www.tibco.com/pe/EngineTypes"
+    xmlns:ns0="urn:ceva:eai:bwce:amzs3:plugin:GetSingleMessageType"
+    xmlns:ns1="urn:ceva:eai:bwce:cfw:doc:submitlog"
+    xmlns:ns10="urn:ceva:eai:bwce:cfw:doc:removedocfromstore"
+    xmlns:ns11="urn:ceva:eai:bwce:amzs3:plugin:GetSingleMessage"
+    xmlns:ns12="http://schemas.tibco.com/bw/plugins/basic/6.0/Exceptions"
+    xmlns:ns2="http://www.tibco.com/namespaces/tnt/plugins/awss3+2272dbd4-dfd7-45bc-85b6-626370d56ed3+Input"
+    xmlns:ns3="http://www.tibco.com/namespaces/tnt/plugins/awss3+2272dbd4-dfd7-45bc-85b6-626370d56ed3+Output"
+    xmlns:ns4="http://tns.tibco.com/bw/palette/internal/activityerror+bw.amazons3.GetObject"
+    xmlns:ns5="www.tibco.com/plugin/java/JavaInvokeActivityInput+99366cc6-276e-4705-8f12-57d575aacd35+JavaInvokeActivityInput"
+    xmlns:ns6="www.tibco.com/plugin/java/JavaInvokeActivityOutput+99366cc6-276e-4705-8f12-57d575aacd35+JavaInvokeActivityOutput"
+    xmlns:ns7="http://tns.tibco.com/bw/palette/internal/activityerror+99366cc6-276e-4705-8f12-57d575aacd35"
+    xmlns:ns8="http://www.tibco.com/pe/WriteToLogActivitySchema"
+    xmlns:ns9="urn:ceva:eai:bwce:amzs3:plugin:EvaluateExpressions"
+    xmlns:sca="http://docs.oasis-open.org/ns/opencsa/sca/200912"
+    xmlns:sca-bpel="http://docs.oasis-open.org/ns/opencsa/sca-bpel/200801"
+    xmlns:tibex="http://www.tibco.com/bpel/2007/extensions"
+    xmlns:tibprop="http://ns.tibco.com/bw/property" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <tibex:VariableDescriptor type="MemorySaving">
+        <task name="StartLog">
+            <endingVariables>
+                <variable>StartLog-input</variable>
+                <variable>StartLog</variable>
+            </endingVariables>
+        </task>
+        <task name="GetObjects">
+            <endingVariables>
+                <variable>GetObjects-input</variable>
+            </endingVariables>
+        </task>
+        <task name="LogCount">
+            <endingVariables>
+                <variable>LogCount-input</variable>
+                <variable>LogCount</variable>
+            </endingVariables>
+        </task>
+        <task name="GetState">
+            <endingVariables>
+                <variable>GetState-input</variable>
+            </endingVariables>
+        </task>
+        <task name="EvaluateExpressions">
+            <endingVariables>
+                <variable>EvaluateExpressions-input</variable>
+            </endingVariables>
+        </task>
+        <task name="GetSingleMessage">
+            <endingVariables>
+                <variable>GetSingleMessage-input</variable>
+                <variable>EvaluateExpressions</variable>
+            </endingVariables>
+        </task>
+        <task name="StopIssued">
+            <endingVariables>
+                <variable>StopIssued-input</variable>
+                <variable>GetState</variable>
+            </endingVariables>
+        </task>
+        <task name="EndLog">
+            <endingVariables>
+                <variable>EndLog-input</variable>
+                <variable>EndLog</variable>
+                <variable>Start</variable>
+                <variable>GetObjects</variable>
+            </endingVariables>
+        </task>
+        <task name="ErrorLog">
+            <endingVariables>
+                <variable>ErrorLog-input</variable>
+                <variable>ErrorLog</variable>
+            </endingVariables>
+        </task>
+        <task name="ClearJob">
+            <endingVariables>
+                <variable>ClearJob-input</variable>
+            </endingVariables>
+        </task>
+    </tibex:VariableDescriptor>
+    <tibex:Types>
+        <xs:schema attributeFormDefault="unqualified"
+            elementFormDefault="qualified"
+            targetNamespace="http://www.tibco.com/pe/EngineTypes"
+            xmlns:tns="http://www.tibco.com/pe/EngineTypes" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+            <xs:complexType block="extension restriction"
+                final="extension restriction" name="ErrorReport">
+                <xs:sequence>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="StackTrace" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="Msg" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="FullClass" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="Class" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="ProcessStack" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0" name="MsgCode" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0" name="Data" type="tns:anydata"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType block="extension restriction"
+                final="extension restriction" name="OptionalErrorReport">
+                <xs:sequence>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0"
+                        name="StackTrace" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0" name="Msg" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0"
+                        name="FullClass" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0" name="Class" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0"
+                        name="ProcessStack" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0" name="MsgCode" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0" name="Data" type="tns:anydata"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType block="extension restriction"
+                final="extension restriction" name="FaultDetail">
+                <xs:sequence>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="ActivityName" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0" name="Data" type="tns:anydata"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="Msg" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="MsgCode" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="ProcessStack" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="StackTrace" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="FullClass" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="Class" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType block="extension restriction"
+                final="extension restriction" name="ProcessContext">
+                <xs:sequence>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="JobId" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="ApplicationName" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="EngineName" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="ProcessInstanceId" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0"
+                        name="CustomJobId" type="xs:string"/>
+                    <!--xs:element name="RestartedFromCheckpoint" form="unqualified" block="extension restriction substitution" type="xs:boolean"/-->
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" maxOccurs="unbounded"
+                        minOccurs="0" name="TrackingInfo" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType block="extension restriction"
+                final="extension restriction" name="anydata">
+                <xs:sequence>
+                    <xs:any namespace="##any" processContents="lax"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:element block="extension restriction substitution"
+                final="extension restriction" name="OptionalErrorReport" type="tns:OptionalErrorReport"/>
+            <xs:element block="extension restriction substitution"
+                final="extension restriction" name="ErrorReport" type="tns:ErrorReport"/>
+            <xs:element block="extension restriction substitution"
+                final="extension restriction" name="FaultDetail" type="tns:FaultDetail"/>
+            <xs:element block="extension restriction substitution"
+                final="extension restriction" name="ProcessContext" type="tns:ProcessContext"/>
+            <xs:element block="extension restriction substitution"
+                final="extension restriction" name="CorrelationValue" type="xs:string"/>
+        </xs:schema>
+        <schema attributeFormDefault="unqualified"
+            elementFormDefault="unqualified"
+            targetNamespace="http://schemas.tibco.com/bw/pe/plugin/5.0/exceptions"
+            version="" xmlns="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://schemas.tibco.com/bw/pe/plugin/5.0/exceptions">
+            <complexType name="ActivityExceptionType">
+                <sequence>
+                    <element name="msg" type="string"/>
+                    <element minOccurs="0" name="msgCode" type="string"/>
+                </sequence>
+            </complexType>
+            <element name="ActivityException" type="tns:ActivityExceptionType"/>
+            <complexType name="ActivityTimedOutExceptionType">
+                <complexContent>
+                    <extension base="tns:ActivityExceptionType"/>
+                </complexContent>
+            </complexType>
+            <element name="ActivityTimedOutException" type="tns:ActivityTimedOutExceptionType"/>
+            <complexType name="DuplicateKeyExceptionType">
+                <complexContent>
+                    <extension base="tns:ActivityExceptionType">
+                        <sequence>
+                            <element name="duplicateKey" type="string"/>
+                            <element minOccurs="0" name="previousJobID" type="string"/>
+                        </sequence>
+                    </extension>
+                </complexContent>
+            </complexType>
+            <element name="DuplicateKeyException" type="tns:DuplicateKeyExceptionType"/>
+        </schema>
+        <xsd:schema elementFormDefault="qualified"
+            targetNamespace="http://www.tibco.com/namespaces/tnt/plugins/awss3+2272dbd4-dfd7-45bc-85b6-626370d56ed3+Input"
+            xmlns:Q1="http://www.tibco.com/namespaces/tnt/plugins/awss3+2272dbd4-dfd7-45bc-85b6-626370d56ed3+Input" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <xsd:element name="GetSingleObjectInputFileClass" type="Q1:GetSingleObjectInputFileClassType"/>
+            <xsd:element name="GetMultipleObjectInputFileClass" type="Q1:GetSingleObjectInputFileClassType"/>
+            <xsd:element name="GetSingleObjectInputTextContentClass" type="Q1:GetSingleObjectInputContentType"/>
+            <xsd:element name="GetSingleObjectInputBinaryContentClass" type="Q1:GetSingleObjectInputContentType"/>
+            <xsd:element name="GetMultipleObjectInputTextContentClass" type="Q1:GetSingleObjectInputContentType"/>
+            <xsd:element name="GetMultipleObjectInputBinaryContentClass" type="Q1:GetSingleObjectInputContentType"/>
+            <xsd:element name="GetSingleObjectOutputFileClass" type="Q1:GetSingleObjectOutputFileClassType"/>
+            <xsd:element name="GetSingleObjectOutputTextContentClass" type="Q1:GetSingleObjectOutputTextContentClassType"/>
+            <xsd:element name="GetSingleObjectOutputBinaryContentClass" type="Q1:GetSingleObjectOutputBinaryContentClassType"/>
+            <xsd:element name="GetMultipleObjectOutputFileClass" type="Q1:GetMultipleObjectOutputFileClassType"/>
+            <xsd:element name="GetMultipleObjectOutputTextContentClass" type="Q1:GetMultipleObjectOutputTextContentClassType"/>
+            <xsd:element
+                name="GetMultipleObjectOutputBinaryContentClass" type="Q1:GetMultipleObjectOutputBinaryContentClassType"/>
+            <xsd:element name="GetAllObjectsInput" type="Q1:GetAllObjectsInput"/>
+            <xsd:element name="GetAllObjectsOutput" type="Q1:GetAllObjectsOutput"/>
+            <xsd:element name="GetAllObjectsVersionSummaryOutput" type="Q1:GetAllObjectsVersionSummaryOutput"/>
+            <xsd:element name="GetAllObjectsVersionSummaryInput" type="Q1:GetAllObjectsVersionSummaryInput"/>
+            <xsd:element name="GetS3BucketsOutput" type="Q1:GetS3BucketsOutputType"/>
+            <xsd:element name="GetS3BucketsInput" type="Q1:GetS3BucketsInputType"/>
+            <xsd:element name="GetS3ObjectMetadataInput" type="Q1:GetS3ObjectMetadataInputType"/>
+            <xsd:element name="GetS3ObjectMetadataOutput" type="Q1:GetS3ObjectMetadataOutputType"/>
+            <xsd:element name="GetS3ObjectMetadataVersionSummaryOutput" type="Q1:GetS3ObjectMetadataVersionSummaryOutput"/>
+            <xsd:element name="metadata" type="Q1:metadataType"/>
+            <xsd:complexType name="GetSingleObjectInputContentType">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="bucketName" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="1" name="key" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="versionId" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="range" type="Q1:RangeType"/>
+                    <!-- <xsd:element  name="amazonS3Connection" type="Q1:nativeJavaObjectKey" minOccurs="0" maxOccurs="1"></xsd:element> -->
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="amazonS3Connection" type="xsd:anySimpleType"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="customerEncryptionAlgorithm" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="customerEncryptionKey" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="customerKeyMD5" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="timeout" type="xsd:long"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="GetS3ObjectMetadataInputType">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="bucketName" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="1" name="key" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="versionId" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="amazonS3Connection" type="xsd:anySimpleType"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="customerEncryptionAlgorithm" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="customerEncryptionKey" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="customerKeyMD5" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="GetSingleObjectInputFileClassType">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="bucketName" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="1" name="key" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="1"
+                        name="destinationFilePath" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="range" type="Q1:RangeType"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="amazonS3Connection" type="xsd:anySimpleType"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="customerEncryptionAlgorithm" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="customerEncryptionKey" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="customerKeyMD5" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="transferManagerConfig" type="Q1:TransferManagerConfigType"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="timeout" type="xsd:long"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="RangeType">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="start" type="xsd:long"/>
+                    <xsd:element maxOccurs="1" minOccurs="0" name="end" type="xsd:long"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="GetS3ObjectMetadataOutputType">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="bucketName" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0" name="key" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="metadata" type="Q1:metadataType"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="GetS3ObjectMetadataVersionSummaryOutput">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="bucketName" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0" name="key" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="metadata" type="Q1:metadatanewType"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="GetMultipleObjectOutputTextContentClassType">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="bucketName" type="xsd:string"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0"
+                        name="objectDetails" type="Q1:objectDetailsType"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="GetSingleObjectOutputTextContentClassType">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="bucketName" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0" name="key" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="textContent" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="metadata" type="Q1:metadataType"/>
+                    <!-- <xsd:element name="redirectLocation" type="xsd:string" minOccurs="0" maxOccurs="1"></xsd:element> -->
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="GetMultipleObjectOutputBinaryContentClassType">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="bucketName" type="xsd:string"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0"
+                        name="objectDetails" type="Q1:objectDetailsType"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="GetSingleObjectOutputBinaryContentClassType">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="bucketName" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0" name="key" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="binaryContent" type="xsd:base64Binary"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="metadata" type="Q1:metadataType"/>
+                    <!-- <xsd:element name="redirectLocation" type="xsd:string" minOccurs="0" maxOccurs="1"></xsd:element> -->
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="GetMultipleObjectOutputFileClassType">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="bucketName" type="xsd:string"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0"
+                        name="objectDetails" type="Q1:objectDetailsType"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="objectDetailsType">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0" name="key" type="xsd:string"/>
+                    <!-- xsd:element name="destinationFilePath" type="xsd:string" minOccurs="0" maxOccurs="1"></xsd:element>
+            	<xsd:element name="binaryContent" type="xsd:base64Binary" minOccurs="0" maxOccurs="1"></xsd:element-->
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="metadata" type="Q1:metadataType"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="GetSingleObjectOutputFileClassType">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="bucketName" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0" name="key" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="destinationFilePath" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="metadata" type="Q1:metadataType"/>
+                    <!-- <xsd:element name="redirectLocation" type="xsd:string" minOccurs="0" maxOccurs="1"></xsd:element> -->
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="metadataType">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="versionId" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="cacheControl" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="contentDisposition" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="contentEncoding" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="contentLength" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="contentMD5" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="contentType" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0" name="eTag" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="expirationTime" type="xsd:dateTime"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="expirationTimeRuleId" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="httpExpiresDate" type="xsd:dateTime"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="instanceLength" type="xsd:int"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="lastModified" type="xsd:dateTime"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="ongoingRestore" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="restoreExpirationTime" type="xsd:dateTime"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="serverSideEncryption" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="sseAlgorithm" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="sseAwsKmsKeyId" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="sseCustomerAlgorithm" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="sseCustomerKeyMd5" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="storageClass" type="xsd:string"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="userMetadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element maxOccurs="1" minOccurs="0"
+                                    name="key" type="xsd:string"/>
+                                <xsd:element maxOccurs="1" minOccurs="0"
+                                    name="value" type="xsd:string"/>
+                            </xsd:sequence>
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="metadatanewType">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="versionId" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="cacheControl" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="contentDisposition" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="contentEncoding" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="contentLength" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="contentMD5" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="contentType" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0" name="eTag" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="expirationTime" type="xsd:dateTime"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="expirationTimeRuleId" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="httpExpiresDate" type="xsd:dateTime"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="instanceLength" type="xsd:int"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="lastModified" type="xsd:dateTime"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="ongoingRestore" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="restoreExpirationTime" type="xsd:dateTime"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="serverSideEncryption" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="sseAlgorithm" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="sseAwsKmsKeyId" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="sseCustomerAlgorithm" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="sseCustomerKeyMd5" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="storageClass" type="xsd:string"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="userMetadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element maxOccurs="1" minOccurs="0"
+                                    name="key" type="xsd:string"/>
+                                <xsd:element maxOccurs="1" minOccurs="0"
+                                    name="value" type="xsd:string"/>
+                            </xsd:sequence>
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="versionList" type="Q1:VersionList"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="GetAllObjectsInput">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="bucketName" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="prefix" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="objectNamePattern" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="amazonS3Connection" type="xsd:anySimpleType"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="GetAllObjectsVersionSummaryInput">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="bucketName" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="prefix" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="maxResults" type="xsd:integer"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="amazonS3Connection" type="xsd:anySimpleType"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="GetAllObjectsOutput">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="bucketName" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="prefix" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="objectSearchPattern" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="objectList" type="Q1:ObjectList"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="GetAllObjectsVersionSummaryOutput">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="bucketName" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="prefix" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="objectSearchPattern" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="objectList" type="Q1:ObjectListVersionSummary"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="ObjectList">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0"
+                        name="objectSummary" type="Q1:ObjectSummary"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="ObjectListVersionSummary">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0"
+                        name="objectSummary" type="Q1:ObjectSummaryVersion"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="ObjectSummary">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="bucketName" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0" name="eTag" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0" name="key" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="lastModified" type="xsd:dateTime"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="owner" type="Q1:Owner"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="storageClass" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0" name="size" type="xsd:long"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="ObjectSummaryVersion">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="bucketName" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0" name="eTag" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0" name="key" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="lastModified" type="xsd:dateTime"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="owner" type="Q1:Owner"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="storageClass" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0" name="size" type="xsd:long"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="versionList" type="Q1:VersionList"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="Owner">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="1" name="id" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="displayName" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="GetS3BucketsOutputType">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0"
+                        name="bucketName" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="GetS3BucketsInputType">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="prefix" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="amazonS3Connection" type="xsd:anySimpleType"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="MetadataAttributeType">
+                <xsd:sequence>
+                    <xsd:element name="key" type="xsd:string"/>
+                    <xsd:element name="value" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="TransferManagerConfigType">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="useTransferManager" type="xsd:boolean"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="disableParallelDownloads" type="xsd:boolean"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="downloadThreadCount" type="xsd:int"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="VersionList">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0"
+                        name="versionSummary" type="Q1:VersionSummary"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="VersionSummary">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="bucketName" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0" name="eTag" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0" name="key" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="lastModified" type="xsd:dateTime"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="owner" type="Q1:Owner"/>
+                    <xsd:element maxOccurs="1" minOccurs="0" name="size" type="xsd:long"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="storageClass" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="versionId" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="deleteMarker" type="xsd:boolean"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="latest" type="xsd:boolean"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:schema>
+        <xsd:schema elementFormDefault="qualified"
+            targetNamespace="http://www.tibco.com/namespaces/tnt/plugins/awss3+2272dbd4-dfd7-45bc-85b6-626370d56ed3+Output"
+            xmlns:Q1="http://www.tibco.com/namespaces/tnt/plugins/awss3+2272dbd4-dfd7-45bc-85b6-626370d56ed3+Output" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <xsd:element name="GetSingleObjectInputFileClass" type="Q1:GetSingleObjectInputFileClassType"/>
+            <xsd:element name="GetMultipleObjectInputFileClass" type="Q1:GetSingleObjectInputFileClassType"/>
+            <xsd:element name="GetSingleObjectInputTextContentClass" type="Q1:GetSingleObjectInputContentType"/>
+            <xsd:element name="GetSingleObjectInputBinaryContentClass" type="Q1:GetSingleObjectInputContentType"/>
+            <xsd:element name="GetMultipleObjectInputTextContentClass" type="Q1:GetSingleObjectInputContentType"/>
+            <xsd:element name="GetMultipleObjectInputBinaryContentClass" type="Q1:GetSingleObjectInputContentType"/>
+            <xsd:element name="GetSingleObjectOutputFileClass" type="Q1:GetSingleObjectOutputFileClassType"/>
+            <xsd:element name="GetSingleObjectOutputTextContentClass" type="Q1:GetSingleObjectOutputTextContentClassType"/>
+            <xsd:element name="GetSingleObjectOutputBinaryContentClass" type="Q1:GetSingleObjectOutputBinaryContentClassType"/>
+            <xsd:element name="GetMultipleObjectOutputFileClass" type="Q1:GetMultipleObjectOutputFileClassType"/>
+            <xsd:element name="GetMultipleObjectOutputTextContentClass" type="Q1:GetMultipleObjectOutputTextContentClassType"/>
+            <xsd:element
+                name="GetMultipleObjectOutputBinaryContentClass" type="Q1:GetMultipleObjectOutputBinaryContentClassType"/>
+            <xsd:element name="GetAllObjectsInput" type="Q1:GetAllObjectsInput"/>
+            <xsd:element name="GetAllObjectsOutput" type="Q1:GetAllObjectsOutput"/>
+            <xsd:element name="GetAllObjectsVersionSummaryOutput" type="Q1:GetAllObjectsVersionSummaryOutput"/>
+            <xsd:element name="GetAllObjectsVersionSummaryInput" type="Q1:GetAllObjectsVersionSummaryInput"/>
+            <xsd:element name="GetS3BucketsOutput" type="Q1:GetS3BucketsOutputType"/>
+            <xsd:element name="GetS3BucketsInput" type="Q1:GetS3BucketsInputType"/>
+            <xsd:element name="GetS3ObjectMetadataInput" type="Q1:GetS3ObjectMetadataInputType"/>
+            <xsd:element name="GetS3ObjectMetadataOutput" type="Q1:GetS3ObjectMetadataOutputType"/>
+            <xsd:element name="GetS3ObjectMetadataVersionSummaryOutput" type="Q1:GetS3ObjectMetadataVersionSummaryOutput"/>
+            <xsd:element name="metadata" type="Q1:metadataType"/>
+            <xsd:complexType name="GetSingleObjectInputContentType">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="bucketName" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="1" name="key" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="versionId" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="range" type="Q1:RangeType"/>
+                    <!-- <xsd:element  name="amazonS3Connection" type="Q1:nativeJavaObjectKey" minOccurs="0" maxOccurs="1"></xsd:element> -->
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="amazonS3Connection" type="xsd:anySimpleType"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="customerEncryptionAlgorithm" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="customerEncryptionKey" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="customerKeyMD5" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="timeout" type="xsd:long"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="GetS3ObjectMetadataInputType">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="bucketName" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="1" name="key" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="versionId" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="amazonS3Connection" type="xsd:anySimpleType"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="customerEncryptionAlgorithm" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="customerEncryptionKey" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="customerKeyMD5" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="GetSingleObjectInputFileClassType">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="bucketName" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="1" name="key" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="versionId" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="1"
+                        name="destinationFilePath" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="range" type="Q1:RangeType"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="amazonS3Connection" type="xsd:anySimpleType"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="customerEncryptionAlgorithm" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="customerEncryptionKey" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="customerKeyMD5" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="transferManagerConfig" type="Q1:TransferManagerConfigType"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="timeout" type="xsd:long"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="RangeType">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="start" type="xsd:long"/>
+                    <xsd:element maxOccurs="1" minOccurs="0" name="end" type="xsd:long"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="GetS3ObjectMetadataOutputType">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="bucketName" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0" name="key" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="metadata" type="Q1:metadataType"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="GetS3ObjectMetadataVersionSummaryOutput">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="bucketName" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0" name="key" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="metadata" type="Q1:metadatanewType"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="GetMultipleObjectOutputTextContentClassType">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="bucketName" type="xsd:string"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0"
+                        name="objectDetails" type="Q1:objectDetailsType"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="GetSingleObjectOutputTextContentClassType">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="bucketName" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0" name="key" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="textContent" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="metadata" type="Q1:metadataType"/>
+                    <!-- <xsd:element name="redirectLocation" type="xsd:string" minOccurs="0" maxOccurs="1"></xsd:element> -->
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="GetMultipleObjectOutputBinaryContentClassType">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="bucketName" type="xsd:string"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0"
+                        name="objectDetails" type="Q1:objectDetailsType"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="GetSingleObjectOutputBinaryContentClassType">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="bucketName" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0" name="key" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="binaryContent" type="xsd:base64Binary"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="metadata" type="Q1:metadataType"/>
+                    <!-- <xsd:element name="redirectLocation" type="xsd:string" minOccurs="0" maxOccurs="1"></xsd:element> -->
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="GetMultipleObjectOutputFileClassType">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="bucketName" type="xsd:string"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0"
+                        name="objectDetails" type="Q1:objectDetailsType"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="objectDetailsType">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0" name="key" type="xsd:string"/>
+                    <!-- xsd:element name="destinationFilePath" type="xsd:string" minOccurs="0" maxOccurs="1"></xsd:element>
+            	<xsd:element name="binaryContent" type="xsd:base64Binary" minOccurs="0" maxOccurs="1"></xsd:element-->
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="metadata" type="Q1:metadataType"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="GetSingleObjectOutputFileClassType">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="bucketName" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0" name="key" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="destinationFilePath" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="metadata" type="Q1:metadataType"/>
+                    <!-- <xsd:element name="redirectLocation" type="xsd:string" minOccurs="0" maxOccurs="1"></xsd:element> -->
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="metadataType">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="versionId" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="cacheControl" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="contentDisposition" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="contentEncoding" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="contentLength" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="contentMD5" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="contentType" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0" name="eTag" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="expirationTime" type="xsd:dateTime"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="expirationTimeRuleId" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="httpExpiresDate" type="xsd:dateTime"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="instanceLength" type="xsd:int"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="lastModified" type="xsd:dateTime"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="ongoingRestore" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="restoreExpirationTime" type="xsd:dateTime"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="serverSideEncryption" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="sseAlgorithm" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="sseAwsKmsKeyId" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="sseCustomerAlgorithm" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="sseCustomerKeyMd5" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="storageClass" type="xsd:string"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="userMetadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element maxOccurs="1" minOccurs="0"
+                                    name="key" type="xsd:string"/>
+                                <xsd:element maxOccurs="1" minOccurs="0"
+                                    name="value" type="xsd:string"/>
+                            </xsd:sequence>
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="metadatanewType">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="versionId" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="cacheControl" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="contentDisposition" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="contentEncoding" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="contentLength" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="contentMD5" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="contentType" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0" name="eTag" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="expirationTime" type="xsd:dateTime"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="expirationTimeRuleId" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="httpExpiresDate" type="xsd:dateTime"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="instanceLength" type="xsd:int"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="lastModified" type="xsd:dateTime"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="ongoingRestore" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="restoreExpirationTime" type="xsd:dateTime"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="serverSideEncryption" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="sseAlgorithm" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="sseAwsKmsKeyId" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="sseCustomerAlgorithm" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="sseCustomerKeyMd5" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="storageClass" type="xsd:string"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="userMetadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element maxOccurs="1" minOccurs="0"
+                                    name="key" type="xsd:string"/>
+                                <xsd:element maxOccurs="1" minOccurs="0"
+                                    name="value" type="xsd:string"/>
+                            </xsd:sequence>
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="versionList" type="Q1:VersionList"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="GetAllObjectsInput">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="bucketName" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="prefix" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="objectNamePattern" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="amazonS3Connection" type="xsd:anySimpleType"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="GetAllObjectsVersionSummaryInput">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="bucketName" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="prefix" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="maxResults" type="xsd:integer"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="amazonS3Connection" type="xsd:anySimpleType"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="GetAllObjectsOutput">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="bucketName" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="prefix" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="objectSearchPattern" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="objectList" type="Q1:ObjectList"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="GetAllObjectsVersionSummaryOutput">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="bucketName" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="prefix" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="objectSearchPattern" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="objectList" type="Q1:ObjectListVersionSummary"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="ObjectList">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0"
+                        name="objectSummary" type="Q1:ObjectSummary"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="ObjectListVersionSummary">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0"
+                        name="objectSummary" type="Q1:ObjectSummaryVersion"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="ObjectSummary">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="bucketName" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0" name="eTag" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0" name="key" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="lastModified" type="xsd:dateTime"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="owner" type="Q1:Owner"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="storageClass" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0" name="size" type="xsd:long"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="ObjectSummaryVersion">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="bucketName" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0" name="eTag" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0" name="key" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="lastModified" type="xsd:dateTime"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="owner" type="Q1:Owner"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="storageClass" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0" name="size" type="xsd:long"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="versionList" type="Q1:VersionList"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="Owner">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="1" name="id" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="displayName" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="GetS3BucketsOutputType">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0"
+                        name="bucketName" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="GetS3BucketsInputType">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="prefix" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="amazonS3Connection" type="xsd:anySimpleType"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="MetadataAttributeType">
+                <xsd:sequence>
+                    <xsd:element name="key" type="xsd:string"/>
+                    <xsd:element name="value" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="TransferManagerConfigType">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="useTransferManager" type="xsd:boolean"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="disableParallelDownloads" type="xsd:boolean"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="downloadThreadCount" type="xsd:int"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="VersionList">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0"
+                        name="versionSummary" type="Q1:VersionSummary"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="VersionSummary">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="bucketName" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0" name="eTag" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0" name="key" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="lastModified" type="xsd:dateTime"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="owner" type="Q1:Owner"/>
+                    <xsd:element maxOccurs="1" minOccurs="0" name="size" type="xsd:long"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="storageClass" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="versionId" type="xsd:string"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="deleteMarker" type="xsd:boolean"/>
+                    <xsd:element maxOccurs="1" minOccurs="0"
+                        name="latest" type="xsd:boolean"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:element name="Iterate_Current_Element_objectSummary" type="Q1:ObjectSummary"/>
+        </xsd:schema>
+        <schema elementFormDefault="unqualified"
+            targetNamespace="http://schemas.tibco.com/bw/plugins/amazons3/6.0/Amazons3PluginExceptions"
+            xmlns="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://schemas.tibco.com/bw/plugins/amazons3/6.0/Amazons3PluginExceptions">
+            <element name="AmazonS3PluginException" type="tns:PluginExceptionType"/>
+            <element name="AmazonS3ClientException" type="tns:AmazonClientExceptionType"/>
+            <element name="AmazonS3ServiceException" type="tns:AmazonServiceExceptionType"/>
+            <complexType name="PluginExceptionType">
+                <sequence>
+                    <element name="msg" type="string"/>
+                    <element minOccurs="0" name="msgCode" type="string"/>
+                </sequence>
+            </complexType>
+            <complexType name="AmazonClientExceptionType">
+                <sequence>
+                    <element name="msg" type="string"/>
+                    <element minOccurs="0" name="msgCode" type="string"/>
+                </sequence>
+            </complexType>
+            <complexType name="AmazonServiceExceptionType">
+                <sequence>
+                    <element name="msg" type="string"/>
+                    <element minOccurs="0" name="msgCode" type="string"/>
+                </sequence>
+            </complexType>
+        </schema>
+        <schema elementFormDefault="unqualified"
+            targetNamespace="http://tns.tibco.com/bw/palette/internal/activityerror+bw.amazons3.GetObject"
+            xmlns="http://www.w3.org/2001/XMLSchema"
+            xmlns:Q1="http://schemas.tibco.com/bw/plugins/amazons3/6.0/Amazons3PluginExceptions" xmlns:tns="http://tns.tibco.com/bw/palette/internal/activityerror+bw.amazons3.GetObject">
+            <import namespace="http://schemas.tibco.com/bw/plugins/amazons3/6.0/Amazons3PluginExceptions"/>
+            <element name="ActivityErrorData" type="tns:ActivityErrorDataType"/>
+            <complexType name="ActivityErrorDataType">
+                <choice>
+                    <element maxOccurs="1" minOccurs="0" ref="Q1:AmazonS3PluginException"/>
+                    <element maxOccurs="1" minOccurs="0" ref="Q1:AmazonS3ClientException"/>
+                    <element maxOccurs="1" minOccurs="0" ref="Q1:AmazonS3ServiceException"/>
+                </choice>
+            </complexType>
+        </schema>
+        <schema elementFormDefault="qualified"
+            targetNamespace="http://www.tibco.com/tnt/utilitySchema"
+            xmlns="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://www.tibco.com/tnt/utilitySchema">
+            <simpleType name="nativeJavaObjectKey">
+                <restriction base="string"/>
+            </simpleType>
+        </schema>
+        <schema attributeFormDefault="unqualified"
+            elementFormDefault="qualified"
+            targetNamespace="www.tibco.com/plugin/java/JavaInvokeActivityInput+99366cc6-276e-4705-8f12-57d575aacd35+JavaInvokeActivityInput"
+            xmlns="http://www.w3.org/2001/XMLSchema"
+            xmlns:Q1="http://www.tibco.com/tnt/utilitySchema" xmlns:tns="www.tibco.com/plugin/java/JavaInvokeActivityInput+99366cc6-276e-4705-8f12-57d575aacd35+JavaInvokeActivityInput">
+            <import namespace="http://www.tibco.com/tnt/utilitySchema"/>
+            <complexType name="MutTypeMethodParameters">
+                <sequence>
+                    <element form="unqualified" maxOccurs="1"
+                        minOccurs="1" name="jobInfo" type="Q1:nativeJavaObjectKey"/>
+                </sequence>
+            </complexType>
+            <element name="JavaInvokeActivityInput" type="tns:MutTypeMethodInputRoot"/>
+            <complexType name="MutTypeMethodInputRoot">
+                <sequence>
+                    <element form="unqualified" maxOccurs="1"
+                        minOccurs="1" name="MethodParameters" type="tns:MutTypeMethodParameters"/>
+                </sequence>
+            </complexType>
+        </schema>
+        <schema attributeFormDefault="unqualified"
+            elementFormDefault="qualified"
+            targetNamespace="www.tibco.com/plugin/java/JavaInvokeActivityOutput+99366cc6-276e-4705-8f12-57d575aacd35+JavaInvokeActivityOutput"
+            xmlns="http://www.w3.org/2001/XMLSchema" xmlns:tns="www.tibco.com/plugin/java/JavaInvokeActivityOutput+99366cc6-276e-4705-8f12-57d575aacd35+JavaInvokeActivityOutput">
+            <element name="JavaInvokeActivityOutput" type="tns:MutTypeMethodOutputRoot"/>
+            <complexType name="MutTypeMethodOutputRoot">
+                <sequence>
+                    <element form="unqualified" maxOccurs="1"
+                        minOccurs="0" name="MethodReturnValue" type="boolean"/>
+                </sequence>
+            </complexType>
+        </schema>
+        <schema elementFormDefault="unqualified"
+            targetNamespace="http://www.example.org/JavaExceptions"
+            xmlns="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://www.example.org/JavaExceptions">
+            <element name="JavaException" type="tns:JavaExceptionType"/>
+            <complexType name="JavaExceptionType">
+                <sequence>
+                    <element name="msg" type="string"/>
+                    <element minOccurs="0" name="msgCode" type="string"/>
+                </sequence>
+            </complexType>
+            <complexType name="InvocationExceptionType">
+                <complexContent>
+                    <extension base="tns:JavaExceptionType">
+                        <sequence>
+                            <element name="methodName" type="string"/>
+                            <element name="exceptionClassName" type="string"/>
+                            <element name="exceptionMessage" type="string"/>
+                        </sequence>
+                    </extension>
+                </complexContent>
+            </complexType>
+            <element name="InvocationException" type="tns:InvocationExceptionType"/>
+            <complexType name="ConversionExceptionType">
+                <complexContent>
+                    <extension base="tns:JavaExceptionType">
+                        <sequence>
+                            <element name="conversionError" type="string"/>
+                        </sequence>
+                    </extension>
+                </complexContent>
+            </complexType>
+            <element name="ConversionException" type="tns:ConversionExceptionType"/>
+            <element name="JavaToXMLConversionException" type="tns:ConversionExceptionType"/>
+            <element name="XMLToJavaConversionException" type="tns:ConversionExceptionType"/>
+            <element name="JavaEventSourceException" type="tns:JavaExceptionType"/>
+            <element name="JavaEventSourceIllegalOperationException" type="tns:JavaExceptionType"/>
+        </schema>
+        <schema elementFormDefault="unqualified"
+            targetNamespace="http://tns.tibco.com/bw/palette/internal/activityerror+99366cc6-276e-4705-8f12-57d575aacd35"
+            xmlns="http://www.w3.org/2001/XMLSchema"
+            xmlns:Q1="http://www.example.org/JavaExceptions" xmlns:tns="http://tns.tibco.com/bw/palette/internal/activityerror+99366cc6-276e-4705-8f12-57d575aacd35">
+            <import namespace="http://www.example.org/JavaExceptions"/>
+            <element name="ActivityErrorData" type="tns:ActivityErrorDataType"/>
+            <complexType name="ActivityErrorDataType">
+                <choice>
+                    <element maxOccurs="1" minOccurs="0" ref="Q1:InvocationException"/>
+                </choice>
+            </complexType>
+        </schema>
+        <schema
+            targetNamespace="http://schemas.tibco.com/bw/plugins/basic/6.0/Exceptions"
+            xmlns="http://www.w3.org/2001/XMLSchema"
+            xmlns:tibex="http://www.tibco.com/bpel/2007/extensions" xmlns:tns="http://schemas.tibco.com/bw/plugins/basic/6.0/Exceptions">
+            <element name="DefaultFault">
+                <complexType>
+                    <sequence>
+                        <element maxOccurs="1" minOccurs="0"
+                            name="message" type="string"/>
+                        <element maxOccurs="1" minOccurs="0"
+                            name="msgCode" type="string"/>
+                    </sequence>
+                </complexType>
+            </element>
+        </schema>
+    </tibex:Types>
+    <tibex:ProcessInfo callable="true" createdBy="Admin"
+        createdOn="Thu Nov 21 16:11:47 IST 2024" description=""
+        extraErrorVars="true" modifiers="public"
+        productVersion="2.9.1 V52 2024-02-14" scalable="false"
+        singleton="true" stateless="true" type="IT"/>
+    <tibex:ProcessInterface context=""
+        input="{urn:ceva:eai:bwce:amzs3:plugin:GetSingleMessageType}Input" output=""/>
+    <tibex:ProcessTemplateConfigurations/>
+    <notation:Diagram measurementUnit="Pixel" type="BWProcess"
+        xmlns:bwnotation="http://tns.tibco.com/bw/runtime/BWNotation"
+        xmlns:notation="http://www.eclipse.org/gmf/runtime/1.0.2/notation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <children type="2001">
+            <children type="5001"/>
+            <children type="3002">
+                <styles xsi:type="notation:SortingStyle"/>
+                <styles xsi:type="notation:FilteringStyle"/>
+            </children>
+            <children type="3003">
+                <styles xsi:type="notation:SortingStyle"/>
+                <styles xsi:type="notation:FilteringStyle"/>
+            </children>
+            <children type="3004">
+                <children type="4018">
+                    <children type="3018">
+                        <children type="4020">
+                            <children type="3020">
+                                <children type="4005">
+                                    <children type="3007">
+                                    <children type="4002">
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.0"/>
+                                    <layoutConstraint x="-96"
+                                    xsi:type="notation:Bounds" y="160"/>
+                                    </children>
+                                    <children type="4002">
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.1"/>
+                                    <layoutConstraint x="1455"
+                                    xsi:type="notation:Bounds" y="238"/>
+                                    </children>
+                                    <children type="4002">
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.2"/>
+                                    <layoutConstraint x="53"
+                                    xsi:type="notation:Bounds" y="160"/>
+                                    </children>
+                                    <children type="4018">
+                                    <children type="3018">
+                                    <children type="4020">
+                                    <children type="3020">
+                                    <children type="4005">
+                                    <children type="3007">
+
+                                    <children type="4002">
+
+                                    <children type="4017">
+
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.3/@activity/@activities.2"/>
+
+                                    <layoutConstraint
+                                    x="-142"
+                                    xsi:type="notation:Bounds" y="79"/>
+                                    </children>
+
+                                    <children type="4002">
+
+                                    <children type="4017">
+
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.3/@activity/@activities.3"/>
+
+                                    <layoutConstraint
+                                    x="5"
+                                    xsi:type="notation:Bounds" y="66"/>
+                                    </children>
+
+                                    <children type="4018">
+
+                                    <children type="3018">
+
+                                    <children type="4020">
+
+                                    <children type="3020">
+
+                                    <children type="4005">
+
+                                    <children type="3007">
+
+                                    <children type="4002">
+
+                                    <children type="4017">
+
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.3/@activity/@activities.4/@activity/@activities.1/@activity/@activity/@activities.2"/>
+
+                                    <layoutConstraint
+                                    x="21"
+                                    xsi:type="notation:Bounds" y="63"/>
+                                    </children>
+
+                                    <children type="4002">
+
+                                    <children type="4017">
+
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.3/@activity/@activities.4/@activity/@activities.1/@activity/@activity/@activities.3"/>
+
+                                    <layoutConstraint
+                                    x="122"
+                                    xsi:type="notation:Bounds" y="31"/>
+                                    </children>
+
+                                    <children type="4002">
+
+                                    <children type="4017">
+
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.3/@activity/@activities.4/@activity/@activities.1/@activity/@activity/@activities.4"/>
+
+                                    <layoutConstraint
+                                    x="268"
+                                    xsi:type="notation:Bounds" y="24"/>
+                                    </children>
+
+                                    <children type="4002">
+
+                                    <children type="4017">
+
+                                    <styles
+                                    fontName="Ubuntu"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    fontName="Ubuntu"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    fontName="Ubuntu"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    fontName="Ubuntu"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <styles
+                                    fontName="Ubuntu"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.3/@activity/@activities.4/@activity/@activities.1/@activity/@activity/@activities.5"/>
+
+                                    <layoutConstraint
+                                    x="119"
+                                    xsi:type="notation:Bounds" y="154"/>
+                                    </children>
+
+                                    <styles xsi:type="notation:DrawerStyle"/>
+
+                                    <styles xsi:type="notation:SortingStyle"/>
+
+                                    <styles xsi:type="notation:FilteringStyle"/>
+                                    </children>
+
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+
+                                    <styles xsi:type="bwnotation:ResizingStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.3/@activity/@activities.4/@activity/@activities.1/@activity/@activity"/>
+
+                                    <layoutConstraint
+                                    height="249"
+                                    width="472" xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <styles xsi:type="notation:SortingStyle"/>
+
+                                    <styles xsi:type="notation:FilteringStyle"/>
+                                    </children>
+
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <styles xsi:type="bwnotation:BackgroundStyle"/>
+
+                                    <styles xsi:type="bwnotation:ResizingStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.3/@activity/@activities.4"/>
+
+                                    <layoutConstraint
+                                    height="249"
+                                    width="475"
+                                    x="15"
+                                    xsi:type="notation:Bounds" y="20"/>
+                                    </children>
+
+                                    <children type="4002">
+
+                                    <children type="4017">
+
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.3/@activity/@activities.4/@activity/@activities.1/@activity/@activity/@activities.0"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4002">
+
+                                    <children type="4017">
+
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.3/@activity/@activities.4/@activity/@activities.1/@activity/@activity/@activities.1"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <styles xsi:type="notation:SortingStyle"/>
+
+                                    <styles xsi:type="notation:FilteringStyle"/>
+                                    </children>
+
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <styles xsi:type="bwnotation:BackgroundStyle"/>
+
+                                    <styles xsi:type="bwnotation:ResizingStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.3/@activity/@activities.4"/>
+
+                                    <layoutConstraint
+                                    height="293"
+                                    width="515"
+                                    x="171"
+                                    xsi:type="notation:Bounds" y="1"/>
+                                    </children>
+                                    <styles xsi:type="notation:DrawerStyle"/>
+                                    <styles xsi:type="notation:SortingStyle"/>
+                                    <styles xsi:type="notation:FilteringStyle"/>
+                                    </children>
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <styles xsi:type="bwnotation:ResizingStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.3/@activity"/>
+
+                                    <layoutConstraint
+                                    height="304"
+                                    width="892" xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles xsi:type="notation:SortingStyle"/>
+                                    <styles xsi:type="notation:FilteringStyle"/>
+                                    </children>
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles xsi:type="bwnotation:BackgroundStyle"/>
+                                    <styles xsi:type="bwnotation:ResizingStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.3"/>
+                                    <layoutConstraint
+                                    height="304"
+                                    width="895"
+                                    x="15"
+                                    xsi:type="notation:Bounds" y="20"/>
+                                    </children>
+                                    <children type="4002">
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.3/@activity/@activities.0"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4002">
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.3/@activity/@activities.1"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles xsi:type="notation:SortingStyle"/>
+                                    <styles xsi:type="notation:FilteringStyle"/>
+                                    </children>
+                                    <styles fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles xsi:type="bwnotation:BackgroundStyle"/>
+                                    <styles xsi:type="bwnotation:ResizingStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.3"/>
+                                    <layoutConstraint
+                                    height="348" width="935"
+                                    x="256"
+                                    xsi:type="notation:Bounds" y="84"/>
+                                    </children>
+                                    <children type="4002">
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.4"/>
+                                    <layoutConstraint x="1187"
+                                    xsi:type="notation:Bounds" y="238"/>
+                                    </children>
+                                    <children type="4002">
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.5"/>
+                                    <layoutConstraint x="648"
+                                    xsi:type="notation:Bounds" y="479"/>
+                                    </children>
+                                    <children type="4002">
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.6"/>
+                                    <layoutConstraint x="1327"
+                                    xsi:type="notation:Bounds" y="229"/>
+                                    </children>
+                                    <styles xsi:type="notation:DrawerStyle"/>
+                                    <styles xsi:type="notation:SortingStyle"/>
+                                    <styles xsi:type="notation:FilteringStyle"/>
+                                    <element href="//0/@process/@activity/@activity"/>
+                                    </children>
+                                    <styles fontName="Segoe UI"
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <styles xsi:type="bwnotation:ResizingStyle"/>
+                                    <element href="//0/@process/@activity/@activity"/>
+                                    <layoutConstraint height="737"
+                                    width="1710" xsi:type="notation:Bounds"/>
+                                </children>
+                                <styles xsi:type="notation:SortingStyle"/>
+                                <styles xsi:type="notation:FilteringStyle"/>
+                            </children>
+                            <styles fontName="Segoe UI" lineColor="0" xsi:type="notation:ShapeStyle"/>
+                            <styles xsi:type="bwnotation:BackgroundStyle"/>
+                            <styles xsi:type="bwnotation:ResizingStyle"/>
+                            <element href="//0/@process/@activity"/>
+                            <layoutConstraint height="610" width="1522" xsi:type="notation:Bounds"/>
+                        </children>
+                        <styles xsi:type="notation:SortingStyle"/>
+                        <styles xsi:type="notation:FilteringStyle"/>
+                        <element href="//0/@process/@activity"/>
+                    </children>
+                    <styles fontName="Segoe UI" lineColor="0" xsi:type="notation:ShapeStyle"/>
+                    <styles xsi:type="bwnotation:BackgroundStyle"/>
+                    <styles xsi:type="bwnotation:ResizingStyle"/>
+                    <element href="//0/@process/@activity"/>
+                    <layoutConstraint height="634" width="1522" x="1"
+                        xsi:type="notation:Bounds" y="1"/>
+                </children>
+                <styles xsi:type="notation:SortingStyle"/>
+                <styles xsi:type="notation:FilteringStyle"/>
+                <element href="//0/@process"/>
+            </children>
+            <styles fontName="Segoe UI" lineColor="0" xsi:type="notation:ShapeStyle"/>
+            <element href="//0/@process"/>
+            <layoutConstraint height="682" width="2055" xsi:type="notation:Bounds"/>
+        </children>
+        <styles xsi:type="notation:DiagramStyle"/>
+        <element href="//0"/>
+        <edges
+            source="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0"
+            target="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles fontName="Segoe UI" xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@links/@children.0"/>
+            <bendpoints points="[25, 2, -111, -11]$[112, 11, -24, -2]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.3/@children.0/@children.1"
+            target="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles fontName="Segoe UI" xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@activities.3/@activity/@links/@children.0"/>
+            <bendpoints points="[0, 0, 0, 0]$[0, 0, 0, 0]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2"
+            target="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.3" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles fontName="Segoe UI" xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@links/@children.1"/>
+            <bendpoints points="[25, 2, -378, -35]$[116, 11, -287, -26]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0"
+            target="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.1" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles fontName="Segoe UI" xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@activities.3/@activity/@links/@children.1"/>
+            <bendpoints points="[25, -8, -92, 28]$[93, -28, -24, 8]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.1"
+            target="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles fontName="Segoe UI" xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@activities.3/@activity/@links/@children.2"/>
+            <bendpoints points="[25, 1, -281, -13]$[134, 6, -172, -8]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2/@children.0/@children.1"
+            target="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles fontName="Segoe UI" xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@activities.3/@activity/@activities.4/@activity/@activities.1/@activity/@activity/@links/@children.0"/>
+            <bendpoints points="[12, -5, -78, 26]$[66, -23, -24, 8]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0"
+            target="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2/@children.0/@children.0/@children.0/@children.0/@children.0/@children.1" type="4006">
+            <children type="6002">
+                <layoutConstraint x="22" xsi:type="notation:Location" y="-5"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles fontName="Segoe UI" xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@activities.3/@activity/@activities.4/@activity/@activities.1/@activity/@activity/@links/@children.1"/>
+            <bendpoints points="[25, -8, -76, 24]$[77, -24, -24, 8]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2/@children.0/@children.0/@children.0/@children.0/@children.0/@children.1"
+            target="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles fontName="Segoe UI" xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@activities.3/@activity/@activities.4/@activity/@activities.1/@activity/@activity/@links/@children.2"/>
+            <bendpoints points="[25, -7, -121, 0]$[122, 0, -24, 7]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2"
+            target="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.3/@children.0/@children.2" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles fontName="Segoe UI" xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@activities.3/@activity/@links/@children.3"/>
+            <bendpoints points="[240, 6, -86, 0]$[314, 0, -12, -6]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.3"
+            target="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.4" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles fontName="Segoe UI" xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@links/@children.2"/>
+            <bendpoints points="[450, 39, -157, -13]$[583, 50, -24, -2]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.4"
+            target="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.6" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles fontName="Segoe UI" xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@links/@children.3"/>
+            <bendpoints points="[0, -24, 0, 93]$[0, -92, 0, 25]" xsi:type="notation:RelativeBendpoints"/>
+            <targetAnchor id="(0.02040816326530612,0.46938775510204084)" xsi:type="notation:IdentityAnchor"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.3"
+            target="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.5" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="255" xsi:type="notation:ConnectorStyle"/>
+            <styles fontColor="255" fontName="Segoe UI" xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@links/@children.4"/>
+            <bendpoints points="[-1, 156, 0, -66]$[0, 198, 1, -24]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.5"
+            target="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.4" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles fontName="Segoe UI" xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@links/@children.5"/>
+            <bendpoints
+                points="[25, -1, -500, 226]$[531, -1, 6, 226]$[531, -202, 6, 25]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.6"
+            target="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.1" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles fontName="Segoe UI" xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@links/@children.6"/>
+            <bendpoints points="[-20, -24, 44, 56]$[-44, -55, 20, 25]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2"
+            target="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2/@children.0/@children.2" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles fontName="Segoe UI" xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@activities.3/@activity/@activities.4/@activity/@activities.1/@activity/@activity/@links/@children.3"/>
+            <bendpoints points="[25, -3, -114, 13]$[127, -15, -12, 1]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0"
+            target="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2/@children.0/@children.0/@children.0/@children.0/@children.0/@children.3" type="4006">
+            <children type="6002">
+                <layoutConstraint x="3" xsi:type="notation:Location" y="-30"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles fontName="Ubuntu" xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@activities.3/@activity/@activities.4/@activity/@activities.1/@activity/@activity/@links/@children.4"/>
+            <bendpoints points="[0, 0, 0, 0]$[0, 0, 0, 0]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+    </notation:Diagram>
+    <tibex:NamespaceRegistry enabled="true">
+        <tibex:namespaceItem
+            namespace="urn:ceva:eai:bwce:cfw:doc:submitlog" prefix="tns"/>
+        <tibex:namespaceItem namespace="urn:ceva:eai:bwce:amzs3:plugin" prefix="ns"/>
+        <tibex:namespaceItem
+            namespace="http://www.w3.org/2001/XMLSchema" prefix="xsd"/>
+        <tibex:namespaceItem
+            namespace="http://www.tibco.com/bw/xpath/bw-custom-functions" prefix="bw"/>
+        <tibex:namespaceItem
+            namespace="http://www.tibco.com/namespaces/tnt/plugins/awss3+2272dbd4-dfd7-45bc-85b6-626370d56ed3+Input" prefix="tns1"/>
+        <tibex:namespaceItem
+            namespace="http://www.tibco.com/namespaces/tnt/plugins/awss3+2272dbd4-dfd7-45bc-85b6-626370d56ed3+Output" prefix="Q1"/>
+        <tibex:namespaceItem
+            namespace="www.tibco.com/plugin/java/JavaInvokeActivityInput+99366cc6-276e-4705-8f12-57d575aacd35+JavaInvokeActivityInput" prefix="tns2"/>
+        <tibex:namespaceItem
+            namespace="http://www.tibco.com/bw/xslt/custom-functions" prefix="tib"/>
+        <tibex:namespaceItem
+            namespace="http://schemas.tibco.com/bw/plugins/basic/6.0/Exceptions" prefix="tns3"/>
+        <tibex:namespaceItem
+            namespace="urn:ceva:eai:bwce:amzs3:plugin:EvaluateExpressions" prefix="ns5"/>
+        <tibex:namespaceItem
+            namespace="urn:ceva:eai:bwce:amzs3:plugin:GetSingleMessage" prefix="ns4"/>
+        <tibex:namespaceItem
+            namespace="urn:ceva:eai:bwce:amzs3:plugin:GetSingleMessageType" prefix="ns3"/>
+        <tibex:namespaceItem
+            namespace="urn:ceva:eai:bwce:cfw:doc:xpathfnc:strutils" prefix="strutils"/>
+    </tibex:NamespaceRegistry>
+    <bpws:import importType="http://www.w3.org/2001/XMLSchema" namespace="urn:ceva:eai:bwce:amzs3:plugin:GetSingleMessageType"/>
+    <bpws:import importType="http://www.w3.org/2001/XMLSchema" namespace="urn:ceva:eai:bwce:cfw:doc:submitlog"/>
+    <bpws:import importType="http://www.w3.org/2001/XMLSchema" namespace="urn:ceva:eai:bwce:amzs3:plugin:EvaluateExpressions"/>
+    <bpws:import importType="http://www.w3.org/2001/XMLSchema" namespace="urn:ceva:eai:bwce:cfw:doc:removedocfromstore"/>
+    <bpws:import importType="http://www.w3.org/2001/XMLSchema" namespace="urn:ceva:eai:bwce:amzs3:plugin:GetSingleMessage"/>
+    <bpws:variables>
+        <bpws:variable element="ns:ProcessContext"
+            name="_processContext" sca-bpel:internal="true"/>
+        <bpws:variable element="ns0:Input" name="Start"
+            sca-bpel:internal="true" tibex:parameter="in"/>
+        <bpws:variable name="SchedulerGlobalInstance"
+            sca-bpel:hotUpdate="false" sca-bpel:privateProperty="true"
+            sca-bpel:property="yes"
+            sca-bpel:sharedResourceType="{http://ns.tibco.com/bw/palette/javasharedresource}JavaGlobalInstanceResource" type="xsd:string">
+            <bpws:from>
+                <bpws:literal>AMZS3TechPlugin.GlobalInstance.SchedulerGlobalInstance</bpws:literal>
+            </bpws:from>
+        </bpws:variable>
+        <bpws:variable element="ns1:Input" name="StartLog-input" sca-bpel:internal="true"/>
+        <bpws:variable element="ns1:Output" name="StartLog" sca-bpel:internal="true"/>
+        <bpws:variable element="ns2:GetAllObjectsInput"
+            name="GetObjects-input" sca-bpel:internal="true"/>
+        <bpws:variable element="ns3:GetAllObjectsOutput"
+            name="GetObjects" sca-bpel:internal="true"/>
+        <bpws:variable element="ns4:ActivityErrorData"
+            name="_error_GetObjects" sca-bpel:internal="true"/>
+        <bpws:variable element="ns:ErrorReport" name="_error" sca-bpel:internal="true"/>
+        <bpws:variable name="amazons3Property"
+            sca-bpel:hotUpdate="false" sca-bpel:privateProperty="true"
+            sca-bpel:property="yes"
+            sca-bpel:sharedResourceType="{http://ns.tibco.com/bw/sharedresource/amazons3}Amazons3ClientConfiguration" type="xsd:string">
+            <bpws:from>
+                <bpws:literal>AMZS3TechPlugin.AMZS3ConResource.AmazonConnectionResource</bpws:literal>
+            </bpws:from>
+        </bpws:variable>
+        <bpws:variable element="ns1:Input" name="LogCount-input" sca-bpel:internal="true"/>
+        <bpws:variable element="ns1:Output" name="LogCount" sca-bpel:internal="true"/>
+        <bpws:variable element="ns5:JavaInvokeActivityInput"
+            name="GetState-input" sca-bpel:internal="true"/>
+        <bpws:variable element="ns6:JavaInvokeActivityOutput"
+            name="GetState" sca-bpel:internal="true"/>
+        <bpws:variable element="ns7:ActivityErrorData"
+            name="_error_GetState" sca-bpel:internal="true"/>
+        <bpws:variable element="ns1:Input" name="EndLog-input" sca-bpel:internal="true"/>
+        <bpws:variable element="ns1:Output" name="EndLog" sca-bpel:internal="true"/>
+        <bpws:variable element="ns1:Input" name="ErrorLog-input" sca-bpel:internal="true"/>
+        <bpws:variable element="ns1:Output" name="ErrorLog" sca-bpel:internal="true"/>
+        <bpws:variable name="FaultName" sca-bpel:internal="true" type="xsd:string"/>
+        <bpws:variable element="ns:OptionalErrorReport"
+            name="_errorOptional" sca-bpel:internal="true"/>
+        <bpws:variable element="ns10:Input" name="ClearJob-input" sca-bpel:internal="true"/>
+        <bpws:variable element="ns9:Input"
+            name="EvaluateExpressions-input" sca-bpel:internal="true"/>
+        <bpws:variable element="ns9:Output" name="EvaluateExpressions" sca-bpel:internal="true"/>
+        <bpws:variable element="ns11:Input"
+            name="GetSingleMessage-input" sca-bpel:internal="true"/>
+        <bpws:variable element="ns12:DefaultFault"
+            name="StopIssued-input" sca-bpel:internal="true"/>
+    </bpws:variables>
+    <bpws:extensions>
+        <bpws:extension mustUnderstand="no" namespace="http://www.eclipse.org/gmf/runtime/1.0.2/notation"/>
+        <bpws:extension mustUnderstand="no" namespace="http://www.tibco.com/bw/process/info"/>
+        <bpws:extension mustUnderstand="no" namespace="http://docs.oasis-open.org/ns/opencsa/sca-bpel/200801"/>
+        <bpws:extension mustUnderstand="no" namespace="http://docs.oasis-open.org/ns/opencsa/sca/200912"/>
+        <bpws:extension mustUnderstand="no" namespace="http://ns.tibco.com/bw/property"/>
+        <bpws:extension mustUnderstand="no" namespace="http://www.tibco.com/bpel/2007/extensions"/>
+    </bpws:extensions>
+    <bpws:scope name="scope">
+        <bpws:flow name="flow">
+            <bpws:links>
+                <bpws:link name="StartToStartLog" tibex:linkType="SUCCESS"/>
+                <bpws:link name="StartLogToScope" tibex:linkType="SUCCESS"/>
+                <bpws:link name="ScopeToEndLog" tibex:linkType="SUCCESS"/>
+                <bpws:link name="EndLogToClearJob" tibex:linkType="SUCCESS"/>
+                <bpws:link name="ScopeToErrorLog" tibex:linkType="ERROR"/>
+                <bpws:link name="ErrorLogToEndLog" tibex:linkType="SUCCESS"/>
+                <bpws:link name="ClearJobToEnd" tibex:linkType="SUCCESS"/>
+            </bpws:links>
+            <bpws:extensionActivity>
+                <tibex:receiveEvent createInstance="yes"
+                    eventTimeout="0" name="Start"
+                    tibex:xpdlId="89e396c5-b09a-4feb-a76b-a2d7013fd633"
+                    variable="Start" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                    <bpws:sources>
+                        <bpws:source linkName="StartToStartLog"/>
+                    </bpws:sources>
+                    <tibex:eventSource>
+                        <tibex:StartEvent xmlns:tibex="http://www.tibco.com/bpel/2007/extensions"/>
+                    </tibex:eventSource>
+                </tibex:receiveEvent>
+            </bpws:extensionActivity>
+            <bpws:extensionActivity>
+                <tibex:activityExtension name="End"
+                    tibex:xpdlId="8cf729cb-103c-47fa-b7f6-b65c702d54ae" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                    <bpws:targets>
+                        <bpws:target linkName="ClearJobToEnd"/>
+                    </bpws:targets>
+                    <tibex:config>
+                        <bwext:BWActivity
+                            activityTypeID="bw.internal.end"
+                            xmlns:activityconfig="http://tns.tibco.com/bw/model/activityconfig"
+                            xmlns:bwext="http://tns.tibco.com/bw/model/core/bwext"
+                            xmlns:internalactivities="http://ns.tibco.com/bw/core/internalactivity" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                            <activityConfig>
+                                <properties name="config" xsi:type="activityconfig:EMFProperty">
+                                    <type href="http://ns.tibco.com/bw/core/internalactivity#//End"/>
+                                    <value xsi:type="internalactivities:End"/>
+                                </properties>
+                            </activityConfig>
+                        </bwext:BWActivity>
+                    </tibex:config>
+                </tibex:activityExtension>
+            </bpws:extensionActivity>
+            <bpws:extensionActivity>
+                <tibex:extActivity inputVariable="StartLog-input"
+                    name="StartLog" outputVariable="StartLog"
+                    tibex:xpdlId="bc1fe13d-019a-450e-822d-ddb42cb6b39b"
+                    type="bw.generalactivities.callprocess" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                    <bpws:targets>
+                        <bpws:target linkName="StartToStartLog"/>
+                    </bpws:targets>
+                    <bpws:sources>
+                        <bpws:source linkName="StartLogToScope"/>
+                    </bpws:sources>
+                    <tibex:inputBindings>
+                        <tibex:inputBinding coercion=""
+                            expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns=&quot;urn:ceva:eai:bwce:cfw:doc:submitlog&quot; xmlns:xsd=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:bw=&quot;http://www.tibco.com/bw/xpath/bw-custom-functions&quot; xmlns:ns=&quot;urn:ceva:eai:bwce:amzs3:plugin&quot; version=&quot;2.0&quot;>&lt;xsl:param name=&quot;Start&quot;/>&lt;xsl:template name=&quot;StartLog-input&quot; match=&quot;/&quot;>&lt;tns:Input>&lt;xsl:variable name=&quot;varKeys&quot; select=&quot;string-join(for $k in $Start/descendant-or-self::*[starts-with(local-name(), 'Key_') and string-length(string(.))>0] |  $Start/descendant-or-self::*/attribute::*[starts-with(local-name(), 'alias') and string-length(xsd:string(.))>0] return concat(local-name($k), ' = ', string($k)), ' , ')&quot;/>&lt;Log>&lt;LogCategory>&lt;xsl:value-of select=&quot;bw:getModuleProperty(&amp;quot;//CommonFramework///CommonCore/Properties/LogCategory/Technical&amp;quot;)&quot;/>&lt;/LogCategory>&lt;LogLevel>&lt;xsl:value-of select=&quot;bw:getModuleProperty(&amp;quot;//CommonFramework///CommonCore/Properties/LogLevel/Debug&amp;quot;)&quot;/>&lt;/LogLevel>&lt;LogCode>&lt;xsl:value-of select=&quot;'AMZS3_GetSingleMessageType_Start'&quot;/>&lt;/LogCode>&lt;LogType>&lt;xsl:value-of select=&quot;bw:getModuleProperty(&amp;quot;//CommonFramework///CommonCore/Properties/LogType/Retrieve&amp;quot;)&quot;/>&lt;/LogType>&lt;LogMessage>&lt;xsl:value-of select=&quot;concat('Started retrieving messages for ',$varKeys)&quot;/>&lt;/LogMessage>&lt;/Log>&lt;/tns:Input>&lt;/xsl:template>&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                    </tibex:inputBindings>
+                    <tibex:CallProcess moduleRef="CommonFramework"
+                        subProcessName="CommonCore.Mediation.Utilities.Log.SubmitLog" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions"/>
+                </tibex:extActivity>
+            </bpws:extensionActivity>
+            <bpws:scope name="Scope" tibex:group="none" tibex:xpdlId="fee735db-0b55-4458-9c23-93f95348954e">
+                <bpws:targets>
+                    <bpws:target linkName="StartLogToScope"/>
+                </bpws:targets>
+                <bpws:sources>
+                    <bpws:source linkName="ScopeToEndLog"/>
+                    <bpws:source linkName="ScopeToErrorLog"
+                        tibex:faultDetailsVar="_error" tibex:faultNameVar="FaultName">
+                        <tibex:DesignExpression>
+                            <tibex:expression expression="##error##" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xpath2.0"/>
+                        </tibex:DesignExpression>
+                        <bpws:transitionCondition expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xpath2.0"><![CDATA[##error##]]></bpws:transitionCondition>
+                    </bpws:source>
+                </bpws:sources>
+                <bpws:flow name="flow1">
+                    <bpws:links>
+                        <bpws:link name="GroupStartToGetObject" tibex:linkType="SUCCESS"/>
+                        <bpws:link name="GetObjectToLogCount" tibex:linkType="SUCCESS"/>
+                        <bpws:link name="LogCountToIterate" tibex:linkType="SUCCESS"/>
+                        <bpws:link name="IterateToGroupEnd" tibex:linkType="SUCCESS"/>
+                    </bpws:links>
+                    <bpws:empty name="GroupStart"
+                        tibex:group="groupStart" tibex:xpdlId="0ad8fafd-4384-4843-91a9-6806f184378f">
+                        <bpws:sources>
+                            <bpws:source linkName="GroupStartToGetObject"/>
+                        </bpws:sources>
+                    </bpws:empty>
+                    <bpws:empty name="GroupEnd" tibex:group="groupEnd" tibex:xpdlId="573d99c8-0f44-4b19-82cf-bdc0f9688973">
+                        <bpws:targets>
+                            <bpws:target linkName="IterateToGroupEnd"/>
+                        </bpws:targets>
+                    </bpws:empty>
+                    <bpws:extensionActivity>
+                        <tibex:activityExtension
+                            inputVariable="GetObjects-input"
+                            name="GetObjects"
+                            outputVariable="GetObjects"
+                            tibex:xpdlId="2272dbd4-dfd7-45bc-85b6-626370d56ed3" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                            <bpws:targets>
+                                <bpws:target linkName="GroupStartToGetObject"/>
+                            </bpws:targets>
+                            <bpws:sources>
+                                <bpws:source linkName="GetObjectToLogCount"/>
+                            </bpws:sources>
+                            <tibex:inputBindings>
+                                <tibex:inputBinding
+                                    expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns1=&quot;http://www.tibco.com/namespaces/tnt/plugins/awss3+2272dbd4-dfd7-45bc-85b6-626370d56ed3+Input&quot; xmlns:ns3=&quot;urn:ceva:eai:bwce:amzs3:plugin:GetSingleMessageType&quot; xmlns:ns=&quot;urn:ceva:eai:bwce:amzs3:plugin&quot; version=&quot;2.0&quot;>&lt;xsl:param name=&quot;Start&quot;/>&lt;xsl:template name=&quot;GetObject-input&quot; match=&quot;/&quot;>&lt;tns1:GetAllObjectsInput>&lt;xsl:if test=&quot;$Start/ns:InboundDocRouting/ns:BucketName&quot;>&lt;tns1:bucketName>&lt;xsl:value-of select=&quot;$Start/ns:InboundDocRouting/ns:BucketName&quot;/>&lt;/tns1:bucketName>&lt;/xsl:if>&lt;xsl:if test=&quot;$Start/ns:InboundDocRouting/ns:KeyPrefix&quot;>&lt;tns1:prefix>&lt;xsl:value-of select=&quot;$Start/ns:InboundDocRouting/ns:KeyPrefix&quot;/>&lt;/tns1:prefix>&lt;/xsl:if>&lt;xsl:if test=&quot;$Start/ns:InboundDocRouting/ns:KeyMask&quot;>&lt;tns1:objectNamePattern>&lt;xsl:value-of select=&quot;$Start/ns:InboundDocRouting/ns:KeyMask&quot;/>&lt;/tns1:objectNamePattern>&lt;/xsl:if>&lt;xsl:if test=&quot;$Start/ns3:AWSClientAccessor&quot;>&lt;tns1:amazonS3Connection>&lt;xsl:value-of select=&quot;$Start/ns3:AWSClientAccessor&quot;/>&lt;/tns1:amazonS3Connection>&lt;/xsl:if>&lt;/tns1:GetAllObjectsInput>&lt;/xsl:template>&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                            </tibex:inputBindings>
+                            <tibex:config>
+                                <bwext:BWActivity
+                                    activityTypeID="bw.amazons3.GetObject"
+                                    xmlns:activityconfig="http://tns.tibco.com/bw/model/activityconfig"
+                                    xmlns:amazons3="http://ns.tibco.com/bw/palette/amazons3"
+                                    xmlns:bwext="http://tns.tibco.com/bw/model/core/bwext" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                                    <activityConfig>
+                                    <properties name="config" xsi:type="activityconfig:EMFProperty">
+                                    <type href="http://ns.tibco.com/bw/palette/amazons3#//GetObject"/>
+                                    <value
+                                    AmazonS3Configuration="amazons3Property"
+                                    operation="All"
+                                    outputType="File" xsi:type="amazons3:GetObject"/>
+                                    </properties>
+                                    </activityConfig>
+                                </bwext:BWActivity>
+                            </tibex:config>
+                        </tibex:activityExtension>
+                    </bpws:extensionActivity>
+                    <bpws:extensionActivity>
+                        <tibex:extActivity
+                            inputVariable="LogCount-input"
+                            name="LogCount" outputVariable="LogCount"
+                            tibex:xpdlId="fdd16ac9-463b-46bc-b14a-10605d1a2c89"
+                            type="bw.generalactivities.callprocess" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                            <bpws:targets>
+                                <bpws:target linkName="GetObjectToLogCount"/>
+                            </bpws:targets>
+                            <bpws:sources>
+                                <bpws:source linkName="LogCountToIterate"/>
+                            </bpws:sources>
+                            <tibex:inputBindings>
+                                <tibex:inputBinding coercion=""
+                                    expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns=&quot;urn:ceva:eai:bwce:cfw:doc:submitlog&quot; xmlns:xsd=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:Q1=&quot;http://www.tibco.com/namespaces/tnt/plugins/awss3+2272dbd4-dfd7-45bc-85b6-626370d56ed3+Output&quot; xmlns:ns=&quot;urn:ceva:eai:bwce:amzs3:plugin&quot; xmlns:bw=&quot;http://www.tibco.com/bw/xpath/bw-custom-functions&quot; version=&quot;2.0&quot;>&#xa;    &lt;xsl:param name=&quot;Start&quot;/>&#xa;    &lt;xsl:param name=&quot;GetObjects&quot;/>&#xa;    &lt;xsl:template name=&quot;LogCount-input&quot; match=&quot;/&quot;>&#xa;        &lt;tns:Input>&#xa;            &lt;xsl:variable name=&quot;varKeys&quot; select=&quot;string-join(for $k in $Start/descendant-or-self::*[starts-with(local-name(), 'Key_') and string-length(string(.))>0] |  $Start/descendant-or-self::*/attribute::*[starts-with(local-name(), 'alias') and string-length(xsd:string(.))>0] return concat(local-name($k), ' = ', string($k)), ' , ')&quot;/>&#xa;            &lt;Log>&#xa;                &lt;LogCategory>&#xa;                    &lt;xsl:value-of select=&quot;bw:getModuleProperty(&amp;quot;//CommonFramework///CommonCore/Properties/LogCategory/Technical&amp;quot;)&quot;/>&#xa;                &lt;/LogCategory>&#xa;                &lt;LogLevel>&#xa;                    &lt;xsl:value-of select=&quot;bw:getModuleProperty(&amp;quot;//CommonFramework///CommonCore/Properties/LogLevel/Debug&amp;quot;)&quot;/>&#xa;                &lt;/LogLevel>&#xa;                &lt;LogCode>&#xa;                    &lt;xsl:value-of select=&quot;'AMZS3_GetSingleMessageType_Count'&quot;/>&#xa;                &lt;/LogCode>&#xa;                &lt;LogType>&#xa;                    &lt;xsl:value-of select=&quot;bw:getModuleProperty(&amp;quot;//CommonFramework///CommonCore/Properties/LogType/Retrieve&amp;quot;)&quot;/>&#xa;                &lt;/LogType>&#xa;                &lt;LogMessage>&#xa;                    &lt;xsl:value-of select=&quot;concat(&amp;quot;Retrieving &amp;quot;, xsd:string(count($GetObjects/Q1:objectList/Q1:objectSummary)), &amp;quot; messages for &amp;quot;, $varKeys, &amp;quot;, documentType:&amp;quot;, $Start/ns:InboundDocRouting/Key_DocumentType, &amp;quot;, mask &amp;quot;, $Start/ns:InboundDocRouting/ns:KeyPrefix)&quot;/>&#xa;                &lt;/LogMessage>&#xa;            &lt;/Log>&#xa;        &lt;/tns:Input>&#xa;    &lt;/xsl:template>&#xa;&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                            </tibex:inputBindings>
+                            <tibex:CallProcess
+                                moduleRef="CommonFramework"
+                                subProcessName="CommonCore.Mediation.Utilities.Log.SubmitLog" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions"/>
+                        </tibex:extActivity>
+                    </bpws:extensionActivity>
+                    <bpws:scope name="Iterate" tibex:group="iterate" tibex:xpdlId="2ce80f88-f2fd-48af-a429-2b73c0c0ad5e">
+                        <bpws:targets>
+                            <bpws:target linkName="LogCountToIterate"/>
+                        </bpws:targets>
+                        <bpws:sources>
+                            <bpws:source linkName="IterateToGroupEnd"/>
+                        </bpws:sources>
+                        <bpws:sequence name="sequence" tibex:group="iterate">
+                            <bpws:empty name="GroupInit" tibex:group="groupInit"/>
+                            <bpws:forEach counterName="objIndex"
+                                name="iterate" parallel="no" tibex:group="iterate">
+                                <tibex:DesignExpression name="variableList">
+                                    <tibex:expression
+                                    expression="$GetObjects/ns3:objectList/ns3:objectSummary" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xpath2.0"/>
+                                </tibex:DesignExpression>
+                                <bpws:startCounterValue><![CDATA[1]]></bpws:startCounterValue>
+                                <bpws:finalCounterValue expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xpath2.0"><![CDATA[count($GetObjects/ns3:objectList/ns3:objectSummary)]]></bpws:finalCounterValue>
+                                <bpws:scope name="innerScope">
+                                    <bpws:variables>
+                                    <bpws:variable
+                                    element="ns3:Iterate_Current_Element_objectSummary"
+                                    name="curRemoteObjectSummary" sca-bpel:internal="true"/>
+                                    </bpws:variables>
+                                    <bpws:flow name="flow2">
+                                    <bpws:links>
+                                    <bpws:link
+                                    name="GroupStart1ToGetState" tibex:linkType="SUCCESS"/>
+                                    <bpws:link
+                                    name="GetStateToEvaluateExpressions_ok"
+                                    tibex:label="ok" tibex:linkType="SUCCESSWITHNOCONDITION"/>
+                                    <bpws:link
+                                    name="EvaluateExpressionsToGetSingleMessage" tibex:linkType="SUCCESS"/>
+                                    <bpws:link
+                                    name="GetSingleMessageToGroupEnd1" tibex:linkType="SUCCESS"/>
+                                    <bpws:link
+                                    name="GetStateToThrow_stop"
+                                    tibex:label="stop" tibex:linkType="SUCCESSWITHCONDITION"/>
+                                    </bpws:links>
+                                    <bpws:assign name="GroupStart1"
+                                    tibex:group="groupStart"
+                                    tibex:xpdlId="6f846882-4aed-484c-8e88-e9c56cb87751" validate="no">
+                                    <bpws:sources>
+                                    <bpws:source linkName="GroupStart1ToGetState"/>
+                                    </bpws:sources>
+                                    <bpws:copy>
+                                    <bpws:from expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xpath2.0"><![CDATA[($GetObjects/ns3:objectList/ns3:objectSummary)[number($objIndex)]]]></bpws:from>
+                                    <bpws:to variable="curRemoteObjectSummary"/>
+                                    </bpws:copy>
+                                    <bpws:copy tibex:reset="yes">
+                                    <bpws:from variable="GetState"/>
+                                    <bpws:to variable="GetState"/>
+                                    </bpws:copy>
+                                    <bpws:copy tibex:reset="yes">
+                                    <bpws:from variable="EvaluateExpressions"/>
+                                    <bpws:to variable="EvaluateExpressions"/>
+                                    </bpws:copy>
+                                    </bpws:assign>
+                                    <bpws:empty name="GroupEnd1"
+                                    tibex:group="groupEnd" tibex:xpdlId="41ccd5c3-b55f-4129-ac1f-79204585e933">
+                                    <bpws:targets>
+                                    <bpws:target linkName="GetSingleMessageToGroupEnd1"/>
+                                    </bpws:targets>
+                                    </bpws:empty>
+                                    <bpws:extensionActivity>
+                                    <tibex:activityExtension
+                                    inputVariable="GetState-input"
+                                    name="GetState"
+                                    outputVariable="GetState"
+                                    tibex:xpdlId="99366cc6-276e-4705-8f12-57d575aacd35" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                                    <bpws:targets>
+                                    <bpws:target linkName="GroupStart1ToGetState"/>
+                                    </bpws:targets>
+                                    <bpws:sources>
+                                    <bpws:source linkName="GetStateToEvaluateExpressions_ok">
+                                    <tibex:DesignExpression>
+
+                                    <tibex:expression
+                                    expression="##otherwise##" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xpath2.0"/>
+                                    </tibex:DesignExpression>
+
+                                    <bpws:transitionCondition expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xpath2.0"><![CDATA[##otherwise##]]></bpws:transitionCondition>
+                                    </bpws:source>
+                                    <bpws:source linkName="GetStateToThrow_stop">
+                                    <tibex:DesignExpression>
+
+                                    <tibex:expression
+                                    expression="$GetState/MethodReturnValue=true()" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xpath2.0"/>
+                                    </tibex:DesignExpression>
+
+                                    <bpws:transitionCondition expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xpath2.0"><![CDATA[$GetState/MethodReturnValue=true()]]></bpws:transitionCondition>
+                                    </bpws:source>
+                                    </bpws:sources>
+                                    <tibex:inputBindings>
+                                    <tibex:inputBinding
+                                    expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns2=&quot;www.tibco.com/plugin/java/JavaInvokeActivityInput+99366cc6-276e-4705-8f12-57d575aacd35+JavaInvokeActivityInput&quot; xmlns:ns3=&quot;urn:ceva:eai:bwce:amzs3:plugin:GetSingleMessageType&quot; version=&quot;2.0&quot;>&#xa;    &lt;xsl:param name=&quot;Start&quot;/>&#xa;    &lt;xsl:template name=&quot;GetState-input&quot; match=&quot;/&quot;>&#xa;        &lt;tns2:JavaInvokeActivityInput>&#xa;            &lt;MethodParameters>&#xa;                &lt;jobInfo>&#xa;                    &lt;xsl:value-of select=&quot;$Start/ns3:PollJob&quot;/>&#xa;                &lt;/jobInfo>&#xa;            &lt;/MethodParameters>&#xa;        &lt;/tns2:JavaInvokeActivityInput>&#xa;    &lt;/xsl:template>&#xa;&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                                    </tibex:inputBindings>
+                                    <tibex:config>
+                                    <bwext:BWActivity
+                                    activityTypeID="bw.java.javamethod"
+                                    xmlns:activityconfig="http://tns.tibco.com/bw/model/activityconfig"
+                                    xmlns:bwext="http://tns.tibco.com/bw/model/core/bwext"
+                                    xmlns:java="http://ns.tibco.com/bw/palette/java" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                                    <activityConfig>
+                                    <properties
+                                    name="config" xsi:type="activityconfig:EMFProperty">
+                                    <type href="http://ns.tibco.com/bw/palette/java#//JavaMethod"/>
+                                    <value
+                                    className="com.ceva.eai.bwce.generic.cfw.scheduler.PollSchedulerGlobalInstance"
+                                    isNew="true"
+                                    isNewActivity="true"
+                                    javaGlobalInstance="SchedulerGlobalInstance"
+                                    methodName="isJobStopped"
+                                    methodReturn="boolean" xsi:type="java:JavaMethod">
+
+                                    <methodParameter
+                                    paramName="jobInfo" paramType="com.ceva.eai.bwce.generic.cfw.scheduler.PollScheduleJobInfo"/>
+                                    </value>
+                                    </properties>
+                                    </activityConfig>
+                                    </bwext:BWActivity>
+                                    </tibex:config>
+                                    </tibex:activityExtension>
+                                    </bpws:extensionActivity>
+                                    <bpws:extensionActivity>
+                                    <tibex:extActivity
+                                    inputVariable="EvaluateExpressions-input"
+                                    name="EvaluateExpressions"
+                                    outputVariable="EvaluateExpressions"
+                                    tibex:xpdlId="59744e15-21e0-44fa-9a38-82e149a6eb23"
+                                    type="bw.generalactivities.callprocess" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                                    <bpws:targets>
+                                    <bpws:target linkName="GetStateToEvaluateExpressions_ok"/>
+                                    </bpws:targets>
+                                    <bpws:sources>
+                                    <bpws:source linkName="EvaluateExpressionsToGetSingleMessage"/>
+                                    </bpws:sources>
+                                    <tibex:inputBindings>
+                                    <tibex:inputBinding
+                                    coercion=""
+                                    expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:ns5=&quot;urn:ceva:eai:bwce:amzs3:plugin:EvaluateExpressions&quot; xmlns:ns=&quot;urn:ceva:eai:bwce:amzs3:plugin&quot; xmlns:Q1=&quot;http://www.tibco.com/namespaces/tnt/plugins/awss3+2272dbd4-dfd7-45bc-85b6-626370d56ed3+Output&quot; xmlns:strutils=&quot;urn:ceva:eai:bwce:cfw:doc:xpathfnc:strutils&quot; version=&quot;2.0&quot;>&#xa;    &lt;xsl:param name=&quot;Start&quot;/>&#xa;    &lt;xsl:param name=&quot;GetObjects&quot;/>&#xa;    &lt;xsl:param name=&quot;objIndex&quot;/>&#xa;    &lt;xsl:template name=&quot;EvaluateExpressions-input&quot; match=&quot;/&quot;>&#xa;        &lt;ns5:Input>&#xa;            &lt;xsl:variable name=&quot;varRouteConfigProps&quot; select=&quot;$Start/ns:InboundDocRouting/ns:DestinationProperty[strutils:equalsIgnoreCase(@category, 'Config')]&quot;/>&#xa;            &lt;ns5:msg>&#xa;                &lt;xsl:copy-of select=&quot;$GetObjects/Q1:objectList/Q1:objectSummary[$objIndex]&quot;/>&#xa;                &lt;routeprops>&#xa;                    &lt;xsl:for-each select=&quot;$varRouteConfigProps&quot;>&#xa;                        &lt;xsl:variable name=&quot;varName&quot; select=&quot;strutils:formatValidTagName(@name)&quot;/>&#xa;                        &lt;xsl:element name=&quot;{$varName}&quot;>&#xa;                            &lt;xsl:value-of select=&quot;.&quot;/>&#xa;                        &lt;/xsl:element>&#xa;                    &lt;/xsl:for-each>&#xa;                &lt;/routeprops>&#xa;            &lt;/ns5:msg>&#xa;            &lt;ns5:config>&#xa;                &lt;xsl:copy-of select=&quot;$Start/ns:InboundDocRouting&quot;/>&#xa;            &lt;/ns5:config>&#xa;        &lt;/ns5:Input>&#xa;    &lt;/xsl:template>&#xa;&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                                    </tibex:inputBindings>
+                                    <tibex:CallProcess
+                                    subProcessName="AMZS3TechPlugin.Mediation.Inbound.EvaluateExpressions" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions"/>
+                                    </tibex:extActivity>
+                                    </bpws:extensionActivity>
+                                    <bpws:extensionActivity>
+                                    <tibex:extActivity
+                                    inputVariable="GetSingleMessage-input"
+                                    name="GetSingleMessage"
+                                    tibex:xpdlId="ede9d18b-9374-44b2-bea2-7acd1ec004f2"
+                                    type="bw.generalactivities.callprocess" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                                    <bpws:targets>
+                                    <bpws:target linkName="EvaluateExpressionsToGetSingleMessage"/>
+                                    </bpws:targets>
+                                    <bpws:sources>
+                                    <bpws:source linkName="GetSingleMessageToGroupEnd1"/>
+                                    </bpws:sources>
+                                    <tibex:inputBindings>
+                                    <tibex:inputBinding
+                                    coercion=""
+                                    expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:ns4=&quot;urn:ceva:eai:bwce:amzs3:plugin:GetSingleMessage&quot; xmlns:ns3=&quot;urn:ceva:eai:bwce:amzs3:plugin:GetSingleMessageType&quot; xmlns:ns=&quot;urn:ceva:eai:bwce:amzs3:plugin&quot; xmlns:Q1=&quot;http://www.tibco.com/namespaces/tnt/plugins/awss3+2272dbd4-dfd7-45bc-85b6-626370d56ed3+Output&quot; xmlns:xsd=&quot;http://www.w3.org/2001/XMLSchema&quot; version=&quot;2.0&quot;>&#xa;    &lt;xsl:param name=&quot;Start&quot;/>&#xa;    &lt;xsl:param name=&quot;EvaluateExpressions&quot;/>&#xa;    &lt;xsl:param name=&quot;objIndex&quot;/>&#xa;    &lt;xsl:param name=&quot;GetObjects&quot;/>&#xa;    &lt;xsl:template name=&quot;GetSingleMessage-input&quot; match=&quot;/&quot;>&#xa;        &lt;ns4:Input>&#xa;            &lt;xsl:variable name=&quot;varCurObj&quot; select=&quot;$GetObjects/Q1:objectList/Q1:objectSummary[$objIndex]&quot;/>&#xa;            &lt;xsl:if test=&quot;$Start/ns3:alias&quot;>&#xa;                &lt;ns4:alias>&#xa;                    &lt;xsl:value-of select=&quot;$Start/ns3:alias&quot;/>&#xa;                &lt;/ns4:alias>&#xa;            &lt;/xsl:if>&#xa;            &lt;xsl:if test=&quot;$Start/ns3:PollJob&quot;>&#xa;                &lt;ns4:PollJob>&#xa;                    &lt;xsl:value-of select=&quot;$Start/ns3:PollJob&quot;/>&#xa;                &lt;/ns4:PollJob>&#xa;            &lt;/xsl:if>&#xa;            &lt;ns4:ObjectSummary>&#xa;                &lt;xsl:if test=&quot;$varCurObj/Q1:bucketName&quot;>&#xa;                    &lt;ns4:bucketName>&#xa;                        &lt;xsl:value-of select=&quot;$varCurObj/Q1:bucketName&quot;/>&#xa;                    &lt;/ns4:bucketName>&#xa;                &lt;/xsl:if>&#xa;                &lt;xsl:if test=&quot;$varCurObj/Q1:eTag&quot;>&#xa;                    &lt;ns4:eTag>&#xa;                        &lt;xsl:value-of select=&quot;$varCurObj/Q1:eTag&quot;/>&#xa;                    &lt;/ns4:eTag>&#xa;                &lt;/xsl:if>&#xa;                &lt;xsl:if test=&quot;$varCurObj/Q1:key&quot;>&#xa;                    &lt;ns4:key>&#xa;                        &lt;xsl:value-of select=&quot;$varCurObj/Q1:key&quot;/>&#xa;                    &lt;/ns4:key>&#xa;                &lt;/xsl:if>&#xa;                &lt;xsl:if test=&quot;$varCurObj/Q1:lastModified&quot;>&#xa;                    &lt;ns4:lastModified>&#xa;                        &lt;xsl:value-of select=&quot;$varCurObj/Q1:lastModified&quot;/>&#xa;                    &lt;/ns4:lastModified>&#xa;                &lt;/xsl:if>&#xa;                &lt;xsl:for-each select=&quot;$varCurObj/Q1:owner&quot;>&#xa;                    &lt;ns4:owner>&#xa;                        &lt;xsl:if test=&quot;$varCurObj/Q1:owner/Q1:id&quot;>&#xa;                            &lt;ns4:id>&#xa;                                &lt;xsl:value-of select=&quot;$varCurObj/Q1:owner/Q1:id&quot;/>&#xa;                            &lt;/ns4:id>&#xa;                        &lt;/xsl:if>&#xa;                        &lt;xsl:if test=&quot;$varCurObj/Q1:owner/Q1:displayName&quot;>&#xa;                            &lt;ns4:displayName>&#xa;                                &lt;xsl:value-of select=&quot;$varCurObj/Q1:owner/Q1:displayName&quot;/>&#xa;                            &lt;/ns4:displayName>&#xa;                        &lt;/xsl:if>&#xa;                    &lt;/ns4:owner>&#xa;                &lt;/xsl:for-each>&#xa;                &lt;xsl:if test=&quot;$varCurObj/Q1:storageClass&quot;>&#xa;                    &lt;ns4:storageClass>&#xa;                        &lt;xsl:value-of select=&quot;$varCurObj/Q1:storageClass&quot;/>&#xa;                    &lt;/ns4:storageClass>&#xa;                &lt;/xsl:if>&#xa;                &lt;xsl:if test=&quot;$varCurObj/Q1:size&quot;>&#xa;                    &lt;ns4:size>&#xa;                        &lt;xsl:value-of select=&quot;$varCurObj/Q1:size&quot;/>&#xa;                    &lt;/ns4:size>&#xa;                &lt;/xsl:if>&#xa;            &lt;/ns4:ObjectSummary>&#xa;            &lt;xsl:copy-of select=&quot;$Start/ns:RouteKey&quot;/>&#xa;            &lt;xsl:if test=&quot;$Start/ns3:AWSClientAccessor&quot;>&#xa;                &lt;ns4:AWSClientAccessor>&#xa;                    &lt;xsl:value-of select=&quot;$Start/ns3:AWSClientAccessor&quot;/>&#xa;                &lt;/ns4:AWSClientAccessor>&#xa;            &lt;/xsl:if>&#xa;            &lt;xsl:copy-of select=&quot;$EvaluateExpressions/ns:InboundDocRouting&quot;/>&#xa;        &lt;/ns4:Input>&#xa;    &lt;/xsl:template>&#xa;&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                                    </tibex:inputBindings>
+                                    <tibex:CallProcess
+                                    subProcessName="AMZS3TechPlugin.Mediation.Inbound.GetSingleMessage" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions"/>
+                                    </tibex:extActivity>
+                                    </bpws:extensionActivity>
+                                    <bpws:throw
+                                    faultName="ns12:DefaultFault"
+                                    faultVariable="StopIssued-input"
+                                    name="StopIssued" tibex:xpdlId="75c588fc-50cb-4863-a990-acaa43aa901f">
+                                    <tibex:inputBindings>
+                                    <tibex:partBinding
+                                    expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns3=&quot;http://schemas.tibco.com/bw/plugins/basic/6.0/Exceptions&quot; version=&quot;2.0&quot;>&lt;xsl:template name=&quot;StopIssued-input&quot; match=&quot;/&quot;>&lt;tns3:DefaultFault>&lt;message>&lt;xsl:value-of select=&quot;'Stop issued'&quot;/>&lt;/message>&lt;msgCode>&lt;xsl:value-of select=&quot;'SCHEDULER_STOP_ISSUED'&quot;/>&lt;/msgCode>&lt;/tns3:DefaultFault>&lt;/xsl:template>&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                                    </tibex:inputBindings>
+                                    <bpws:targets>
+                                    <bpws:target linkName="GetStateToThrow_stop"/>
+                                    </bpws:targets>
+                                    </bpws:throw>
+                                    </bpws:flow>
+                                </bpws:scope>
+                            </bpws:forEach>
+                        </bpws:sequence>
+                    </bpws:scope>
+                </bpws:flow>
+            </bpws:scope>
+            <bpws:extensionActivity>
+                <tibex:extActivity inputVariable="EndLog-input"
+                    name="EndLog" outputVariable="EndLog"
+                    tibex:xpdlId="60d6b709-31d2-47b0-b557-770166e35ff8"
+                    type="bw.generalactivities.callprocess" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                    <bpws:targets>
+                        <bpws:target linkName="ScopeToEndLog"/>
+                        <bpws:target linkName="ErrorLogToEndLog"/>
+                    </bpws:targets>
+                    <bpws:sources>
+                        <bpws:source linkName="EndLogToClearJob"/>
+                    </bpws:sources>
+                    <tibex:inputBindings>
+                        <tibex:inputBinding coercion=""
+                            expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns=&quot;urn:ceva:eai:bwce:cfw:doc:submitlog&quot; xmlns:Q1=&quot;http://www.tibco.com/namespaces/tnt/plugins/awss3+2272dbd4-dfd7-45bc-85b6-626370d56ed3+Output&quot; xmlns:ns=&quot;urn:ceva:eai:bwce:amzs3:plugin&quot; xmlns:bw=&quot;http://www.tibco.com/bw/xpath/bw-custom-functions&quot; version=&quot;1.0&quot;>&#xa;    &lt;xsl:param name=&quot;Start&quot;/>&#xa;    &lt;xsl:param name=&quot;GetObjects&quot;/>&#xa;    &lt;xsl:template name=&quot;EndLog-input&quot; match=&quot;/&quot;>&#xa;        &lt;tns:Input>&#xa;            &lt;xsl:variable name=&quot;varKeys&quot; select=&quot;string-join(for $k in $Start/descendant-or-self::*[starts-with(local-name(), 'Key_') and string-length(.)>0] |  $Start/descendant-or-self::*/attribute::*[starts-with(local-name(), 'alias') and string-length(.)>0] return concat(local-name($k), ' = ', $k), ' , ')&quot;/>&#xa;            &lt;Log>&#xa;                &lt;LogCategory>&#xa;                    &lt;xsl:value-of select=&quot;bw:getModuleProperty(&amp;quot;//CommonFramework///CommonCore/Properties/LogCategory/Technical&amp;quot;)&quot;/>&#xa;                &lt;/LogCategory>&#xa;                &lt;LogLevel>&#xa;                    &lt;xsl:value-of select=&quot;bw:getModuleProperty(&amp;quot;//CommonFramework///CommonCore/Properties/LogLevel/Debug&amp;quot;)&quot;/>&#xa;                &lt;/LogLevel>&#xa;                &lt;LogCode>&#xa;                    &lt;xsl:value-of select=&quot;bw:getModuleProperty(&amp;quot;//CommonFramework///CommonCore/Properties/LogCode/Event&amp;quot;)&quot;/>&#xa;                &lt;/LogCode>&#xa;                &lt;LogType>&#xa;                    &lt;xsl:value-of select=&quot;bw:getModuleProperty(&amp;quot;//CommonFramework///CommonCore/Properties/LogType/Transfer&amp;quot;)&quot;/>&#xa;                &lt;/LogType>&#xa;                &lt;LogMessage>&#xa;                    &lt;xsl:value-of select=&quot;concat(&amp;quot;Stopped retrieving &amp;quot;, count($GetObjects/Q1:objectList/Q1:objectSummary), &amp;quot; messages for &amp;quot;, $varKeys, &amp;quot;, messageType:&amp;quot;, $Start/ns:InboundDocRouting/Key_DocumentType)&quot;/>&#xa;                &lt;/LogMessage>&#xa;            &lt;/Log>&#xa;        &lt;/tns:Input>&#xa;    &lt;/xsl:template>&#xa;&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                    </tibex:inputBindings>
+                    <tibex:CallProcess moduleRef="CommonFramework"
+                        subProcessName="CommonCore.Mediation.Utilities.Log.SubmitLog" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions"/>
+                </tibex:extActivity>
+            </bpws:extensionActivity>
+            <bpws:extensionActivity>
+                <tibex:extActivity inputVariable="ErrorLog-input"
+                    name="ErrorLog" outputVariable="ErrorLog"
+                    tibex:xpdlId="4df34602-f77b-47d9-86a7-6d6c1e9a63d4"
+                    type="bw.generalactivities.callprocess" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                    <bpws:targets>
+                        <bpws:target linkName="ScopeToErrorLog"/>
+                    </bpws:targets>
+                    <bpws:sources>
+                        <bpws:source linkName="ErrorLogToEndLog"/>
+                    </bpws:sources>
+                    <tibex:inputBindings>
+                        <tibex:inputBinding coercion=""
+                            expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns=&quot;urn:ceva:eai:bwce:cfw:doc:submitlog&quot; xmlns:xsd=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:bw=&quot;http://www.tibco.com/bw/xpath/bw-custom-functions&quot; xmlns:tib=&quot;http://www.tibco.com/bw/xslt/custom-functions&quot; xmlns:ns=&quot;urn:ceva:eai:bwce:amzs3:plugin&quot; version=&quot;2.0&quot;>&lt;xsl:param name=&quot;Start&quot;/>&lt;xsl:param name=&quot;_error&quot;/>&lt;xsl:template name=&quot;ErrorLog-input&quot; match=&quot;/&quot;>&lt;tns:Input>&lt;xsl:variable name=&quot;varKeys&quot; select=&quot;string-join(for $k in $Start/descendant-or-self::*[starts-with(local-name(), 'Key_') and string-length(string(.))>0] |  $Start/descendant-or-self::*/attribute::*[starts-with(local-name(), 'alias') and string-length(xsd:string(.))>0] return concat(local-name($k), ' = ', string($k)), ' , ')&quot;/>&lt;Log>&lt;LogCategory>&lt;xsl:value-of select=&quot;bw:getModuleProperty(&amp;quot;//CommonFramework///CommonCore/Properties/LogCategory/Technical&amp;quot;)&quot;/>&lt;/LogCategory>&lt;LogLevel>&lt;xsl:value-of select=&quot;bw:getModuleProperty(&amp;quot;//CommonFramework///CommonCore/Properties/LogLevel/Error&amp;quot;)&quot;/>&lt;/LogLevel>&lt;LogCode>&lt;xsl:value-of select=&quot;bw:getModuleProperty(&amp;quot;//CommonFramework///CommonCore/Properties/LogCode/Failed&amp;quot;)&quot;/>&lt;/LogCode>&lt;LogType>&lt;xsl:value-of select=&quot;bw:getModuleProperty(&amp;quot;//CommonFramework///CommonCore/Properties/LogType/Retrieve&amp;quot;)&quot;/>&lt;/LogType>&lt;LogMessage>&lt;xsl:value-of select=&quot;concat('Error occurred retrieving messages ', $varKeys , ', messageType:', $Start/ns:InboundDocRouting/Key_DocumentType)&quot;/>&lt;/LogMessage>&lt;LogTrace>&lt;xsl:value-of select=&quot;$_error/StackTrace&quot;/>&lt;/LogTrace>&lt;/Log>&lt;/tns:Input>&lt;/xsl:template>&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                    </tibex:inputBindings>
+                    <tibex:CallProcess moduleRef="CommonFramework"
+                        subProcessName="CommonCore.Mediation.Utilities.Log.SubmitLog" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions"/>
+                </tibex:extActivity>
+            </bpws:extensionActivity>
+            <bpws:extensionActivity>
+                <tibex:extActivity inputVariable="ClearJob-input"
+                    name="ClearJob"
+                    tibex:xpdlId="68487bae-22e9-457a-946a-41ed83cfe25b"
+                    type="bw.generalactivities.callprocess" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                    <bpws:targets>
+                        <bpws:target linkName="EndLogToClearJob"/>
+                    </bpws:targets>
+                    <bpws:sources>
+                        <bpws:source linkName="ClearJobToEnd"/>
+                    </bpws:sources>
+                    <tibex:inputBindings>
+                        <tibex:inputBinding coercion=""
+                            expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns6=&quot;urn:ceva:eai:bwce:cfw:doc:removedocfromstore&quot; version=&quot;2.0&quot;>&#xa;    &lt;xsl:template name=&quot;ClearJob-input&quot; match=&quot;/&quot;>&#xa;        &lt;tns6:Input>&#xa;            &lt;DocumentID>&#xa;                &lt;xsl:value-of select=&quot;'ALL'&quot;/>&#xa;            &lt;/DocumentID>&#xa;        &lt;/tns6:Input>&#xa;    &lt;/xsl:template>&#xa;&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                    </tibex:inputBindings>
+                    <tibex:CallProcess moduleRef="CommonFramework"
+                        subProcessName="CommonCore.Mediation.Utilities.Documents.RemoveDocFromStore" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions"/>
+                </tibex:extActivity>
+            </bpws:extensionActivity>
+        </bpws:flow>
+    </bpws:scope>
+</bpws:process>

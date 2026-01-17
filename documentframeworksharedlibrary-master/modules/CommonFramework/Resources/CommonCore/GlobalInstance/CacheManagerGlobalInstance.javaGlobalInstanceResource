@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jndi:namedResource xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:javasharedresource="http://ns.tibco.com/bw/palette/javasharedresource" xmlns:jndi="http://xsd.tns.tibco.com/amf/models/sharedresource/jndi" xmi:id="_pnyJ4FMLEe-f3eZnkWSZ5A" name="CommonCore.GlobalInstance.CacheManagerGlobalInstance" type="javasharedresource:JavaGlobalInstanceResource">
+  <jndi:configuration xsi:type="javasharedresource:JavaGlobalInstance" xmi:id="_pnyJ4VMLEe-f3eZnkWSZ5A" className="com.ceva.eai.bwce.generic.cfw.cache.CacheManagerGlobalInstance" methodName="CacheManagerGlobalInstance" invokeCleanupMethod="true" cleanupMethodName="shutdown" isNewShared="true">
+    <javaConstructorParameter xmi:id="_tZHtgFMLEe-f3eZnkWSZ5A" paramName="cacheManagerConfig" paramType="string">
+      <substitutionBindings xmi:id="_FR7YEFNAEe-4jeAid25IWA" template="paramValue" propName="/CommonCore/Cache/cacheManagerConfig"/>
+    </javaConstructorParameter>
+    <javaConstructorParameter xmi:id="_tZHtglMLEe-f3eZnkWSZ5A" paramName="defaultCacheName" paramType="string">
+      <substitutionBindings xmi:id="_NM64sFNAEe-4jeAid25IWA" template="paramValue" propName="/CommonCore/Cache/defaultCacheName"/>
+    </javaConstructorParameter>
+    <javaConstructorParameter xmi:id="_tZIUkFMLEe-f3eZnkWSZ5A" paramName="configResourcesGlobalInstanceRef" paramType="string" paramValue="">
+      <substitutionBindings xmi:id="_FecqcHwEEfCD8PnNVzH-ZQ" template="paramValue" propName="/CommonCore/GlobalInstance/configManager"/>
+    </javaConstructorParameter>
+    <javaConstructorParameter xmi:id="_tZIUklMLEe-f3eZnkWSZ5A" paramName="contextManagerGlobalInstanceRef" paramType="string" paramValue="">
+      <substitutionBindings xmi:id="_Ig3SkHwEEfCD8PnNVzH-ZQ" template="paramValue" propName="/CommonCore/GlobalInstance/contextManager"/>
+    </javaConstructorParameter>
+    <methodParameters xmi:id="_tZGfYFMLEe-f3eZnkWSZ5A" paramType="string"/>
+    <methodParameters xmi:id="_tZHtgVMLEe-f3eZnkWSZ5A" paramType="string"/>
+    <methodParameters xmi:id="_tZHtg1MLEe-f3eZnkWSZ5A" paramType="string"/>
+    <methodParameters xmi:id="_tZIUkVMLEe-f3eZnkWSZ5A" paramType="string"/>
+  </jndi:configuration>
+</jndi:namedResource>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.1.0" factory="com.tibco.xml.cxf.user.urn_ceva_eai_bwce_cfw_doc_xpathfnc_rulesutil" name="cxf.user.urn_ceva_eai_bwce_cfw_doc_xpathfnc.rulesutil">
+   <implementation class="com.ceva.eai.bwce.generic.cfw.xpathfnc.rulesutil.BusinessRulesImpl"/>
+</scr:component>

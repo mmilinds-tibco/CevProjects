@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema xmlns:tibex="http://www.tibco.com/bpel/2007/extensions" xmlns:tns="urn:ceva:eai:bwce:cfw:doc:config:loaderprocess" xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="urn:ceva:eai:bwce:cfw:doc:config:loaderprocess">
+	<xsd:element name="Input">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="alias" type="xsd:string" />
+				<xsd:element name="mode" type="xsd:string" minOccurs="0" />
+				<xsd:element name="resourceURL" type="xsd:string" maxOccurs="unbounded" />
+				<xsd:element name="charEncoding" type="xsd:string" minOccurs="0" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="CurrentContext">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="CurrentResourceURL" type="xsd:string" minOccurs="0" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>	
+</xsd:schema>

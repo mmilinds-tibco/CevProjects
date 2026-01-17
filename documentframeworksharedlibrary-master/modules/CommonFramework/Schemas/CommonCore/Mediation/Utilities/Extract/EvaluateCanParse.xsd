@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:ceva:eai:bwce:cfw:doc:evaluatecanparse" xmlns:tns="urn:ceva:eai:bwce:cfw:doc:evaluatecanparse"
+	elementFormDefault="unqualified">    
+	<xsd:element name="Input">
+		<xsd:complexType>
+			<xsd:sequence>
+			    <xsd:choice>
+					<xsd:element name="DocumentID" type="xsd:string" />
+					<xsd:element name="Content" type="xsd:string" />		    
+			    </xsd:choice>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	
+	<xsd:element name="Output">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="DocumentID" type="xsd:string" minOccurs="0"/>
+				<xsd:element name="Parseable" type="xsd:boolean"/>
+				<xsd:element name="IsXML" type="xsd:boolean"/>
+				<xsd:element name="IsJSON" type="xsd:boolean"/>
+				<xsd:element name="ContentType" type="xsd:string"/>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>	
+  
+</xsd:schema>

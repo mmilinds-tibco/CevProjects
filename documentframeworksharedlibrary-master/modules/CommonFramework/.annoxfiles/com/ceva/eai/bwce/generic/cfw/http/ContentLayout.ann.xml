@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="ASCII"?>
+<annox:class xmlns:annox="http://annox.dev.java.net" xmlns:jaxb="http://annox.dev.java.net/javax.xml.bind.annotation" name="ContentLayout">
+  <jaxb:XmlAccessorType value="NONE"/>
+  <jaxb:XmlType name="ContentLayoutType" propOrder="contentLayout contentProperties "/>
+  <jaxb:XmlRootElement name="ContentLayout" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  <annox:field name="contentLayout">
+    <jaxb:XmlElement name="ContentLayout" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  </annox:field>
+  <annox:field name="contentProperties">
+    <jaxb:XmlElement name="ContentProperties" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.http.HttpClientRequest"/>
+  </annox:field>
+</annox:class>

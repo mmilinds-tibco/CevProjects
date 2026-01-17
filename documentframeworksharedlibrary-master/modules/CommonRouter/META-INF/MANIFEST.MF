@@ -1,0 +1,43 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: CommonRouter Module
+Bundle-SymbolicName: CommonRouter
+Bundle-Version: 1.0.0.qualifier
+Bundle-ClassPath: .,
+ .annoxfiles/
+Bundle-Vendor: TIBCO Software Inc.
+Require-Bundle: CommonFramework;bundle-version="1.3.1"
+Provide-Capability: com.tibco.bw.module; name="CommonRouter"; version:Version="1.0.0",
+ com.tibco.bw.schemas; ns="urn:ceva:eai:bwce:cxr:EvaluateExpressions",
+ com.tibco.bw.schemas; ns="urn:ceva:eai:bwce:cxr:FilterMatchingRoutes",
+ com.tibco.bw.schemas; ns="urn:ceva:eai:bwce:cxr:GetProcessAliases",
+ com.tibco.bw.schemas; ns="urn:ceva:eai:bwce:cxr:ProcessSingleRouting",
+ com.tibco.bw.schemas; ns="urn:ceva:eai:bwce:cxr:doc:processrouting",
+ com.tibco.bw.schemas; ns="urn:ceva:eai:bwce:cxr:msgrouting",
+ com.tibco.bw.schemas; ns="urn:ceva:eai:bwce:cxr:retrievematchingroutes",
+ com.tibco.bw.processes; name="CommonRouter.Mediation.Common.Process",
+ com.tibco.bw.processes; name="CommonRouter.Mediation.Utilities.Enrichment",
+ com.tibco.bw.processes; name="CommonRouter.Mediation.Utilities.Identify",
+ com.tibco.bw.processes; name="CommonRouter.Mediation.Utilities.Lookup",
+ com.tibco.bw.processes; name="CommonRouter.Mediation.Common",
+ com.tibco.bw.processes; name="CommonRouter.Mediation.Config",
+ com.tibco.bw.resources; name="CommonRouter.GlobalInstance"
+Import-Package: com.tibco.bw.palette.java.model.helper;version="6.3.2100",
+ com.tibco.bw.palette.java.model.java;version="6.3.2100",
+ com.tibco.bw.palette.java.model.java.impl;version="6.3.2100",
+ com.tibco.bw.palette.java.model.java.util;version="6.3.2100",
+ com.tibco.bw.palette.java.runtime;version="6.4.2500",
+ com.tibco.bw.palette.java.runtime.util,
+ com.tibco.bw.palette.shared.java;version="6.2.1300",
+ com.tibco.bw.runtime;version="6.3.2100",
+ org.apache.commons.codec;version="1.7.100",
+ org.apache.commons.codec.binary;version="1.7.100"
+TIBCO-BW-JobSharedVariables: META-INF/module.jsv
+TIBCO-BW-ConfigProfile: META-INF/default.substvar
+TIBCO-BW-ModuleSharedVariables: META-INF/module.msv
+TIBCO-BW-Edition: bwcf
+Automatic-Module-Name: CommonRouter
+Bundle-RequiredExecutionEnvironment: JavaSE-11
+Require-Capability: com.tibco.bw.model; filter:="(name=bwext)",com.tibco.bw.module; filter:="(&(name=CommonFramework)(version=1.3.1))",com.tibco.bw.palette; filter:="(name=bw.generalactivities)",com.tibco.bw.palette; filter:="(name=bw.java)",com.tibco.bw.palette; filter:="(name=bw.xml)",com.tibco.bw.palette; filter:="(name=bw.http)",com.tibco.bw.sharedresource.model; filter:="(name=bw.java)"
+TIBCO-BW-Version: 2.7.1 V73 2022-02-11
+TIBCO-BW-SharedModule: META-INF/module.bwm

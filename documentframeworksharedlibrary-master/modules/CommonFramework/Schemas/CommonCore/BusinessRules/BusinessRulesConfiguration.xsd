@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="urn:ceva:eai:bwce:cfw:doc:businessrules:configuration" targetNamespace="urn:ceva:eai:bwce:cfw:doc:businessrules:configuration" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:element name="BusinessRulesConfiguration">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="BusinessRule" minOccurs="0" maxOccurs="unbounded" />
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="BusinessRule">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="Request" />
+				<xs:element ref="Response" />
+			</xs:sequence>
+			<xs:attribute name="version" type="xs:string" />
+			<xs:attribute name="alias" type="xs:string" use="required" />
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Request">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="CacheName" minOccurs="0" type="xs:string" />
+				<xs:element name="TokenName" minOccurs="0" type="xs:string" />
+				<xs:element name="TemplateName" minOccurs="0" type="xs:string" />
+				<xs:element name="TemplateInline" minOccurs="0" type="xs:string" />
+				<xs:element name="URL" type="URLEndpointType" />
+				<xs:element name="UpdateURL" type="URLEndpointExpressionType" minOccurs="0" />
+				<xs:element name="ProxyURL" type="URLEndpointType" minOccurs="0" />
+				<xs:element name="RetryPolicy" type="RetryPolicyType" minOccurs="0" />
+				<xs:element name="Context" type="PropertiesType" minOccurs="0" />
+				<xs:element name="Headers" type="PropertiesType" minOccurs="0" />
+				<xs:element name="Arguments" type="PropertiesType" minOccurs="0" />
+			</xs:sequence>
+			<xs:attribute name="type" type="xs:string" />
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Response">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="Namespaces" minOccurs="0">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Namespace" type="NamespaceType" minOccurs="0" maxOccurs="unbounded" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="ResultExpressions">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Expression" type="PropertyExpressionType" minOccurs="0" maxOccurs="unbounded" />
+						</xs:sequence>
+						<xs:attribute name="LoopExpression" />
+						<xs:attribute name="LoopRootname" default="Result" />
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="RetryPolicyType">
+		<xs:sequence>
+			<xs:element name="PolicyAlgorithmName" type="xs:string"/>
+			<xs:element name="Arguments" type="PropertiesType" minOccurs="0" />
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="URLEndpointType">
+		<xs:simpleContent>
+			<xs:extension base="xs:string">
+				<xs:attribute name="userName" type="xs:string" />
+				<xs:attribute name="passWord" type="xs:string" />
+				<xs:attribute name="connect_timeout_ms" type="xs:int" />
+				<xs:attribute name="read_timeout_ms" type="xs:int" />
+			</xs:extension>
+		</xs:simpleContent>
+	</xs:complexType>
+	<xs:complexType name="URLEndpointExpressionType">
+		<xs:simpleContent>
+			<xs:extension base="URLEndpointType">
+				<xs:attribute name="expression" type="xs:string" />
+				<xs:attribute name="expressionType" type="xs:string" />
+			</xs:extension>
+		</xs:simpleContent>
+	</xs:complexType>
+	<xs:complexType name="PropertiesType">
+		<xs:sequence>
+			<xs:element name="Property" type="PropertyType" minOccurs="0" maxOccurs="unbounded" />
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="PropertyType">
+		<xs:simpleContent>
+			<xs:extension base="xs:string">
+				<xs:attribute name="name" type="xs:string" use="required" />
+			</xs:extension>
+		</xs:simpleContent>
+	</xs:complexType>
+	<xs:complexType name="PropertyExpressionType">
+		<xs:simpleContent>
+			<xs:extension base="PropertyDefaultType">
+				<xs:attribute name="expressionType" type="xs:string" />
+			</xs:extension>
+		</xs:simpleContent>
+	</xs:complexType>
+	<xs:complexType name="PropertyDefaultType">
+		<xs:simpleContent>
+			<xs:extension base="PropertyType">
+				<xs:attribute name="default" type="xs:string" />
+			</xs:extension>
+		</xs:simpleContent>
+	</xs:complexType>
+	<xs:complexType name="NamespaceType">
+		<xs:simpleContent>
+			<xs:extension base="xs:string">
+				<xs:attribute name="prefix" type="xs:string" use="required" />
+			</xs:extension>
+		</xs:simpleContent>
+	</xs:complexType>
+</xs:schema>
