@@ -57,7 +57,6 @@
 		</globalVariable>
 		<globalVariable>
 			<name>//panoptesPartnerService.module//BW.CLOUD.PORT</name>
-			<value>8080</value>
 			<deploymentSettable>false</deploymentSettable>
 			<serviceSettable>false</serviceSettable>
 			<type>Integer</type>
@@ -1650,7 +1649,7 @@
 		</globalVariable>
 		<globalVariable>
 			<name>//SFTPTechPlugin///SFTPTechPlugin/Config/receiveContextPath</name>
-			<value>/app/eai/internal/gr/panoptespartnerservice</value>
+			<value>/app/eai/internal_or_shared/servicename/</value>
 			<deploymentSettable>false</deploymentSettable>
 			<serviceSettable>false</serviceSettable>
 			<type>String</type>
@@ -1740,7 +1739,7 @@
 		</globalVariable>
 		<globalVariable>
 			<name>//POD_PassthroughPlugin///POD_PassthroughPlugin/Config/httpPort</name>
-			<value>9096</value>
+			<value>9095</value>
 			<deploymentSettable>false</deploymentSettable>
 			<serviceSettable>false</serviceSettable>
 			<type>Integer</type>
@@ -1749,7 +1748,7 @@
 		</globalVariable>
 		<globalVariable>
 			<name>//POD_PassthroughPlugin///POD_PassthroughPlugin/Config/receiveContextPath</name>
-			<value>/app/eai/internal/panoptespartnerservice</value>
+			<value>/app/eai/penoptes</value>
 			<deploymentSettable>false</deploymentSettable>
 			<serviceSettable>false</serviceSettable>
 			<type>String</type>
@@ -1785,7 +1784,7 @@
 		</globalVariable>
 		<globalVariable>
 			<name>//POD_PassthroughPlugin///POD_PassthroughPlugin/EMB/kafkaTopic</name>
-			<value>app.eai.internal.gr.panoptespartnerservice.publish_to_sftp</value>
+			<value>send.to.penoptes.sftp</value>
 			<deploymentSettable>false</deploymentSettable>
 			<serviceSettable>false</serviceSettable>
 			<type>String</type>

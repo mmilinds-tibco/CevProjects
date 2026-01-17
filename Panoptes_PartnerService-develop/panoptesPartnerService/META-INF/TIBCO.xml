@@ -1455,7 +1455,7 @@
     <packaging:module>
       <packaging:symbolicName>POD_PassthroughPlugin</packaging:symbolicName>
       <packaging:technologyType>bw-sharedmodule</packaging:technologyType>
-      <packaging:technologyVersion>1.0.0.20251201230533</packaging:technologyVersion>
+      <packaging:technologyVersion>1.1.0.qualifier</packaging:technologyVersion>
     </packaging:module>
   </packaging:modules>
 </packaging:packageUnit>
