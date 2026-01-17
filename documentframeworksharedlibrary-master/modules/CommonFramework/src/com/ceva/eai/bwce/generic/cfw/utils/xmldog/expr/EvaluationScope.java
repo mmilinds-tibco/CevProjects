@@ -1,7 +1,0 @@
-package com.ceva.eai.bwce.generic.cfw.utils.xmldog.expr;
-
-public interface EvaluationScope{
-    public static final int GLOBAL = 0;
-    public static final int DOCUMENT = 1;
-    public static final int LOCAL = 2;
-}

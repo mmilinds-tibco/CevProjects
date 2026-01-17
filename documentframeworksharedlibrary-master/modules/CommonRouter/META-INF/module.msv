@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<msv:DocumentRoot xmlns:msv="http://tns.tibco.com/bw/model/core/moduleSV">
-  <moduleSharedVariables>
-    <moduleSharedVariable name="GetRoutes" type="{urn:ceva:eai:bwce:cxr:msgrouting}MsgRoutings" initialValueMode="none"/>
-    <moduleSharedVariable name="GetAlias" type="{urn:ceva:eai:bwce:cxr:msgrouting}ProcessAliases" initialValueMode="none"/>
-  </moduleSharedVariables>
-  <import importType="http://www.w3.org/2001/XMLSchema" namespace="urn:ceva:eai:bwce:cxr:msgrouting" location="../Schemas/MsgRouting/MsgRouting.xsd"/>
-</msv:DocumentRoot>

@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="ASCII"?>
-<annox:class xmlns:annox="http://annox.dev.java.net" xmlns:jaxb="http://annox.dev.java.net/javax.xml.bind.annotation" name="DocumentProperties">
-  <jaxb:XmlAccessorType value="NONE"/>
-  <jaxb:XmlType name="DocumentPropertiesType" propOrder="property "/>
-  <jaxb:XmlRootElement name="DocumentProperties" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.model.DocumentProperties"/>
-  <annox:field name="property">
-    <jaxb:XmlElement name="Property" namespace="www.tibco.com/plugin/java/xmlSchema/com.ceva.eai.bwce.generic.cfw.model.DocumentProperties"/>
-  </annox:field>
-</annox:class>

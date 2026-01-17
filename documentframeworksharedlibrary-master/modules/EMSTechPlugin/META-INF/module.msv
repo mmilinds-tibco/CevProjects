@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<msv:DocumentRoot xmlns:msv="http://tns.tibco.com/bw/model/core/moduleSV">
-  <moduleSharedVariables>
-    <moduleSharedVariable name="PropNameLookupSharedVar" type="{urn:ceva:eai:bwce:emstp:config:propnamelookup}EMSPropertyNameLookup" initialValueMode="none"/>
-  </moduleSharedVariables>
-  <import importType="http://www.w3.org/2001/XMLSchema" namespace="urn:ceva:eai:bwce:emstp:config:propnamelookup" location="../Schemas/EMSTechPlugin/Config/EMSPropertyNameLookup.xsd"/>
-</msv:DocumentRoot>

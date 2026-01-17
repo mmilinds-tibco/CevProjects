@@ -1,1 +1,0 @@
-This folder contains custom embedded libs

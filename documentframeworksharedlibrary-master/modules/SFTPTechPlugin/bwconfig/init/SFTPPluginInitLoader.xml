@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<Config xmlns="urn:ceva:eai:bwce:cfw:doc:config:loader">
-	<alias>SFTPPlugin</alias>
-	<startProcess>SFTPTechPlugin/SFTPTechPlugin.Mediation.Config.PollSFTPConfigChange</startProcess>
-	<name path="/sftpplugin/">SFTPPlugin*.xml</name>
-</Config>
-
-

@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<component immediate="true" name="start.manager" xmlns="http://www.osgi.org/xmlns/scr/v1.1.0" enabled="true">
-    <implementation class="com.ceva.eai.bwce.generic.cfw.startmanagement.StartManagerImpl"/>
-    <service>
-        <provide interface="com.ceva.eai.bwce.generic.cfw.startmanagement.StartManager"/>
-    </service>
-    <activation method="activate"/>
-    <deactivation method="deactivate"/>
-</component>

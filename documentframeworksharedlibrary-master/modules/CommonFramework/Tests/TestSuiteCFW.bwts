@@ -1,6 +1,0 @@
----
-appName: "CommonFramework"
-testsuite:
-- name: "TestSuiteCFW.bwts"
-testCases:
-- "Resources.bwt"

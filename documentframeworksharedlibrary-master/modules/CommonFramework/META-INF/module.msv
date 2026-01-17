@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<msv:DocumentRoot xmlns:msv="http://tns.tibco.com/bw/model/core/moduleSV">
-  <moduleSharedVariables>
-    <moduleSharedVariable name="SharedDynConfig" type="{urn:ceva:eai:bwce:cfw:doc:config:loader}DynConfiguration" initialValueMode="none"/>
-    <moduleSharedVariable name="ExceptionHandlerConfiguration" type="{urn:ceva:eai:bwce:cfw:doc:exceptionhandlerconfig}ExceptionHandlerConfiguration" initialValueMode="none"/>
-  </moduleSharedVariables>
-  <import importType="http://www.w3.org/2001/XMLSchema" namespace="urn:ceva:eai:bwce:cfw:doc:config:loader" location="../Schemas/CommonCore/ConfigLoader/SharedDynConfig.xsd"/>
-  <import importType="http://www.w3.org/2001/XMLSchema" namespace="urn:ceva:eai:bwce:cfw:doc:exceptionhandlerconfig" location="../Schemas/CommonCore/ExceptionHandlerConfig/ExceptionHandlerConfig.xsd"/>
-</msv:DocumentRoot>

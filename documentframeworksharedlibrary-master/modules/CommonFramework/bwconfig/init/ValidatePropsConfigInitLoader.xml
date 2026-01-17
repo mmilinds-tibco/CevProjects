@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<Config xmlns="urn:ceva:eai:bwce:cfw:doc:config:loader">
-	<alias>ValidatePropsConfig</alias>
-	<startProcess>CommonFramework/CommonCore.Mediation.Utilities.Validation.LoadDocPropsValidationConfiguration</startProcess>
-	<name path="/validation/">*.xml</name>		
-</Config>
